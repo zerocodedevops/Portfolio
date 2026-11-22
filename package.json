@@ -24,6 +24,7 @@
     "format": "prettier --write .",
     "type-check": "npm run type-check --workspace=portfolio-app",
     "test": "turbo run test",
+    "test:e2e": "playwright test",
     "clean": "turbo run clean && rm -rf node_modules dist",
     "db:migrate": "supabase migration up",
     "db:seed": "psql -f database/seeds/initial_data.sql",

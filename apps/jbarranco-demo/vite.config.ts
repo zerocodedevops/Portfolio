@@ -10,7 +10,10 @@ export default defineConfig({
   base: "/proyectos/jbarranco/",
   plugins: [react(), tailwindcss()],
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
+      "react": path.resolve(projectRoot, "../../node_modules/react"),
+      "react-dom": path.resolve(projectRoot, "../../node_modules/react-dom"),
       "@": path.resolve(projectRoot, "./src"),
       "firebase/app": path.resolve(projectRoot, "./src/demo/demoAuth.ts"),
       "firebase/auth": path.resolve(projectRoot, "./src/demo/demoAuth.ts"),
