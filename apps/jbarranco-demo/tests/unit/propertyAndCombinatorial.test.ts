@@ -9,13 +9,21 @@ describe("Level 2 — Property-Based, Boundary & Combinatorial Unit Tests", () =
     ["", "JB"],
     ["   ", "</svg>"],
     ["A", "A"],
+    ["Alberto", ">AL<"],
+    ["  Ana  ", ">AN<"],
+    ["Ana   López", ">AL<"],
     ["Administrador Empresa", "AE"],
     ["Laura Gómez Martín", "LG"],
     ["C.P. Residencial Monteclaro", "CR"],
   ])("buildLocalAvatarSvg(%j) produces valid SVG with initials %s", (input, expectedInitials) => {
     const svg = buildLocalAvatarSvg(input);
     expect(svg.startsWith("data:image/svg+xml")).toBe(true);
-    expect(decodeURIComponent(svg)).toContain(expectedInitials);
+    const decoded = decodeURIComponent(svg);
+    expect(decoded).toContain(expectedInitials);
+    expect(decoded).toContain('fill="#003366"');
+    expect(decoded).toContain('fill="#ffffff"');
+    // Verify cache returns identical reference/value
+    expect(buildLocalAvatarSvg(input)).toBe(svg);
   });
 
   it.each<[DemoRoleMode, string]>([
@@ -27,4 +35,14 @@ describe("Level 2 — Property-Based, Boundary & Combinatorial Unit Tests", () =
     expect(DEMO_PRIMARY_CREDENTIALS[role].uid).toBeTruthy();
     expect(DEMO_PRIMARY_CREDENTIALS[role].label).toBeTruthy();
   });
+    it("caches generated SVG data URI without re-encoding on repeated identical calls", () => {
+        const encodeSpy = vi.spyOn(globalThis, "encodeURIComponent");
+        const uniqueName = `CacheTest-${Date.now()}`;
+        const first = buildLocalAvatarSvg(uniqueName);
+        const callsAfterFirst = encodeSpy.mock.calls.length;
+        const second = buildLocalAvatarSvg(uniqueName);
+        expect(second).toBe(first);
+        expect(encodeSpy.mock.calls.length).toBe(callsAfterFirst);
+        encodeSpy.mockRestore();
+    });
 });

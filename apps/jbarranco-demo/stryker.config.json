@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "npx vitest run --exclude \"**/.stryker-tmp/**\" tests/unit/propertyAndCombinatorial.test.ts tests/unit/storageServiceBranches.test.ts src/demo/__tests__/demoAuth.test.ts src/demo/__tests__/demoEngine.test.ts tests/acceptance/acceptanceCriteria.test.ts"
+  },
+  "mutate": [
+    "src/utils/navigation.ts",
+    "src/demo/demoConstants.ts",
+    "src/services/pdfService.ts",
+    "src/services/storageService.ts"
+  ],
+  "reporters": ["clear-text", "progress"],
+  "inPlace": true,
+  "concurrency": 1
+}

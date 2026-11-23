@@ -1,0 +1,7 @@
+# Default Schema for Data Connect
+
+type User @table {
+  id: String!
+  email: String!
+  username: String!
+}

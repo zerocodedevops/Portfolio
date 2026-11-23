@@ -1,0 +1,7 @@
+// @ts-nocheck
+import { Link } from 'react-router-dom';
+import SEO from '../components/common/SEO';
+
+export default function Contact() {
+  return <><SEO title="Contacto y presupuesto | ZeroDelay" description="Consulta una mudanza con ZeroDelay. Contacta por teléfono, email o WhatsApp para hablar de tu ruta." /><header className="zd-page-hero"><div className="zd-shell"><h1 className="zd-title">Cuatro datos nos ayudan a empezar.</h1><p className="zd-copy">Indícanos qué quieres trasladar, origen, destino y fechas aproximadas. Revisaremos contigo los detalles necesarios.</p></div></header><section className="zd-section"><div className="zd-shell zd-contact-grid"><div className="zd-reveal"><h2 className="zd-title">Hablemos de tu mudanza.</h2><p className="zd-copy">Puedes escribirnos directamente o usar el planificador para preparar un mensaje con los datos de tu trayecto.</p><Link className="zd-button" to="../#planificar">Preparar consulta <span className="zd-arrow" aria-hidden="true">↗</span></Link></div><aside className="zd-contact-panel zd-reveal"><div><h2>Teléfono</h2><a href="tel:+34912622712">91 262 27 12</a></div><div><h2>Email</h2><a href="mailto:info@zerodelay.es">info@zerodelay.es</a></div><div><h2>WhatsApp</h2><a href="https://wa.me/34912622712" target="_blank" rel="noopener noreferrer">Abrir conversación ↗</a></div><p className="zd-form-note">La disponibilidad y el alcance se confirman al revisar los detalles de cada traslado.</p></aside></div></section></>;
+}

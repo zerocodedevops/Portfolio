@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+#zero-delay-site {
+  --zd-color-on-primary: #ffffff;
+  --zd-color-surface-variant: #e3e2df;
+  --zd-color-surface-container-highest: #e3e2df;
+  --zd-color-tertiary-container: #012112;
+  --zd-color-on-background: #1b1c1a;
+  --zd-color-accent-gold: #d5a36f;
+  --zd-color-badge-success-bg: #e8f0ec;
+  --zd-color-on-tertiary: #ffffff;
+  --zd-color-text-secondary: #4b5563;
+  --zd-color-on-tertiary-fixed-variant: #2e4d3c;
+  --zd-color-secondary-fixed-dim: #f1bd86;
+  --zd-color-badge-warning-bg: #faf2ea;
+  --zd-color-on-primary-container: #75859a;
+  --zd-color-inverse-primary: #b7c8df;
+  --zd-color-on-error: #ffffff;
+  --zd-color-outline: #74777d;
+  --zd-color-tertiary-fixed-dim: #accfb8;
+  --zd-color-on-secondary-fixed-variant: #633f14;
+  --zd-color-tertiary-fixed: #c7ebd3;
+  --zd-color-accent-moss: #4b6b58;
+  --zd-color-badge-warning-text: #87582b;
+  --zd-color-on-secondary: #ffffff;
+  --zd-color-secondary: #7e5629;
+  --zd-color-slate-black: #111827;
+  --zd-color-on-error-container: #93000a;
+  --zd-color-background: #faf9f5;
+  --zd-color-inverse-surface: #30312e;
+  --zd-color-error: #ba1a1a;
+  --zd-color-error-container: #ffdad6;
+  --zd-color-surface-container-lowest: #ffffff;
+  --zd-color-surface-white: #ffffff;
+  --zd-color-on-surface: #1b1c1a;
+  --zd-color-surface: #faf9f5;
+  --zd-color-primary: #000000;
+  --zd-color-surface-tint: #506073;
+  --zd-color-on-secondary-fixed: #2c1700;
+  --zd-color-surface-container: #efeeea;
+  --zd-color-surface-light: #f4f3ef;
+  --zd-color-secondary-container: #fdc790;
+  --zd-color-secondary-fixed: #ffdcbc;
+  --zd-color-text-primary: #0b1c2d;
+  --zd-color-tertiary: #000000;
+  --zd-color-on-surface-variant: #44474c;
+  --zd-color-text-muted: #9ca3af;
+  --zd-color-surface-dim: #dbdad6;
+  --zd-color-surface-container-high: #e9e8e4;
+  --zd-color-primary-fixed-dim: #b7c8df;
+  --zd-color-on-tertiary-fixed: #012112;
+  --zd-color-on-secondary-container: #795125;
+  --zd-color-on-primary-fixed: #0c1d2e;
+  --zd-color-surface-container-low: #f5f4f0;
+  --zd-color-surface-bright: #faf9f5;
+  --zd-color-inverse-on-surface: #f2f1ed;
+  --zd-color-outline-variant: #c4c6cd;
+  --zd-color-surface-dark: #0b1c2d;
+  --zd-color-primary-container: #0c1d2e;
+  --zd-color-on-tertiary-container: #6a8b77;
+  --zd-color-on-primary-fixed-variant: #38485b;
+  --zd-color-primary-fixed: #d3e4fc;
+  --zd-color-border-subtle: rgb(11 28 45 / 8%);
+  --zd-color-badge-success-text: #2d4736;
+  --zd-color-border-prominent: rgb(11 28 45 / 18%);
+  --zd-font-headline-sm: "Bricolage Grotesque", sans-serif;
+  --zd-font-display: "Bricolage Grotesque", sans-serif;
+  --zd-font-headline-md: "Bricolage Grotesque", sans-serif;
+  --zd-font-headline-lg: "Bricolage Grotesque", sans-serif;
+  --zd-font-headline-lg-mobile: "Bricolage Grotesque", sans-serif;
+  --zd-font-display-mobile: "Bricolage Grotesque", sans-serif;
+  --zd-font-body-lg: "DM Sans", sans-serif;
+  --zd-font-body-md: "DM Sans", sans-serif;
+  --zd-font-body-sm: "DM Sans", sans-serif;
+  --zd-font-label-md: "DM Sans", sans-serif;
+  --zd-font-label-sm: "DM Sans", sans-serif;
+  --zd-font-numeric-data: "DM Sans", sans-serif;
+  --zd-text-headline-sm: 20px;
+  --zd-text-headline-sm--line-height: 28px;
+  --zd-text-display: 56px;
+  --zd-text-display--line-height: 64px;
+  --zd-text-headline-md: 28px;
+  --zd-text-headline-md--line-height: 36px;
+  --zd-text-body-lg: 18px;
+  --zd-text-body-lg--line-height: 28px;
+  --zd-text-body-md: 16px;
+  --zd-text-body-md--line-height: 24px;
+  --zd-text-numeric-data: 24px;
+  --zd-text-numeric-data--line-height: 32px;
+  --zd-text-headline-lg: 40px;
+  --zd-text-headline-lg--line-height: 48px;
+  --zd-text-headline-lg-mobile: 28px;
+  --zd-text-headline-lg-mobile--line-height: 34px;
+  --zd-text-display-mobile: 38px;
+  --zd-text-display-mobile--line-height: 44px;
+  --zd-text-label-md: 14px;
+  --zd-text-label-md--line-height: 20px;
+  --zd-text-body-sm: 14px;
+  --zd-text-body-sm--line-height: 20px;
+  --zd-text-label-sm: 12px;
+  --zd-text-label-sm--line-height: 16px;
+  --zd-spacing-margin-mobile: 1.25rem;
+  --zd-spacing-margin: 3rem;
+  --zd-spacing-space-3xl: 6rem;
+  --zd-spacing-space-xl: 2.5rem;
+  --zd-spacing-gutter-mobile: 1rem;
+  --zd-spacing-space-md: 1rem;
+  --zd-spacing-space-2xl: 4rem;
+  --zd-spacing-space-xs: 0.25rem;
+  --zd-spacing-space-sm: 0.5rem;
+  --zd-spacing-gutter: 1.5rem;
+  --zd-spacing-space-lg: 1.5rem;
+  --zd-radius: 0.25rem;
+  --zd-radius-lg: 0.5rem;
+  --zd-radius-xl: 0.75rem;
+  --zd-radius-full: 9999px;
+}
+
+#zero-delay-site {
+  min-height: 100svh;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  font-family: var(--font-body-md);
+  scroll-behavior: smooth;
+}
+
+#zero-delay-site :focus-visible {
+  outline: 3px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+html:has(#zero-delay-site) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#zero-delay-site) {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "mutate": [
+    "src/utils/navigation.ts",
+    "src/demo/demoConstants.ts",
+    "src/services/pdfService.ts",
+    "src/services/storageService.ts"
+  ],
+  "reporters": ["clear-text", "progress"],
+  "concurrency": 2
+}
