@@ -1,9 +1,8 @@
-```typescript
 import { Button } from "@zerovanity/components/ui/button";
 import { useBookingStore } from "@zerovanity/store/useBookingStore";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
-import type { ServiceItem } from "../../../../types";
+import type { ServiceItem } from "../../../types";
 import { useTranslation } from "react-i18next";
 
 export default function ServiceStep({

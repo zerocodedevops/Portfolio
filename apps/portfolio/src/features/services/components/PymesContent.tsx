@@ -123,6 +123,7 @@ export default function PymesContent({
             </div>
             <div className="mt-6 text-center">
               <button
+                type="button"
                 onClick={() => {
                   navigate('/precios-paginas-web');
                   globalThis.scrollTo({ top: 0, behavior: 'smooth' });
@@ -135,6 +136,7 @@ export default function PymesContent({
             </div>
             <div className="flex justify-center mt-10">
               <button
+                type="button"
                 onClick={handleCtaClick}
                 className="px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-2xl shadow-glow transition-all flex items-center justify-center gap-2"
               >
@@ -220,6 +222,7 @@ export default function PymesContent({
             </div>
             <div className="mt-6 text-center">
               <button
+                type="button"
                 onClick={() => {
                   const el = document.getElementById('projects');
                   if (el) {
@@ -236,6 +239,7 @@ export default function PymesContent({
             </div>
             <div className="flex justify-center mt-10">
               <button
+                type="button"
                 onClick={handleCtaClick}
                 className="px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-2xl shadow-glow transition-all flex items-center justify-center gap-2"
               >
@@ -320,6 +324,7 @@ function PriceCard({
         </ul>
       )}
       <button
+        type="button"
         onClick={onCtaClick}
         className={`w-full py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 mt-auto ${featured 
           ? 'bg-primary-600 hover:bg-primary-500 text-white shadow-glow' 

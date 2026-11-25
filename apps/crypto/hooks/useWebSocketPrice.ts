@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { getCoinGeckoId } from "../utils/symbolMapping";
 import {
   type BinanceTicker,
@@ -29,17 +29,11 @@ export function useWebSocketPrice({
   const [prices, setPrices] = useState<Map<string, WebSocketPrice>>(new Map());
   const [isConnected, setIsConnected] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const hasConnected = useRef(false);
+  const subscriptionKey = coingeckoIds.join("\0");
 
   useEffect(() => {
-    if (!enabled || coingeckoIds.length === 0) return;
-
-    // Prevent multiple connections
-    if (hasConnected.current) {
-      return;
-    }
-
-    hasConnected.current = true;
+    const subscribedCoinIds = subscriptionKey ? subscriptionKey.split("\0") : [];
+    if (!enabled || subscribedCoinIds.length === 0) return;
 
     // Get singleton WebSocket client (initialized globally)
     const client = getWebSocketClient();
@@ -47,7 +41,7 @@ export function useWebSocketPrice({
     // Event Listeners
     const handleMessage = (ticker: BinanceTicker) => {
       const coingeckoId = getCoinGeckoId(ticker.symbol);
-      if (!coingeckoId) return;
+      if (!coingeckoId || !subscribedCoinIds.includes(coingeckoId)) return;
 
       setPrices((prev) => {
         const updated = new Map(prev);
@@ -112,7 +106,7 @@ export function useWebSocketPrice({
       client.removeDisconnectListener(handleDisconnect);
       client.removeErrorListener(handleError);
     };
-  }, [coingeckoIds, enabled]);
+  }, [subscriptionKey, enabled]);
 
   // Convert Map to array for compatibility with existing code
   const data = Array.from(prices.values());

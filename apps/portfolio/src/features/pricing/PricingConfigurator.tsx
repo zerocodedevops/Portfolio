@@ -279,9 +279,9 @@ export function PricingConfigurator() {
 
     setSelectedPack(packId);
     const newSelections: Record<string, boolean> = {};
-    PACKS[packId as keyof typeof PACKS].items.forEach(
-      (id) => (newSelections[id] = true),
-    );
+    PACKS[packId as keyof typeof PACKS].items.forEach((id) => {
+      newSelections[id] = true;
+    });
     setSelections(newSelections);
   };
 
@@ -533,6 +533,7 @@ export function PricingConfigurator() {
 
               <div className="flex gap-4 w-full md:w-auto">
                 <button
+                  type="button"
                   onClick={() => {
                     setSelections({});
                     setSelectedPack(null);
@@ -543,6 +544,7 @@ export function PricingConfigurator() {
                   <RotateCcw className="w-6 h-6" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIsModalOpen(true)}
                   className="flex-1 md:flex-none flex items-center justify-center gap-3 px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-primary-500/20 font-outfit"
                 >
@@ -579,6 +581,7 @@ export function PricingConfigurator() {
                   Finaliza tu solicitud
                 </h2>
                 <button
+                  type="button"
                   onClick={() => setIsModalOpen(false)}
                   className="text-dark-400 hover:text-white transition-colors"
                 >
@@ -644,6 +647,7 @@ export function PricingConfigurator() {
                 </div>
 
                 <button
+                  type="submit"
                   disabled={status === 'loading' || status === 'success'}
                   className={cn(
                     'w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all font-outfit',

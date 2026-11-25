@@ -62,6 +62,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
 
             <button
+              type="button"
               onClick={this.handleReset}
               className="w-full inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-primary-600/20 active:scale-95"
             >

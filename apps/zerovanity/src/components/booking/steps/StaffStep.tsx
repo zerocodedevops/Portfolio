@@ -1,8 +1,8 @@
 import { Button } from "@zerovanity/components/ui/button";
 import { useBookingStore } from "@zerovanity/store/useBookingStore";
 import { motion } from "framer-motion";
-import { ArrowLeft, User } from "lucide-react";
-import type { StaffMember } from "../../../../types";
+import { ArrowLeft } from "lucide-react";
+import type { StaffMember } from "../../../types";
 import { useTranslation } from "react-i18next";
 
 export default function StaffStep({ staff }: Readonly<{ staff: StaffMember[] }>) {

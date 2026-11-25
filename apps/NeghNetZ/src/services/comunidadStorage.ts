@@ -1,8 +1,5 @@
 import { createDemoFileUrl, removeDemoFiles, resolveDemoFileUrl } from '../demo/demoStorage';
 
-// Reuse the configured community image bucket; community paths stay separate
-// from incident paths inside it (userId/community-postId/...).
-const COMMUNITY_IMAGES_BUCKET = 'incidencias';
 const MAX_IMAGE_COUNT = 3;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/heic']);

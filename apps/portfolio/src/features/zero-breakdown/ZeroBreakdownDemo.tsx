@@ -200,19 +200,24 @@ export default function ZeroBreakdownDemo() {
         delete browserWindow.__zeroBreakdownLifecycle;
       }
       script?.remove();
-      links.forEach((link) => link.remove());
+      links.forEach((link) => {
+        link.remove();
+      });
       if (hashScrollFrame) window.cancelAnimationFrame(hashScrollFrame);
     };
-  }, [page.script]);
+  }, [page.script, slug]);
 
   return (
     <>
       <Seo title={page.title} description={page.description} url={`https://zerocode-devops.com${pathname}`} />
       <style>{content.styles}</style>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated native buttons activate from keyboard and forms submit natively */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: only native button descendants are handled */}
       <div
         className={`zero-breakdown-reference ${content.bodyClass}`}
         onClick={handleReferenceClick}
         onSubmit={handleReferenceSubmit}
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: repository-owned HTML is stripped of scripts and inline handlers
         dangerouslySetInnerHTML={{ __html: content.html }}
       />
     </>

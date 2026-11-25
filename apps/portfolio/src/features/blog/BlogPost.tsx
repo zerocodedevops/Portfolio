@@ -5,11 +5,13 @@ import { Link, useParams } from 'react-router-dom';
 import { Seo } from '@/components/common/SEO';
 import { Layout } from '@/components/layout';
 import { articles } from '@/data/articles';
+import { sanitizeArticleHtml } from '@/lib/sanitizeArticleHtml';
 
 export default function BlogPost() {
   const { id } = useParams();
   
   // Hacer scroll automático hacia arriba al cargar el post
+  // biome-ignore lint/correctness/useExhaustiveDependencies: route changes must reset scroll
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
@@ -91,8 +93,7 @@ export default function BlogPost() {
 
           {/* Article Content */}
           <article className="max-w-[720px] mx-auto">
-            <div 
-              className="prose prose-invert prose-primary max-w-none font-sans text-[17px] md:text-[18px] leading-[1.8]
+            <div className="prose prose-invert prose-primary max-w-none font-sans text-[17px] md:text-[18px] leading-[1.8]
                 prose-headings:text-white prose-headings:font-semibold prose-headings:tracking-tight
                 prose-p:text-dark-300
                 prose-strong:text-white prose-strong:font-semibold
@@ -101,7 +102,8 @@ export default function BlogPost() {
                 prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6 prose-h2:border-b prose-h2:border-dark-800 prose-h2:pb-4
                 prose-h3:text-xl md:prose-h3:text-2xl prose-h3:mt-10 prose-h3:mb-4
                 prose-blockquote:bg-primary-500/10 prose-blockquote:border-l-4 prose-blockquote:border-primary-500 prose-blockquote:px-6 prose-blockquote:py-5 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-white prose-blockquote:font-medium prose-blockquote:my-10 prose-blockquote:shadow-sm"
-              dangerouslySetInnerHTML={{ __html: article.content }}
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: article markup is sanitized with DOMPurify immediately before rendering
+              dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }}
             />
             
             {/* CTA / Footer of the article */}
@@ -142,6 +144,7 @@ export default function BlogPost() {
               </div>
               
               <button 
+                type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-900 border border-dark-800 text-dark-300 hover:text-white hover:bg-dark-800 hover:border-dark-700 transition-all text-sm font-medium shadow-sm"
               >

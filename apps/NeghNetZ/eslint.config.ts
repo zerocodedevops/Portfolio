@@ -9,11 +9,17 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import type { Linter } from 'eslint'
 
 const config: Linter.Config[] = defineConfig([
-  globalIgnores(['dist', 'src/dataconnect-generated']),
+  globalIgnores(['dist', 'coverage', 'src/dataconnect-generated']),
   ...tseslint.configs.recommended.map((config) => ({
     ...config,
     files: ['**/*.{ts,tsx,mts,cts}'],
   })),
+  {
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
   {
     files: ['**/*.cts'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },

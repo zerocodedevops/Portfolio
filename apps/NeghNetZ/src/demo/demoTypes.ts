@@ -1,5 +1,9 @@
 export type DemoRoleMode = 'propietario' | 'admin';
 
+// Firebase snapshot values are intentionally dynamic in this local demo shim.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type DemoValue = any;
+
 export interface DemoUser {
   uid: string;
   email: string;
@@ -47,23 +51,23 @@ export class DemoTimestamp {
 
 export type DemoUnsubscribe = () => void;
 
-export interface DemoDocSnapshot<T = Record<string, any>> {
+export interface DemoDocSnapshot<T = Record<string, DemoValue>> {
   id: string;
   exists: () => boolean;
   data: (options?: { serverTimestamps?: string }) => T;
-  get: (fieldPath: string) => any;
+  get: (fieldPath: string) => DemoValue;
   ref: DemoDocRef;
 }
 
-export interface DemoQueryDocSnapshot<T = Record<string, any>> {
+export interface DemoQueryDocSnapshot<T = Record<string, DemoValue>> {
   id: string;
   exists: () => true;
   data: (options?: { serverTimestamps?: string }) => T;
-  get: (fieldPath: string) => any;
+  get: (fieldPath: string) => DemoValue;
   ref: DemoDocRef;
 }
 
-export interface DemoQuerySnapshot<T = Record<string, any>> {
+export interface DemoQuerySnapshot<T = Record<string, DemoValue>> {
   docs: Array<DemoQueryDocSnapshot<T>>;
   empty: boolean;
   size: number;
@@ -99,7 +103,7 @@ export type DemoConstraint =
   | { type: 'orderBy'; field: string; direction: 'asc' | 'desc' }
   | { type: 'limit'; count: number };
 
-export type DemoDocumentData = Record<string, any>;
+export type DemoDocumentData = Record<string, DemoValue>;
 export type DemoFirestore = { kind: 'demo-firestore' };
 export interface DemoTransaction {
   get: <T = Record<string, unknown>>(docRef: DemoDocRef) => Promise<DemoDocSnapshot<T>>;

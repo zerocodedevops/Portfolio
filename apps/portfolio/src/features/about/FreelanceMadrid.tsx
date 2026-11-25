@@ -113,6 +113,7 @@ export default function FreelanceMadrid() {
 
                 <div className="mt-12 flex flex-wrap gap-4">
                   <button
+                    type="button"
                     onClick={() => {
                       navigate('/');
                       setTimeout(() => {
@@ -126,6 +127,7 @@ export default function FreelanceMadrid() {
                     ¿Hablamos de tu proyecto?
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       navigate('/desarrollo-web-pymes-madrid');
                       globalThis.scrollTo({ top: 0, behavior: 'smooth' });

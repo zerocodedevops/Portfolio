@@ -10,6 +10,8 @@ export interface BookingUser {
 export interface StaffMember {
   id: string;
   name: string;
+  role?: string;
+  active?: boolean;
   available?: boolean;
   services?: ServiceItem[];
   avatar?: string;
@@ -47,7 +49,7 @@ export interface AvailabilitySchedule {
   dayOfWeek: number;
   startTime: string;
   endTime: string;
-  isAvailable: boolean;
+  isAvailable?: boolean;
 }
 
 export interface PaymentDetails {

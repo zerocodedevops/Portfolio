@@ -25,6 +25,7 @@ export function CookieConsent() {
   const previousAnalytics = useRef(readCookieConsent()?.analytics ?? false);
   const dialogRef = useRef<HTMLElement>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: consent transition must restore focus when the dialog closes
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;

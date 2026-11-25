@@ -5,6 +5,7 @@ import { sileo } from "sileo";
 import { updateAvailability } from "@zerovanity/features/admin/staffActions";
 import { Clock, Save, Trash } from "lucide-react";
 import { useState } from "react";
+import type { AvailabilitySchedule } from "../../types";
 
 const DAYS = [
   { id: 1, label: "Lunes" },
@@ -21,7 +22,7 @@ export default function AvailabilityEditor({
   initialSchedule,
 }: {
   staffId: string;
-  initialSchedule: import("../../../types").AvailabilitySchedule[];
+  initialSchedule: AvailabilitySchedule[];
 }) {
   const [schedule, setSchedule] = useState(initialSchedule);
   const [isSaving, setIsSaving] = useState(false);

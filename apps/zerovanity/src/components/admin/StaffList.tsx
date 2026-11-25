@@ -4,9 +4,10 @@ import { toggleStaffStatus } from "@zerovanity/features/admin/staffActions";
 import { Check, User, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import type { ServiceItem, StaffMember } from "../../types";
 
 interface StaffListProps {
-  staff: import("../../../types").StaffMember[];
+  staff: StaffMember[];
 }
 
 import { sileo } from "sileo";
@@ -81,7 +82,7 @@ export default function StaffList({ staff: initialStaff }: StaffListProps) {
               Servicios
             </p>
             <div className="flex flex-wrap gap-2">
-              {member.services?.map((s: import("../../../types").ServiceItem) => (
+              {member.services?.map((s: ServiceItem) => (
                 <span
                   key={s.id}
                   className="text-xs px-2 py-1 bg-white/5 rounded-sm text-neutral-300 border border-white/5"

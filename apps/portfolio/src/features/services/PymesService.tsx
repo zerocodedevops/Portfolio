@@ -86,6 +86,7 @@ export default function PymesService() {
             <div className="flex flex-col sm:flex-row justify-center sm:items-start gap-3 sm:gap-4">
               <div className="flex flex-col w-full sm:w-auto">
                 <button
+                  type="button"
                   onClick={handleCtaClick}
                   className="px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-2xl shadow-glow transition-all flex items-center justify-center gap-2 w-full"
                 >
@@ -99,6 +100,7 @@ export default function PymesService() {
               </div>
               <div className="flex flex-col justify-start w-full sm:w-auto">
                 <button
+                  type="button"
                   onClick={() => {
                     const el = document.getElementById('projects');
                     if (el) {

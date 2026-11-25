@@ -56,7 +56,9 @@ export const BINANCE_TO_COINGECKO: Record<string, string> = Object.entries(
   COINGECKO_TO_BINANCE,
 ).reduce(
   (acc, [coingecko, binance]) => {
-    acc[binance] = coingecko;
+    // Several assets can share a trading pair (for example bitcoin and
+    // wrapped-bitcoin); keep the first canonical CoinGecko ID.
+    if (!(binance in acc)) acc[binance] = coingecko;
     return acc;
   },
   {} as Record<string, string>,

@@ -18,11 +18,7 @@ function Login() {
   const [createPasswordVisible, setCreatePasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [cargando, setCargando] = useState(false);
-
-  const validateEmail = (email: string) => /\S+@\S+\.\S+/.test(email);
-  const validatePassword = (password: string) => password.length >= 6;
-
+  const [cargando] = useState(false);
   const handleDemoOwnerLogin = () => {
     loginAsOwner();
     navigate('/dashboard', { replace: true });

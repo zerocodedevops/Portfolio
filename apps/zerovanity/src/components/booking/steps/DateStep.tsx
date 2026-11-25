@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@zerovanity/components/ui/button";
 import { getAvailableSlots } from "@zerovanity/features/booking/actions";
-import type { TimeSlot } from "../../../../types";
+import type { TimeSlot } from "../../../types";
 import { useBookingStore } from "@zerovanity/store/useBookingStore";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock } from "lucide-react";

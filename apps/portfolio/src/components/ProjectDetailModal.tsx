@@ -185,6 +185,7 @@ export function ProjectDetailModal({
                 )}
 
                 <button
+                  type="button"
                   onClick={onClose}
                   className="absolute top-4 right-4 p-2 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors"
                 >
@@ -240,9 +241,9 @@ export function ProjectDetailModal({
                         Arquitectura Técnica
                       </h3>
                       <div className="grid sm:grid-cols-2 gap-4">
-                        {caseStudy.architecture.map((item, idx) => (
+                        {caseStudy.architecture.map((item) => (
                           <div
-                            key={idx}
+                            key={`${item.title}-${item.desc}`}
                             className="p-4 bg-slate-50 dark:bg-dark-800 rounded-xl border border-slate-100 dark:border-dark-700 hover:border-indigo-500/30 transition-colors"
                           >
                             <div className="flex items-center gap-3 mb-2">
@@ -265,9 +266,9 @@ export function ProjectDetailModal({
                         Retos Superados
                       </h3>
                       <ul className="space-y-2">
-                        {caseStudy.challenges.map((challenge, idx) => (
+                        {caseStudy.challenges.map((challenge) => (
                           <li
-                            key={idx}
+                            key={challenge}
                             className="flex items-start gap-3 text-slate-600 dark:text-slate-300"
                           >
                             <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />

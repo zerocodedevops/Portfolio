@@ -102,6 +102,7 @@ export const RecaptchaV2 = forwardRef<RecaptchaV2Handle, RecaptchaV2Props>(
       },
     }), [onTokenChange]);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: retryKey is the explicit retry trigger
     useEffect(() => {
       let cancelled = false;
       const renderWidget = (api: RecaptchaApi) => {

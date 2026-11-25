@@ -70,6 +70,7 @@ export function RootErrorPage() {
 
         <div className="flex flex-col gap-3">
           <button
+            type="button"
             onClick={handleReload}
             className="flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-primary-600/20 active:scale-95"
           >
@@ -78,6 +79,7 @@ export function RootErrorPage() {
           </button>
           
           <button
+            type="button"
             onClick={handleGoHome}
             className="flex items-center justify-center gap-2 bg-dark-800 hover:bg-dark-700 text-dark-100 px-8 py-4 rounded-xl font-bold transition-all duration-300 active:scale-95"
           >

@@ -1,25 +1,29 @@
+import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import Header from '@/components/common/Header';
+import Header from '../../../src/components/common/Header';
 
-describe.skip('Header Component', () => {
-  it('renders logo and navigation links', () => {
+describe('Header Component', () => {
+  it('renders brand, navigation links, and primary CTA', () => {
     render(
       <BrowserRouter>
         <Header />
       </BrowserRouter>
     );
 
-    expect(screen.getByText('Zero Delay')).toBeInTheDocument();
-    expect(screen.getByText('QUIENES SOMOS')).toBeInTheDocument();
-    expect(screen.getByText('SERVICIOS')).toBeInTheDocument();
-    expect(screen.getByText('CONTACTO')).toBeInTheDocument();
-    expect(screen.getAllByText('Pide Presupuesto')[0]).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /ZeroDelay, inicio/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '/servicios');
+    expect(screen.getByRole('link', { name: 'Cómo trabajamos' })).toHaveAttribute('href', '/nosotros');
+    expect(screen.getByRole('link', { name: 'Rutas' })).toHaveAttribute('href', '/ubicacion');
+    expect(screen.getByRole('link', { name: /Planificar mudanza/i })).toHaveAttribute(
+      'href',
+      '/contacto'
+    );
   });
 
-  it('mobile menu toggles when button is clicked', () => {
-    // Mock window.innerWidth to simulate mobile device
+  it('toggles mobile menu aria-expanded state when button is clicked', () => {
     window.innerWidth = 500;
     window.dispatchEvent(new Event('resize'));
 
@@ -29,15 +33,21 @@ describe.skip('Header Component', () => {
       </BrowserRouter>
     );
 
-    const toggleButton = screen.getByLabelText('Toggle menu');
-    expect(toggleButton).toBeInTheDocument();
+    const toggleButton = screen.getByRole('button', { name: 'Abrir menú' });
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
 
-    // Menu should be closed initially (or at least check that we can open it)
     fireEvent.click(toggleButton);
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Cerrar menú' })).toBeInTheDocument();
 
-    // After click, we expect mobile menu items to be visible.
-    // Since we reuse links, we check if they are present.
-    // Note: In a real mobile test we might check for visibility or specific mobile classes.
-    expect(screen.getByText('QUIENES SOMOS')).toBeInTheDocument();
+    // Clicking brand logo closes mobile menu (covers line 10 onClick)
+    fireEvent.click(screen.getByRole('link', { name: /ZeroDelay, inicio/i }));
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
+
+    // Re-open and click a nav link to close mobile menu (covers line 12 onClick)
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('link', { name: 'Servicios' }));
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
   });
 });

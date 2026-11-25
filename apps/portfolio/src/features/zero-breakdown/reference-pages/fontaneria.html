@@ -6,7 +6,7 @@
 <section class="relative w-full overflow-hidden bg-surface-container-low pt-12 pb-24">
 <!-- Fondo decorativo SVG con ondas sutiles de agua -->
 <div class="absolute inset-0 pointer-events-none opacity-40">
-<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
+<svg aria-hidden="true" class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
 <path class="text-surface-container-high/40" d="M0,192 C320,250 420,120 720,180 C1020,240 1180,100 1440,160 L1440,600 L0,600 Z" fill="currentColor">
 <animate attributename="d" dur="14s" repeatcount="indefinite" values="M0,192 C320,250 420,120 720,180 C1020,240 1180,100 1440,160 L1440,600 L0,600 Z;
                     M0,160 C360,110 500,260 800,190 C1100,120 1260,240 1440,180 L1440,600 L0,600 Z;
@@ -106,8 +106,8 @@
 <div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
 <span>Mín: 1.5 BAR</span>
 <div class="flex gap-2">
-<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface transition-all" data-zb-action="adjustPressure(-0.5)">Test -0.5</button>
-<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface transition-all" data-zb-action="adjustPressure(0.5)">Test +0.5</button>
+<button type="button" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface transition-all" data-zb-action="adjustPressure(-0.5)">Test -0.5</button>
+<button type="button" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface transition-all" data-zb-action="adjustPressure(0.5)">Test +0.5</button>
 </div>
 <span>Nominal: 6.0 BAR</span>
 </div>
@@ -320,7 +320,7 @@
 <div class="flex flex-col gap-4">
 <!-- Caso 1 -->
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm transition-all duration-300">
-<button class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-1)">
+<button type="button" class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-1)">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined">water_damage</span>
@@ -351,7 +351,7 @@
 </div>
 <!-- Caso 2 -->
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm transition-all duration-300">
-<button class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-2)">
+<button type="button" class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-2)">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined">speed</span>
@@ -382,7 +382,7 @@
 </div>
 <!-- Caso 3 -->
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm transition-all duration-300">
-<button class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-3)">
+<button type="button" class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-3)">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined">delete_sweep</span>
@@ -413,7 +413,7 @@
 </div>
 <!-- Caso 4 -->
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm transition-all duration-300">
-<button class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-4)">
+<button type="button" class="w-full p-6 text-left flex items-center justify-between hover:bg-surface-container-low/50 transition-colors" data-zb-action="toggleFaq(faq-4)">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined">architecture</span>
@@ -484,7 +484,7 @@
 <span class="material-symbols-outlined text-[28px]">phone_in_talk</span>
               912 622 712
             </a>
-<button class="w-full py-3.5 px-6 bg-surface-container-highest text-on-surface rounded font-label-md text-label-md uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest transition-all" data-zb-action="openModal">
+<button type="button" class="w-full py-3.5 px-6 bg-surface-container-highest text-on-surface rounded font-label-md text-label-md uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest transition-all" data-zb-action="openModal">
 <span class="material-symbols-outlined text-[20px]">assignment</span>
               Pedir Presupuesto o Inspección
             </button>
@@ -507,7 +507,7 @@
 <span class="font-label-sm text-label-sm text-on-surface-variant">ZeroLeaks • Contacto</span>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" data-zb-action="closeModal">
+<button type="button" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" data-zb-action="closeModal">
 <span class="material-symbols-outlined text-[20px]">close</span>
 </button>
 </div>

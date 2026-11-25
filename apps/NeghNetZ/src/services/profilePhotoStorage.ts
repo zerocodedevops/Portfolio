@@ -7,7 +7,6 @@ const PROFILE_PHOTO_TYPES: Record<string, string> = {
   'image/png': 'png',
   'image/webp': 'webp',
 };
-const SIGNED_URL_TTL_SECONDS = 60 * 60 * 24;
 
 export function isProfilePhotoReference(value: string) {
   return value.startsWith(PROFILE_PHOTO_PREFIX);

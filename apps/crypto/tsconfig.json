@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../portfolio/src/*"]
+    }
+  },
+  "include": ["api", "components", "context", "hooks", "pages", "services", "types", "utils", "routes.tsx"],
+  "exclude": ["node_modules", "coverage", "tests", "vitest.config.ts"]
+}

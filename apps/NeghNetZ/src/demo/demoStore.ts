@@ -372,6 +372,9 @@ export function onSnapshot<T = DemoDocumentData>(
 ): DemoUnsubscribe;
 export function onSnapshot<T = DemoDocumentData>(
   target: DemoDocRef | DemoCollectionRef | DemoQuery,
+  // This overload implementation dispatches two distinct snapshot shapes.
+  // The public overloads preserve each shape for callers.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onNext: (snapshot: any) => void,
   _onError?: (error: Error & { code?: string }) => void
 ): DemoUnsubscribe {

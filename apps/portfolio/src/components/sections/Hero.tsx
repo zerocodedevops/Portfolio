@@ -179,16 +179,62 @@ export function Hero() {
 
 					<div className="grid gap-12 lg:grid-cols-12 lg:items-start">
 						<div className="lg:col-span-4">
-							<figure>
-								<div className="overflow-hidden border border-[#E2DFD7] bg-[#EFECE6]">
-									<motion.img
-										style={{ scale: photoScale, y: photoY }}
-										src={profilePhoto}
-										alt="David G., desarrollador y responsable técnico de ZeroCode DevOps"
-										className="aspect-4/5 w-full object-cover object-top"
-										loading="lazy"
-										decoding="async"
-									/>
+							<figure className="group relative mx-auto max-w-sm lg:mx-0">
+								{/* Placa base arquitectónica con rotación sutil que se alinea en hover */}
+								<div
+									aria-hidden="true"
+									className={`pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 border border-[#111111]/15 bg-[#EAE7DF] transition-transform duration-500 ease-out ${
+										prefersReducedMotion
+											? ""
+											: "-rotate-2 group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:rotate-0"
+									}`}
+								/>
+
+								<div className="relative overflow-hidden border border-[#111111]/15 bg-[#EFECE6]">
+									{/* Cabecera técnica integrada */}
+									<div className="flex items-center justify-between border-b border-[#111111]/10 bg-[#F7F6F3] px-3.5 py-2">
+										<span className="font-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5B57]">
+											{"REF // FOUNDER-01"}
+										</span>
+										<span className="inline-flex items-center gap-1.5 font-tech text-[10px] uppercase tracking-wider text-[#0077CC]">
+											<span className="h-1.5 w-1.5 rounded-full bg-[#0077CC]" />
+											Madrid · ES
+										</span>
+									</div>
+
+									{/* Fotografía con transición suave */}
+									<div className="relative overflow-hidden">
+										<motion.img
+											style={{ scale: photoScale, y: photoY }}
+											src={profilePhoto}
+											alt="David G., desarrollador y responsable técnico de ZeroCode DevOps"
+											className={`aspect-4/5 w-full object-cover object-top transition-transform duration-700 ease-out ${
+												prefersReducedMotion ? "" : "group-hover:scale-[1.025]"
+											}`}
+											loading="lazy"
+											decoding="async"
+										/>
+										<div
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#111111]/45 via-[#111111]/10 to-transparent"
+										/>
+									</div>
+
+									{/* Pie editorial con línea de acento expansiva */}
+									<figcaption className="flex items-center justify-between border-t border-[#111111]/10 bg-[#F7F6F3] px-4 py-3">
+										<div>
+											<p className="font-editorial text-lg leading-none text-[#111111]">
+												David G.
+											</p>
+											<p className="font-tech mt-1 text-[10px] uppercase tracking-widest text-[#5C5B57]">
+												Lead Dev &amp; Ops
+											</p>
+										</div>
+										<span
+											aria-hidden="true"
+											className="h-0.5 w-6 bg-[#0077CC] transition-all duration-500 ease-out group-hover:w-12"
+										/>
+									</figcaption>
 								</div>
 							</figure>
 						</div>
@@ -199,10 +245,13 @@ export function Hero() {
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, amount: 0.3 }}
 								transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-								className="text-[clamp(1.85rem,3.4vw,3rem)] font-semibold leading-[1.06] tracking-tight text-[#111111]"
+								className="text-[clamp(1.45rem,2.3vw,2.2rem)] font-semibold leading-[1.12] tracking-tight text-[#111111]"
 							>
-								Soy David G., desarrollador y responsable técnico de ZeroCode
-								DevOps.
+								<span className="lg:block">Soy David G., desarrollador y</span>
+								<span className="lg:block">
+									{" "}
+									responsable técnico de ZeroCode DevOps.
+								</span>
 							</motion.h2>
 							<p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#5C5B57] md:text-lg">
 								Trabajo de forma directa con cada cliente para diseñar y

@@ -44,11 +44,11 @@ export function CodeWindow() {
         {/* Code Content */}
         <div className="p-6 font-mono text-sm sm:text-base leading-relaxed overflow-x-auto">
           {codeLines.map((line, i) => (
-            <div key={i} className="flex gap-4">
+            <div key={line.text} className="flex gap-4">
               <span className="text-dark-400 select-none w-5 text-right">{i + 1}</span>
               <span className={`${line.indent ? 'pl-4' : ''}`}>
-                {line.text.split(' ').map((word, j) => (
-                  <span key={j} className={line.color}>{word}{j < line.text.split(' ').length - 1 ? ' ' : ''}</span>
+                {line.text.split(' ').map((word, j, words) => (
+                  <span key={word || `space-${j}`} className={line.color}>{word}{j < words.length - 1 ? ' ' : ''}</span>
                 ))}
               </span>
             </div>

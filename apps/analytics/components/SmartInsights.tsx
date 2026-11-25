@@ -6,6 +6,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
+import type { TranslationKey } from "../i18n/translations";
 import type { DashboardData } from "../types";
 import {
   premiumColors,
@@ -15,7 +16,7 @@ import {
 } from "../utils/premiumTheme";
 
 interface SmartInsightsProps {
-  readonly data: DashboardData;
+  readonly data?: DashboardData;
   readonly isLoading?: boolean;
 }
 
@@ -28,7 +29,7 @@ interface Insight {
 
 const generateInsights = (
   data: DashboardData,
-  t: (key: string) => string,
+  t: (key: TranslationKey) => string,
 ): Insight[] => {
   const insights: Insight[] = [];
   const upTrends = Object.values(data.kpi).filter(
@@ -119,6 +120,8 @@ export function SmartInsights({ data, isLoading = false }: SmartInsightsProps) {
       </div>
     );
   }
+
+  if (!data) return null;
 
   const insights = generateInsights(data, t);
 
