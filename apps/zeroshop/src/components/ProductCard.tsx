@@ -52,6 +52,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
           <button
             type="button"
+            aria-label={`Añadir ${product.title} a la cesta`}
             onClick={() =>
               dispatch(
                 addToCart({

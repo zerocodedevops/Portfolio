@@ -6,7 +6,16 @@
     "apps/*"
   ],
   "overrides": {
-    "qs": "6.16.0",
+    "qs": "6.16.1",
+    "body-parser": "1.20.9",
+    "undici": "7.30.1",
+    "i18next": "26.7.2",
+    "@stryker-mutator/core": {
+      "minimatch": "11.0.9"
+    },
+    "workbox-build@7.4.1": {
+      "glob": "14.0.6"
+    },
     "concurrently": {
       "shell-quote": "1.12.0"
     }
@@ -46,7 +55,7 @@
     "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.4.27",
     "concurrently": "^9.2.1",
-    "eslint": "^10.1.0",
+    "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^29.0.1",
     "postcss": "^8.5.8",
@@ -58,7 +67,7 @@
     "turbo": "^2.9.3",
     "typescript": "^5.9.3",
     "vite": "^8.0.1",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.12"
   },
   "packageManager": "npm@11.12.0"
 }

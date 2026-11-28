@@ -14,7 +14,9 @@ function Redirector() {
 
   useEffect(() => {
     let active = true;
+    let generation = 0;
     const unsubscribeAuth = onAuthStateChanged(auth, async (userAuth) => {
+      const currentGeneration = ++generation;
       if (!userAuth) {
         logger.log("Redirector: No hay usuario autenticado");
         navigate('/login', { replace: true });
@@ -24,11 +26,11 @@ function Redirector() {
 
       try {
         if (isDeveloperEmail(userAuth.email)) {
-          if (active) navigate('/developer', { replace: true });
+          if (active && generation === currentGeneration) navigate('/developer', { replace: true });
           return;
         }
         const profile = await findResidentProfile(userAuth);
-        if (!active) return;
+        if (!active || generation !== currentGeneration) return;
         if (!profile) {
           logger.warn("Redirector: Usuario no encontrado en la colección 'vecinos'");
           navigate('/login', { replace: true });
@@ -40,13 +42,14 @@ function Redirector() {
         }
       } catch (error) {
         logger.error('Redirector: No se pudo resolver la ficha de vecino:', error);
-        if (active) navigate('/login', { replace: true });
+        if (active && generation === currentGeneration) navigate('/login', { replace: true });
       } finally {
-        if (active) setCargando(false);
+        if (active && generation === currentGeneration) setCargando(false);
       }
     });
     return () => {
       active = false;
+      generation++;
       unsubscribeAuth();
     };
   }, [navigate]);

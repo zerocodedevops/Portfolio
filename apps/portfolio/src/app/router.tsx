@@ -72,14 +72,12 @@ const router = createBrowserRouter(
           path: 'proyectos/zeroshop/*',
           element: (
             <Suspense fallback={<PageLoader text="Abriendo demo Zero Shop..." />}>
-              <>
-                <Seo
-                  title="Demo de catálogo interactivo | Zero Shop"
-                  description="Explora Zero Shop, una demo interactiva con catálogo filtrable, búsqueda por voz y flujo simulado."
-                  url="https://zerocode-devops.com/proyectos/zeroshop"
-                />
-                <ZeroShopApp />
-              </>
+              <Seo
+                title="Demo de catálogo interactivo | Zero Shop"
+                description="Explora Zero Shop, una demo interactiva con catálogo filtrable, búsqueda por voz y flujo simulado."
+                url="https://zerocode-devops.com/proyectos/zeroshop"
+              />
+              <ZeroShopApp />
             </Suspense>
           ),
         },

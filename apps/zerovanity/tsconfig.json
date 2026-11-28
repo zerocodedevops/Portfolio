@@ -17,5 +17,5 @@
     }
   },
   "include": ["src"],
-  "exclude": ["src/i18n/request.ts", "src/routes.tsx"]
+  "exclude": ["src/routes.tsx"]
 }

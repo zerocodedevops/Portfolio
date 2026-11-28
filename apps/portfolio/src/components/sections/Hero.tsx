@@ -1,41 +1,20 @@
 import {
-	type MotionValue,
 	motion,
 	useReducedMotion,
 	useScroll,
 	useTransform,
 } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import profilePhoto from "@/assets/perfil-david-portada-user.webp";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 const HeroCanvas3D = lazy(() =>
 	import("./HeroCanvas3D").then((module) => ({ default: module.HeroCanvas3D })),
 );
 
-const manifestoWords =
-	"Creemos en una web rápida, legible y bien estructurada. Evitamos el ruido visual, las plantillas sobrecargadas y las capas comerciales innecesarias. Apostamos por soluciones técnicas honestas, interfaces cuidadas y prototipos interactivos que permiten validar el enfoque antes de tomar decisiones."
-		.split(" ")
-		.map((word, position) => ({ id: `${position}-${word}`, word }));
-
-function ScrubbedWord({
-	word,
-	progress,
-	range,
-}: {
-	readonly word: string;
-	readonly progress: MotionValue<number>;
-	readonly range: [number, number];
-}) {
-	const opacity = useTransform(progress, range, [0.18, 1]);
-	return (
-		<>
-			<motion.span style={{ opacity }} className="inline-block">
-				{word}
-			</motion.span>{" "}
-		</>
-	);
-}
+const manifestoText =
+	"Creemos en una web rápida, legible y bien estructurada. Evitamos el ruido visual, las plantillas sobrecargadas y las capas comerciales innecesarias. Apostamos por soluciones técnicas honestas, interfaces cuidadas y prototipos interactivos que permiten validar el enfoque antes de tomar decisiones.";
 
 const principles = [
 	{
@@ -60,8 +39,22 @@ const principles = [
 
 export function Hero() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
+	const [showCanvas3D, setShowCanvas3D] = useState(false);
 	const stageTrackRef = useRef<HTMLElement>(null);
 	const studioRef = useRef<HTMLElement>(null);
+
+	useEffect(() => {
+		const win = globalThis as typeof globalThis & {
+			requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+			cancelIdleCallback?: (id: number) => void;
+		};
+		if (win.requestIdleCallback) {
+			const id = win.requestIdleCallback(() => setShowCanvas3D(true), { timeout: 250 });
+			return () => win.cancelIdleCallback?.(id);
+		}
+		const timer = setTimeout(() => setShowCanvas3D(true), 120);
+		return () => clearTimeout(timer);
+	}, []);
 
 	const { scrollYProgress: heroScroll } = useScroll({
 		target: stageTrackRef,
@@ -116,9 +109,11 @@ export function Hero() {
 						style={{ scale: stageScale, borderRadius: stageRadius }}
 						className="relative min-h-[calc(100svh-4.5rem)] overflow-hidden bg-[#09090B] text-[#F7F6F3] md:min-h-[calc(100svh-4.5rem)]"
 					>
-						<Suspense fallback={null}>
-							<HeroCanvas3D reducedMotion={prefersReducedMotion} />
-						</Suspense>
+						{showCanvas3D && (
+							<Suspense fallback={null}>
+								<HeroCanvas3D reducedMotion={prefersReducedMotion} />
+							</Suspense>
+						)}
 						<motion.div
 							style={{ y: titleY, opacity: titleOpacity }}
 							className="absolute inset-0 z-10 flex flex-col justify-between p-6 sm:p-8 lg:p-10"
@@ -146,12 +141,16 @@ export function Hero() {
 									Construimos sitios web rápidos y aplicaciones con código a medida y trato directo, sin intermediarios.
 								</p>
 								<div className="flex flex-wrap items-center gap-3">
-									<a href="#contacto" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
-										<span>Solicitar propuesta</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
-									</a>
-									<a href="#projects" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#111114]/75 px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
-										<span>Explorar proyectos</span><ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
-									</a>
+									<Magnetic>
+										<a href="#contacto" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
+											<span>Solicitar propuesta</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
+										</a>
+									</Magnetic>
+									<Magnetic>
+										<a href="#projects" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#111114]/75 px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
+											<span>Explorar proyectos</span><ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+										</a>
+									</Magnetic>
 								</div>
 							</div>
 						</motion.div>
@@ -253,40 +252,24 @@ export function Hero() {
 									responsable técnico de ZeroCode DevOps.
 								</span>
 							</motion.h2>
-							<p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#5C5B57] md:text-lg">
+							<p className="mt-5 max-w-[58ch] text-pretty text-base leading-relaxed text-[#5C5B57] md:text-lg">
 								Trabajo de forma directa con cada cliente para diseñar y
 								programar soluciones digitales claras, mantenibles y adaptadas a
 								la necesidad real de su negocio.
 							</p>
 
 							<motion.blockquote
-								initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+								initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
 								whileInView={{ opacity: 1, y: 0 }}
-								viewport={{ once: true, amount: 0.3 }}
-								transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+								viewport={{ once: true, amount: 0.25 }}
+								transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
 								className="mt-10 border-l-2 border-[#0077CC] pl-6 md:pl-8"
 							>
 								<p className="font-tech mb-2 text-[11px] uppercase tracking-widest text-[#5C5B57]">
 									MANIFIESTO
 								</p>
-								<p className="font-editorial text-2xl leading-snug text-[#111111] md:text-3xl">
-									{prefersReducedMotion
-										? manifestoWords.map((item) => item.word).join(" ")
-										: manifestoWords.map((item, idx) => {
-												const start = idx / manifestoWords.length;
-												const end = Math.min(
-													start + 1.6 / manifestoWords.length,
-													1,
-												);
-												return (
-													<ScrubbedWord
-														key={item.id}
-														word={item.word}
-														progress={studioScroll}
-														range={[start * 0.75, end * 0.75 + 0.15]}
-													/>
-												);
-											})}
+								<p className="font-editorial text-pretty text-2xl leading-snug text-[#111111] md:text-3xl">
+									{manifestoText}
 								</p>
 							</motion.blockquote>
 

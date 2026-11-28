@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { auth, getDemoRoleMode, switchDemoRole } from '../../demo/demoAuth';
+import { auth, getDemoRoleMode, loginAsBoardExecutive, switchDemoRole } from '../../demo/demoAuth';
 import { db } from '../../demo/demoStore';
 import { signOut } from '../../demo/demoAuth';
 import { doc, onSnapshot } from '../../demo/demoStore';
@@ -143,8 +143,7 @@ function Header({ datosVecino }: { datosVecino: VecinoData | null }) {
       queueMicrotask(() => switchDemoRole('propietario'));
     } else {
       const nextRoute = pathname.startsWith('/admin') ? pathname : '/admin/panel';
-      switchDemoRole('admin');
-      navigate(nextRoute, { replace: true });
+      void loginAsBoardExecutive().then(() => navigate(nextRoute, { replace: true }));
     }
   };
 

@@ -37,6 +37,7 @@ export default function CartSidebar() {
               </h2>
               <button
                 type="button"
+                aria-label="Cerrar cesta"
                 onClick={() => dispatch(toggleCart())}
                 className="p-2 hover:bg-slate-100 rounded-full transition-colors"
               >
@@ -89,6 +90,7 @@ export default function CartSidebar() {
                         <div className="flex items-center gap-2 bg-slate-50 rounded-lg p-1">
                           <button
                             type="button"
+                            aria-label={`Reducir cantidad de ${item.title}`}
                             onClick={() =>
                               dispatch(
                                 updateQuantity({
@@ -106,6 +108,7 @@ export default function CartSidebar() {
                           </span>
                           <button
                             type="button"
+                            aria-label={`Aumentar cantidad de ${item.title}`}
                             onClick={() =>
                               dispatch(
                                 updateQuantity({
@@ -122,6 +125,7 @@ export default function CartSidebar() {
                         <button
                           type="button"
                           onClick={() => dispatch(removeFromCart(item.id))}
+                            aria-label={`Eliminar ${item.title} de la cesta`}
                           className="text-red-400 hover:text-red-500 p-1"
                         >
                           <Trash2 className="w-4 h-4" />

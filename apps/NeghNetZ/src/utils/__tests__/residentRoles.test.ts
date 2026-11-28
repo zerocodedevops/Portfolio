@@ -11,6 +11,7 @@ import {
   canConveneOrPublish,
   canModerateCommunity,
   canVoteOrSpeakInMeetings,
+  hasAdministrationNavigation,
 } from '../residentRoles';
 
 // ---------------------------------------------------------------------------
@@ -142,6 +143,10 @@ describe('isBoardVocal', () => {
     const resident = makeResident({ cargo: '' });
     expect(isBoardVocal(resident)).toBe(false);
   });
+
+  it('does not match vocal as a substring of another word', () => {
+    expect(isBoardVocal(makeResident({ cargo: 'vocalista' }))).toBe(false);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -171,6 +176,10 @@ describe('isDeveloperEmail', () => {
 
   it('returns false for an empty string', () => {
     expect(isDeveloperEmail('')).toBe(false);
+  });
+
+  it('trims whitespace around the developer email', () => {
+    expect(isDeveloperEmail(`  ${DEVELOPER_EMAIL}  `)).toBe(true);
   });
 });
 
@@ -209,6 +218,28 @@ describe('hasAdministratorAccess', () => {
   it('returns false for a regular propietario without any special role', () => {
     const resident = makeResident({ rol: 'propietario', cargo: '' });
     expect(hasAdministratorAccess(resident)).toBe(false);
+  });
+
+  it('does not grant board executives admin access when the property-admin setting is missing', () => {
+    expect(hasAdministratorAccess(makeResident({ rol: 'propietario', cargo: 'presidente' }))).toBe(false);
+  });
+});
+
+describe('hasAdministrationNavigation', () => {
+  it('shows the administration menu to a property administrator', () => {
+    expect(hasAdministrationNavigation(makeResident({ rol: 'administrador', cargo: 'administrador de fincas' }))).toBe(true);
+  });
+
+  it('shows the administration menu to board executives even when a property administrator exists', () => {
+    expect(hasAdministrationNavigation(makeResident({
+      rol: 'propietario', cargo: 'vicepresidenta', tieneAdministradorFincas: true,
+    }))).toBe(true);
+  });
+
+  it('does not show the administration menu to ordinary residents or missing profiles', () => {
+    expect(hasAdministrationNavigation(makeResident({ rol: 'propietario', cargo: 'vocal' }))).toBe(false);
+    expect(hasAdministrationNavigation(null)).toBe(false);
+    expect(hasAdministrationNavigation(undefined)).toBe(false);
   });
 });
 

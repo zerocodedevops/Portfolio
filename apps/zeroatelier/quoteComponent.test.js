@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
+
+const workspaceRoot = process.cwd().includes(`apps${process.platform === 'win32' ? '\\' : '/'}zeroplague`)
+  ? resolve(process.cwd(), '..', 'zeroatelier')
+  : resolve(process.cwd(), 'apps/zeroatelier');
+const html = readFileSync(resolve(workspaceRoot, 'index.html'), 'utf8');
+const htmlWithLocalTailwindStub = html.replace(
+  '<script src="https://cdn.tailwindcss.com"></script>',
+  '<script>window.tailwind = { config: {} };</script>',
+);
+const quoteConfigSource = readFileSync(resolve(workspaceRoot, 'quoteConfig.js'), 'utf8');
+
+describe('ZeroAtelier integrated gallery and quote component', () => {
+  let dom;
+  let window;
+  let document;
+
+  beforeEach(() => {
+    dom = new JSDOM(htmlWithLocalTailwindStub, { runScripts: 'dangerously', url: 'https://zeroatelier.test/' });
+    ({ window } = dom);
+    ({ document } = window);
+    window.eval(`${quoteConfigSource}\nwindow.ZeroAtelierQuoteConfig = ZeroAtelierQuoteConfig;`);
+    document.getElementById('contacto').scrollIntoView = () => {};
+  });
+
+  afterEach(() => dom.window.close());
+
+  it('filters gallery cards and restores all cards with the Todo filter', () => {
+    const items = [...document.querySelectorAll('#gallery-grid .gallery-item')];
+    const sportButton = document.querySelector('#gallery-filter-buttons button[onclick*="deporte"]');
+
+    window.filterGallery('deporte', sportButton);
+
+    const visibleSports = items.filter((item) => item.style.display !== 'none');
+    expect(visibleSports.length).toBeGreaterThan(0);
+    expect(visibleSports.every((item) => item.dataset.category.split(/\s+/).includes('deporte'))).toBe(true);
+    expect(sportButton.classList.contains('bg-primary')).toBe(true);
+
+    window.filterGallery('todo', document.querySelector('#gallery-filter-buttons button[onclick*="todo"]'));
+    expect(items.filter((item) => item.style.display !== 'none')).toHaveLength(items.length);
+  });
+
+  it('opens a project detail and transfers its title to the quote notes', () => {
+    const modal = document.querySelector('#project-modal');
+    const notes = document.querySelector('#form-notas');
+
+    window.openProjectModal('Marco floral', 'Arte', 'Marco artesanal con cristal museo');
+    expect(modal.hidden).toBe(false);
+    expect(document.querySelector('#modal-title').textContent).toBe('Marco floral');
+    expect(document.querySelector('#modal-category').textContent).toBe('Especialidad: ARTE');
+    expect(document.querySelector('#modal-description').textContent).toBe('Marco artesanal con cristal museo');
+
+    window.applyProjectToQuote();
+    expect(notes.value).toContain('Marco floral');
+    window.closeProjectModal();
+    expect(modal.hidden).toBe(true);
+  });
+
+  it('transfers actual moulding, passe-partout, and glass choices into the request', () => {
+    const moulding = [...document.querySelectorAll('.moulding-opt')]
+      .find((button) => button.getAttribute('onclick')?.includes('Madera Oscura Wengué'));
+    const passepartout = [...document.querySelectorAll('.pp-opt')]
+      .find((button) => button.textContent.includes('Crema'));
+
+    window.event = { currentTarget: moulding };
+    window.setMoulding('wengue', '#2d221e', '24px solid #2d221e', 'Madera Oscura Wengué');
+    window.event = { currentTarget: passepartout };
+    window.setPassepartout('#ece3d4', 'Crema Cálido');
+    document.querySelector('#configurador input[value="anti-reflejo"]').click();
+
+    expect(document.querySelector('#preview-caption').textContent).toContain('Madera Oscura Wengué');
+    expect(document.querySelector('#preview-caption').textContent).toContain('Crema Cálido');
+    expect(document.querySelector('#preview-caption').textContent).toContain('Antirreflejante');
+
+    window.transferCustomConfigToForm();
+    expect(document.querySelector('#form-config-specs').classList.contains('hidden')).toBe(false);
+    expect(document.querySelector('#form-config-text').textContent).toContain('Madera Oscura Wengué');
+    expect(document.querySelector('#form-config-text').textContent).toContain('Crema Cálido');
+    expect(document.querySelector('#form-notas').value).toContain('Configuración visualizador:');
+    expect(document.querySelector('#frame-glass-layer').style.opacity).toBe('0.04');
+  });
+});

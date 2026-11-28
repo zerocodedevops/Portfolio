@@ -121,6 +121,7 @@ function Navbar() {
               <button
                 type="button"
                 onClick={() => dispatch(toggleCart())}
+                aria-label={`Abrir cesta${itemCount > 0 ? ` (${itemCount})` : ""}`}
                 className="relative p-2 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <ShoppingCart className="w-6 h-6" />

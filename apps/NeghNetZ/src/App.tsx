@@ -71,8 +71,9 @@ function App() {
       ? '/proyectos/neighnet'
       : '/';
 
+
   return (
-    <Router basename={routerBasename} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Router basename={routerBasename}>
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
           {/* Rutas públicas y de estado inicial */}

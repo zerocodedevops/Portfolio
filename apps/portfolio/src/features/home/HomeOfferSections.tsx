@@ -9,6 +9,7 @@ import {
 	useTransform,
 	useVelocity,
 } from "framer-motion";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { ArrowUpRight, Check, MessageCircle, Plus } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -377,26 +378,30 @@ export function HomePricingSection() {
 						</div>
 
 						<div className="mt-8 flex flex-wrap gap-3 border-t border-[#E2DFD7] pt-6">
-							<a
-								href="#contacto"
-								className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-							>
-								<span>Consultar presupuesto</span>
-								<ArrowUpRight
-									className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-									strokeWidth={1.5}
-									aria-hidden="true"
-								/>
-							</a>
-							<a
-								href="https://wa.me/34912622712?text=Hola%2C%20quiero%20consultar%20presupuesto%20para%20el%20Nivel%201%20Lanzamiento%20Esencial."
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#111111] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#F7F6F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-							>
-								<MessageCircle className="h-4 w-4" aria-hidden="true" />
-								<span>WhatsApp</span>
-							</a>
+							<Magnetic>
+								<a
+									href="#contacto"
+									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+								>
+									<span>Consultar presupuesto</span>
+									<ArrowUpRight
+										className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+										strokeWidth={1.5}
+										aria-hidden="true"
+									/>
+								</a>
+							</Magnetic>
+							<Magnetic>
+								<a
+									href="https://wa.me/34912622712?text=Hola%2C%20quiero%20consultar%20presupuesto%20para%20el%20Nivel%201%20Lanzamiento%20Esencial."
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#111111] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#F7F6F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+								>
+									<MessageCircle className="h-4 w-4" aria-hidden="true" />
+									<span>WhatsApp</span>
+								</a>
+							</Magnetic>
 						</div>
 					</section>
 
@@ -446,17 +451,19 @@ export function HomePricingSection() {
 						</div>
 
 						<div className="mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6">
-							<a
-								href="#contacto"
-								className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-							>
-								<span>Solicitar diagnóstico</span>
-								<ArrowUpRight
-									className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-									strokeWidth={1.5}
-									aria-hidden="true"
-								/>
-							</a>
+							<Magnetic>
+								<a
+									href="#contacto"
+									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+								>
+									<span>Solicitar diagnóstico</span>
+									<ArrowUpRight
+										className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+										strokeWidth={1.5}
+										aria-hidden="true"
+									/>
+								</a>
+							</Magnetic>
 						</div>
 					</section>
 				</div>

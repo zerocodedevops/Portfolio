@@ -236,6 +236,23 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
+export function calculatePricingTotal(
+	selections: Record<string, boolean>,
+	selectedPack: string | null,
+): number {
+	const items = Object.values(CATEGORIES).flatMap((category) => category.items);
+	if (!selectedPack) {
+		return items.reduce((total, item) => total + (selections[item.id] ? item.price : 0), 0);
+	}
+
+	const pack = PACKS[selectedPack as keyof typeof PACKS];
+	const included = new Set(pack.items);
+	return items.reduce(
+		(total, item) => total + (selections[item.id] && !included.has(item.id) ? item.price : 0),
+		pack.price,
+	);
+}
+
 export function PricingConfigurator() {
   const [selections, setSelections] = useState<Record<string, boolean>>({});
   const [selectedPack, setSelectedPack] = useState<string | null>(null);
@@ -285,27 +302,10 @@ export function PricingConfigurator() {
     setSelections(newSelections);
   };
 
-  const totalPrice = useMemo(() => {
-    let total = 0;
-    const allItems = Object.values(CATEGORIES).flatMap((cat) => cat.items);
-
-    if (selectedPack) {
-      const pack = PACKS[selectedPack as keyof typeof PACKS];
-      total += pack.price;
-      const packItemsSet = new Set(pack.items);
-
-      allItems.forEach((item) => {
-        if (selections[item.id] && !packItemsSet.has(item.id)) {
-          total += item.price;
-        }
-      });
-    } else {
-      allItems.forEach((item) => {
-        if (selections[item.id]) total += item.price;
-      });
-    }
-    return total;
-  }, [selections, selectedPack]);
+  const totalPrice = useMemo(
+		() => calculatePricingTotal(selections, selectedPack),
+		[selections, selectedPack],
+	);
 
   const selectedCount = Object.values(selections).filter(Boolean).length;
 
@@ -363,6 +363,15 @@ export function PricingConfigurator() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => applyPack(id)}
+            role="button"
+            tabIndex={0}
+            aria-pressed={selectedPack === id}
+            onKeyDown={(event) => {
+				if (event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+					applyPack(id);
+				}
+			}}
             className={cn(
               selectedPack === id
                 ? 'border-primary-500 bg-primary-500/10 shadow-glow'
@@ -456,6 +465,15 @@ export function PricingConfigurator() {
                     key={item.id}
                     whileHover={{ y: -2 }}
                     onClick={() => toggleSelection(item.id)}
+                    role="checkbox"
+                    tabIndex={0}
+                    aria-checked={Boolean(isSelected)}
+                    onKeyDown={(event) => {
+						if (event.key === 'Enter' || event.key === ' ') {
+							event.preventDefault();
+							toggleSelection(item.id);
+						}
+					}}
                     className={cardClasses}
                   >
                     <div

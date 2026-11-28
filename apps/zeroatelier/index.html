@@ -39,6 +39,18 @@
       ::-webkit-scrollbar {
         display: none;
       }
+      .gallery-action-overlay {
+        opacity: 1;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .gallery-action-overlay {
+          opacity: 0;
+        }
+        .gallery-item:hover .gallery-action-overlay,
+        .gallery-item:focus-within .gallery-action-overlay {
+          opacity: 1;
+        }
+      }
     </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script id="tailwind-config">
@@ -1180,7 +1192,7 @@
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuA67bU7rWd4d2qh3ddSz7tvnVj0bUpCAchzTb5zQI6fpNJXb6gXtVYYQEIG6eukl68Idf2k5-Lq31C_H1iw97vM8X5y5HPs4L_yPvXNxYamRXbObyRFX27smJ1fjg5jjZ4rlmtm0QzQE_23mb9em4gq3NkYRlcC1wXy2cCyIZEur2kx4ifT2YBVhmCIQtrRHL3rGWj5DBy_j5fdMXOpMyRo4nUvt-yBMz2-DAMBGQ31"
                   />
                   <div
-                    class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    class="gallery-action-overlay absolute inset-0 bg-primary/20 transition-opacity flex items-center justify-center"
                   >
                     <button
                       type="button"
@@ -1226,7 +1238,7 @@
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwBwVqOcbWqIeg6pulrz-R5F4H-UyCVi_tOsP-uDz8wQSMJKyB567vhVt6zcIQ5cVtA3VckbDoOaUqAes3Kkwnk8RuugI7M73qS62UGgJS8_ypSla-_QrsC2hmexy6SlGvXQPvgT5OdpDNZyK9UZivxnKqzMuPthAMYAZ3_mDIH2eGWpzd0HmEuxyDTeAlvXhGJe4lFSVFivrZ5E7QVR9jbv4NAwRJBBnRQsuIeaTM"
                   />
                   <div
-                    class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    class="gallery-action-overlay absolute inset-0 bg-primary/20 transition-opacity flex items-center justify-center"
                   >
                     <button
                       type="button"
@@ -1271,7 +1283,7 @@
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0tEoNXGkMrRL2pP0G0WcC0NbmkLnJBTOd-2Oa30cB_HMsBri9_I4F6vtCWCzeiOFXCCgMnSRWXXomdmiosFRvknhFOJ7pPxJ4Jy8z5CJrlUkGMVbT0Awy-cI7FHU9cYDuSYWBVV2Mqgex2ogD52WmPHsEB8CY5UapTpjGgBRNT24EwtuaUG7XsFYCfQ99U2lNzKR2uXlAeOVUkY2yD0BLBVgB6pl2Vzo3_rmony1y"
                   />
                   <div
-                    class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    class="gallery-action-overlay absolute inset-0 bg-primary/20 transition-opacity flex items-center justify-center"
                   >
                     <button
                       type="button"
@@ -1316,7 +1328,7 @@
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk-eg9HExtpoTRAO3egSmutKV37AwvnHsgl83xI2sNn8RTJWAriH95EfL-wt31RFBLvPxvMu2ubkfYOK0M3jkJe7dU1ZxsMPdF1bAMxIPSKdE-sZ4V_6FoU0eXVnXVzYcFiHGcSiKvXdTlxIZ6_HRqGCdLgED_9448Fsj9_PsJNWGseioPytdfA2ATmVOeGM-F34ydW76s89rRQISXSwphGxVKN0rGd8GS6oRuvbX4"
                   />
                   <div
-                    class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    class="gallery-action-overlay absolute inset-0 bg-primary/20 transition-opacity flex items-center justify-center"
                   >
                     <button
                       type="button"
@@ -1354,6 +1366,7 @@
 
         <!-- LIGHTBOX MODAL -->
         <div
+          hidden
           class="fixed inset-0 z-50 bg-primary/80 backdrop-blur-sm hidden items-center justify-center p-margin-mobile"
           id="project-modal"
         >
@@ -2089,6 +2102,7 @@
                   </button>
                 </form>
                 <div
+                  hidden
                   class="hidden mt-space-md p-space-md bg-secondary-container text-on-secondary-fixed border border-secondary/30"
                   id="form-success-banner"
                 >
@@ -2279,6 +2293,7 @@
       </div>
     </footer>
 
+    <script src="quoteConfig.js" defer></script>
     <script>
       function filterGallery(category, clickedBtn) {
         const buttons = document.querySelectorAll('.gallery-btn');
@@ -2310,12 +2325,14 @@
         document.getElementById('modal-description').textContent = desc;
 
         const modal = document.getElementById('project-modal');
+        modal.hidden = false;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
 
       function closeProjectModal() {
         const modal = document.getElementById('project-modal');
+        modal.hidden = true;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
@@ -2328,15 +2345,22 @@
           '.';
       }
 
-      let activeMouldingName = 'Roble Natural';
-      let activePpName = 'Blanco Marfil';
-      let activeGlassName = 'Cristal óptico estándar';
+      let quoteConfig;
+
+      function getQuoteConfig() {
+        quoteConfig ??= window.ZeroAtelierQuoteConfig.createDefaultQuoteConfig();
+        return quoteConfig;
+      }
+
+      function setQuoteOption(key, value) {
+        quoteConfig = window.ZeroAtelierQuoteConfig.updateQuoteConfigOption(getQuoteConfig(), key, value);
+        updateCaption();
+      }
 
       function setMoulding(type, colorHex, borderRule, name) {
         const frame = document.getElementById('interactive-frame');
         frame.style.border = borderRule;
-        activeMouldingName = name;
-        updateCaption();
+        setQuoteOption('moulding', name);
 
         document.querySelectorAll('.moulding-opt').forEach((btn) => {
           btn.classList.remove('border-primary');
@@ -2349,8 +2373,7 @@
       function setPassepartout(bgHex, name) {
         const frame = document.getElementById('interactive-frame');
         frame.style.backgroundColor = bgHex;
-        activePpName = name;
-        updateCaption();
+        setQuoteOption('passepartout', name);
 
         document.querySelectorAll('.pp-opt').forEach((btn) => {
           btn.classList.remove('border-primary');
@@ -2363,40 +2386,27 @@
       function setGlass(type, name) {
         const glassLayer = document.getElementById('frame-glass-layer');
         const indicator = document.getElementById('glass-indicator');
-        activeGlassName = name;
-
-        if (type === 'standard') {
-          glassLayer.style.opacity = '0.25';
-          indicator.innerHTML =
-            '<span class="material-symbols-outlined text-[16px]">visibility</span><span>Cristal óptico estándar seleccionado</span>';
-        } else if (type === 'anti-reflejo') {
-          glassLayer.style.opacity = '0.04';
-          indicator.innerHTML =
-            '<span class="material-symbols-outlined text-[16px]">blur_off</span><span>Tratamiento Antirreflejante Ultra HD activado</span>';
-        } else if (type === 'museo') {
-          glassLayer.style.opacity = '0.08';
-          indicator.innerHTML =
-            '<span class="material-symbols-outlined text-[16px]">shield</span><span>Filtro UV 99% Grado Museo activo</span>';
-        }
-        updateCaption();
+        const preset = window.ZeroAtelierQuoteConfig.getGlassPreset(type);
+        if (!preset) return;
+        setQuoteOption('glass', name);
+        glassLayer.style.opacity = preset.opacity;
+        indicator.innerHTML = `<span class="material-symbols-outlined text-[16px]">${type === 'standard' ? 'visibility' : type === 'anti-reflejo' ? 'blur_off' : 'shield'}</span><span>${preset.label}</span>`;
       }
 
       function updateCaption() {
         document.getElementById('preview-caption').textContent =
-          `Simulación: ${activeMouldingName} · Passe-partout ${activePpName} · ${activeGlassName}`;
+          `Simulación: ${window.ZeroAtelierQuoteConfig.formatQuoteConfig(getQuoteConfig()).replaceAll(' | ', ' · ').replace('Moldura: ', '')}`;
       }
 
       function transferCustomConfigToForm() {
         const specsContainer = document.getElementById('form-config-specs');
         const specsText = document.getElementById('form-config-text');
         specsContainer.classList.remove('hidden');
-        specsText.textContent = `Moldura: ${activeMouldingName} | Passe-partout: ${activePpName} | Vidrio: ${activeGlassName}`;
+        specsText.textContent = window.ZeroAtelierQuoteConfig.formatQuoteConfig(getQuoteConfig());
 
         const notas = document.getElementById('form-notas');
         if (!notas.value.includes('Configuración visualizador:')) {
-          notas.value =
-            `[Configuración visualizador: ${activeMouldingName}, Passe-partout ${activePpName}, ${activeGlassName}] \n` +
-            notas.value;
+          notas.value = window.ZeroAtelierQuoteConfig.prependQuoteConfig(notas.value, getQuoteConfig()) + '\n';
         }
 
         document
@@ -2407,6 +2417,7 @@
       function handleQuoteSubmit(e) {
         e.preventDefault();
         const banner = document.getElementById('form-success-banner');
+        banner.hidden = false;
         banner.classList.remove('hidden');
         banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }

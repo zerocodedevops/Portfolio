@@ -83,9 +83,30 @@ export async function markAllNotificationsRead(items: NotificacionData[]) {
   }
 }
 
+const ALLOWED_NOTIFICATION_ROUTES = new Set([
+  '/dashboard',
+  '/dashboard/comunidad',
+  '/dashboard/documentos',
+  '/dashboard/gastos',
+  '/dashboard/incidencias',
+  '/dashboard/mensajes',
+  '/dashboard/notificaciones',
+  '/dashboard/perfil',
+  '/dashboard/profesionales',
+  '/dashboard/reuniones',
+  '/dashboard/reservas',
+  '/dashboard/vecinos',
+  '/dashboard/votaciones',
+  '/admin/panel',
+  '/admin/usuarios',
+  '/admin/incidencias',
+  '/admin/documentos',
+  '/admin/reservas',
+  '/admin/gastos',
+]);
+
 export function notificationRoute(item: NotificacionData) {
-  if (item.enlace?.startsWith('/dashboard') || item.enlace?.startsWith('/admin')) return item.enlace;
-  return '/dashboard';
+  return item.enlace && ALLOWED_NOTIFICATION_ROUTES.has(item.enlace) ? item.enlace : '/dashboard';
 }
 
 export async function notifyCommunityMembers(input: {
@@ -143,7 +164,7 @@ export async function notifyAdministrators(input: {
     where('activo', '==', true),
   ));
   const recipients = residents.docs
-    .filter((entry) => String(entry.get('rol') || '').toLocaleLowerCase('es') === 'administrador')
+    .filter((entry) => String(entry.get('rol') || '').trim().toLocaleLowerCase('es') === 'administrador')
     .map((entry) => String(entry.get('uid') || ''))
     .filter((uid) => uid && uid !== input.actorUid);
   if (!recipients.length) return;

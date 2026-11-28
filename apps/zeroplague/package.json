@@ -5,7 +5,8 @@
   "description": "Demo comercial Zero Plague — Portfolio Zero Code DevOps",
   "scripts": {
     "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --watch",
-    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --minify"
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --minify",
+    "test": "vitest run --root ../.. apps/zeroplague/assets/js/bootstraps.test.js apps/zeroplague/assets/js/forms.test.js apps/zeroplague/assets/js/formsController.test.js apps/zeroplague/assets/js/navigationController.test.js apps/zeroplague/assets/js/motionController.test.js apps/zeroplague/assets/js/segmentController.test.js"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

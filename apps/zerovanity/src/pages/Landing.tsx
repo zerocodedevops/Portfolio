@@ -39,8 +39,8 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useState } from "react";
-import type { ReactElement } from "react";
+import { useRef, useState } from "react";
+import type { MouseEvent, ReactElement } from "react";
 import { Link } from "react-router-dom";
 
 import { BookingModal } from "../components/BookingModal";
@@ -50,6 +50,17 @@ export default function Landing() {
     (typeof BLOG_POSTS)[0] | null
   >(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const bookingTriggerRef = useRef<HTMLElement | null>(null);
+
+  const openBooking = (event: MouseEvent<HTMLElement>) => {
+    bookingTriggerRef.current = event.currentTarget;
+    setIsBookingOpen(true);
+  };
+
+  const closeBooking = () => {
+    setIsBookingOpen(false);
+    requestAnimationFrame(() => bookingTriggerRef.current?.focus());
+  };
 
   return (
     <div className="min-h-screen bg-background text-[#FCF6BA] font-body selection:bg-[#BF953F] selection:text-black">
@@ -115,7 +126,7 @@ export default function Landing() {
         <div className="flex flex-col items-end gap-2">
           <button
             type="button"
-            onClick={() => setIsBookingOpen(true)}
+              onClick={openBooking}
             className="booking-cta inline-flex items-center gap-2 px-5 py-3 text-sm font-bold uppercase tracking-wider transition-colors"
           >
             <Calendar size={17} aria-hidden="true" />
@@ -158,7 +169,7 @@ export default function Landing() {
 
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
           <button
-            onClick={() => setIsBookingOpen(true)}
+              onClick={openBooking}
             className="booking-cta group relative min-w-64 px-10 py-5 font-bold uppercase tracking-widest overflow-hidden rounded-sm transition-all duration-300 cursor-pointer"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
@@ -415,12 +426,12 @@ export default function Landing() {
             onClose={() => setSelectedPost(null)}
             onBook={() => {
               setSelectedPost(null);
-              setIsBookingOpen(true);
+                openBooking({ currentTarget: document.activeElement as HTMLElement } as MouseEvent<HTMLElement>);
             }}
           />
         )}
         {isBookingOpen && (
-          <BookingModal onClose={() => setIsBookingOpen(false)} />
+          <BookingModal onClose={closeBooking} returnFocusRef={bookingTriggerRef} />
         )}
       </AnimatePresence>
     </div>

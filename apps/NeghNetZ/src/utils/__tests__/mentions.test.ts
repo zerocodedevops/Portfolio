@@ -4,6 +4,7 @@ import {
   splitMentions,
   resolveUidsFromNames,
   buildMentionFilter,
+  getActiveMentionToken,
 } from '../mentions';
 
 // ---------------------------------------------------------------------------
@@ -85,6 +86,14 @@ describe('splitMentions', () => {
     expect(result.filter((s) => s.mention)).toHaveLength(2);
   });
 
+  it('uses the longest known display name and preserves trailing plain text', () => {
+    expect(splitMentions('Hola @Ana García, nos vemos', ['Ana', 'Ana García'])).toEqual([
+      { text: 'Hola ', mention: false },
+      { text: '@Ana García', mention: true },
+      { text: ', nos vemos', mention: false },
+    ]);
+  });
+
   it('returns empty array for empty string', () => {
     expect(splitMentions('')).toEqual([]);
   });
@@ -159,6 +168,27 @@ describe('buildMentionFilter', () => {
 
   it('returns initial candidates for empty query (just @ typed)', () => {
     expect(buildMentionFilter('', ['Ana', 'Luis'])).toEqual(['Ana', 'Luis']);
+  });
+
+  it('trims a whitespace-only query and removes empty and duplicate names', () => {
+    expect(buildMentionFilter('   ', ['', 'Ana', 'Ana', 'Luis'])).toEqual(['Ana', 'Luis']);
+  });
+
+  it('matches a query that continues across the first and second name', () => {
+    expect(buildMentionFilter('ana gar', ['Ana García', 'Ana Ruiz', 'Luis García'])).toEqual(['Ana García']);
+  });
+});
+
+describe('getActiveMentionToken', () => {
+  it('returns an empty token after a standalone @ and returns the typed name at the cursor', () => {
+    expect(getActiveMentionToken('@', 1)).toBe('');
+    expect(getActiveMentionToken('Hola @María Jo', 14)).toBe('María Jo');
+  });
+
+  it('rejects mentions outside the cursor, inside email-like text, and with repeated spaces', () => {
+    expect(getActiveMentionToken('Hola @Ana', 5)).toBeNull();
+    expect(getActiveMentionToken('user@example.com', 16)).toBeNull();
+    expect(getActiveMentionToken('@Ana  Gar', 9)).toBeNull();
   });
 });
 

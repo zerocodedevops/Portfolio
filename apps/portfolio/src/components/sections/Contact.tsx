@@ -1,6 +1,7 @@
 import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
+import { Magnetic } from "@/components/ui/Magnetic";
 import {
 	AlertCircle,
 	ArrowUpRight,
@@ -35,11 +36,15 @@ export function Contact() {
 		setErrorMessage(
 			"No se pudo cargar la protección antispam. Puedes escribirme directamente por correo.",
 		);
+		setStatus("error");
 	}, []);
 
 	const handleCaptchaTokenChange = useCallback((token: string) => {
 		setCaptchaToken(token);
-		if (token) setErrorMessage("");
+		if (token) {
+			setErrorMessage("");
+			setStatus("idle");
+		}
 	}, []);
 
 	const contactSchema = useMemo(
@@ -97,6 +102,7 @@ export function Contact() {
 			setErrorMessage(
 				"La verificación de seguridad se está cargando. Complétala y vuelve a pulsar Enviar consulta.",
 			);
+			setStatus("error");
 			return;
 		}
 
@@ -356,18 +362,20 @@ export function Contact() {
 									</p>
 								)}
 
-								<button
-									type="submit"
-									disabled={!captchaSiteKey || status === "loading"}
-									className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] disabled:cursor-not-allowed disabled:opacity-50"
-								>
-									<span>
-										{status === "loading"
-											? t("contact.form.sending")
-											: "Enviar consulta"}
-									</span>
-									<Send className="h-4 w-4" aria-hidden="true" />
-								</button>
+								<Magnetic strength={0.18} className="w-full">
+									<button
+										type="submit"
+										disabled={!captchaSiteKey || status === "loading"}
+										className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] disabled:cursor-not-allowed disabled:opacity-50"
+									>
+										<span>
+											{status === "loading"
+												? t("contact.form.sending")
+												: "Enviar consulta"}
+										</span>
+										<Send className="h-4 w-4" aria-hidden="true" />
+									</button>
+								</Magnetic>
 
 								<div className="space-y-1 pt-2 text-xs leading-5 text-[#5C5B57]">
 									<p>Responsable: David G. (ZeroCode DevOps).</p>
@@ -456,7 +464,7 @@ export function Contact() {
 										<p className="font-tech mb-0.5 text-[10px] uppercase tracking-widest text-white/55">
 											Email
 										</p>
-										<p className="break-words text-sm font-semibold text-[#F7F6F3] sm:text-base">
+										<p className="wrap-break-word text-sm font-semibold text-[#F7F6F3] sm:text-base">
 											admin@zerocode-devops.com
 										</p>
 									</div>

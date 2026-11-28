@@ -1,16 +1,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { CTAButton } from "./CTAButton";
-
-const contactSchema = z.object({
-  nombre: z.string().min(2, "El nombre es obligatorio"),
-  telefono: z.string().min(9, "El teléfono no es válido"),
-  tipoReforma: z.enum(["integral", "cocina", "baño", "otros"]),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { contactSchema, type ContactFormData } from "../forms/contactSchema";
 
 export const ContactForm = () => {
   const [simulated, setSimulated] = useState(false);

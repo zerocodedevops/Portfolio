@@ -14,6 +14,7 @@ const componentMocks = vi.hoisted(() => ({
   usePortfolio: vi.fn(),
   useWebSocketPrice: vi.fn(),
   toastSuccess: vi.fn(),
+  treemapProps: vi.fn(),
   t: (key: string) => key,
 }));
 
@@ -27,6 +28,17 @@ vi.mock("../context/PortfolioContext", () => ({ usePortfolio: componentMocks.use
 vi.mock("../hooks/useWebSocketPrice", () => ({ useWebSocketPrice: componentMocks.useWebSocketPrice }));
 vi.mock("sileo", () => ({ sileo: { success: componentMocks.toastSuccess } }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: componentMocks.t }) }));
+vi.mock("recharts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("recharts")>();
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    Treemap: (props: Record<string, unknown>) => {
+      componentMocks.treemapProps(props);
+      return <div data-testid="market-treemap" />;
+    },
+  };
+});
 
 import { CryptoComparator } from "../components/CryptoComparator";
 import { MarketHeatmap } from "../components/MarketHeatmap";
@@ -75,6 +87,25 @@ describe("market components", () => {
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ coinId: "bitcoin", type: "buy", amount: 2, pricePerCoin: 100 }));
     expect(onClose).toHaveBeenCalled();
     expect(componentMocks.toastSuccess).toHaveBeenCalled();
+  });
+
+  it("renders MarketHeatmap fallback and maps market values for the treemap", () => {
+    componentMocks.useCryptoPrice.mockReturnValue({ data: undefined, isLoading: true });
+    const { rerender } = render(<MarketHeatmap />);
+    expect(document.querySelector(".animate-pulse")).toBeInTheDocument();
+
+    setMarketDefaults();
+    componentMocks.useCryptoPrice.mockReturnValue({ data: coins, isLoading: false });
+    rerender(<MarketHeatmap />);
+    expect(screen.getByText("crypto.sections.marketHeatmap")).toBeInTheDocument();
+    expect(screen.getByTestId("market-treemap")).toBeInTheDocument();
+    expect(componentMocks.treemapProps).toHaveBeenCalledWith(expect.objectContaining({
+      data: [
+        { name: "BTC", size: 1000, change: 2, price: 100 },
+        { name: "ETH", size: 500, change: -1, price: 50 },
+      ],
+      dataKey: "size",
+    }));
   });
 
   it("manages price alerts, request permission, trigger and persistence", () => {

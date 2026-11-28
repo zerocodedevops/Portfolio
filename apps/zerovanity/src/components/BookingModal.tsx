@@ -10,19 +10,25 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Stylist } from "../data/stylists";
 import { STYLISTS } from "../data/stylists";
 import { SERVICE_CATALOG, type ServiceCategory } from "../data/services";
 
 interface BookingModalProps {
   onClose: () => void;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
 type BookingStep = 1 | 2 | 3 | 4;
 
-export function BookingModal({ onClose }: Readonly<BookingModalProps>) {
+export function BookingModal({ onClose, returnFocusRef }: Readonly<BookingModalProps>) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
   const [step, setStep] = useState<BookingStep>(1);
+
+  onCloseRef.current = onClose;
 
   // Data State
   const [catalog] = useState<ServiceCategory[]>(SERVICE_CATALOG);
@@ -37,6 +43,47 @@ export function BookingModal({ onClose }: Readonly<BookingModalProps>) {
   const [specialRequests, setSpecialRequests] = useState("");
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const previousFocus = returnFocusRef?.current ?? (document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null);
+    const getFocusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ));
+    (closeButtonRef.current ?? getFocusable()[0])?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (previousFocus?.isConnected) previousFocus.focus();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    dialog.addEventListener("keydown", onKeyDown);
+    return () => {
+      dialog.removeEventListener("keydown", onKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [returnFocusRef]);
 
   // UI State
   const [openCategory, setOpenCategory] = useState<string | null>("color");
@@ -119,6 +166,11 @@ export function BookingModal({ onClose }: Readonly<BookingModalProps>) {
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-modal-title"
+        tabIndex={-1}
         initial={{ y: 20, opacity: 0, scale: 0.95 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 20, opacity: 0, scale: 0.95 }}
@@ -130,7 +182,7 @@ export function BookingModal({ onClose }: Readonly<BookingModalProps>) {
         <div className="p-6 border-b border-white/10 bg-[#BF953F]/5">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <h2 className="font-heading text-2xl text-[#FCF6BA]">
+              <h2 id="booking-modal-title" className="font-heading text-2xl text-[#FCF6BA]">
                 Reserva tu Cita
               </h2>
               <p className="text-neutral-400 text-xs mt-1">
@@ -141,6 +193,9 @@ export function BookingModal({ onClose }: Readonly<BookingModalProps>) {
               </p>
             </div>
             <button
+              type="button"
+              ref={closeButtonRef}
+              aria-label="Cerrar reserva"
               onClick={onClose}
               className="p-2 hover:bg-white/10 rounded-full transition-colors text-neutral-400 hover:text-white"
             >

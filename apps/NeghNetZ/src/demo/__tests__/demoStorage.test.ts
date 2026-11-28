@@ -53,4 +53,34 @@ describe('local demo storage', () => {
     await expect(getDemoDownloadURL({ fullPath: 'upload/photo.png' })).resolves.toBe('blob:upload');
     await expect(getDemoDownloadURL('missing')).resolves.toContain('Archivo%20Demo%20NeighNet');
   });
+
+  it('reports synchronous local URL failures through the upload error callback', () => {
+    const failure = new Error('Object URLs unavailable');
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => { throw failure; });
+    const progress = vi.fn();
+    const error = vi.fn();
+    const complete = vi.fn();
+
+    uploadDemoFileResumable('upload/fails.png', new File(['x'], 'fails.png'), progress, error, complete);
+
+    expect(error).toHaveBeenCalledWith(failure);
+    expect(progress).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+  });
+
+  it('reports the documented fallback byte count for an empty file', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:empty-upload');
+    const progress = vi.fn();
+    const complete = vi.fn();
+    const error = vi.fn();
+    uploadDemoFileResumable('upload/empty.png', new File([], 'empty.png'), progress, error, complete);
+
+    await vi.advanceTimersByTimeAsync(30);
+
+    expect(progress).toHaveBeenCalledWith({ ref: { fullPath: 'upload/empty.png' }, bytesTransferred: 100, totalBytes: 100 });
+    expect(complete).toHaveBeenCalledOnce();
+    expect(error).not.toHaveBeenCalled();
+    removeDemoFiles(['upload/empty.png']);
+  });
 });

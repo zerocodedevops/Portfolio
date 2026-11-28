@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { PremiumConversionPieChart } from "../components/PremiumConversionPieChart";
 import { PremiumKPICard } from "../components/PremiumKPICard";
@@ -8,6 +8,29 @@ import { PremiumSalesLineChart } from "../components/PremiumSalesLineChart";
 import { SmartInsights } from "../components/SmartInsights";
 import { LanguageProvider } from "../i18n/LanguageContext";
 import type { DashboardData } from "../types";
+
+vi.mock("recharts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("recharts")>();
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    AreaChart: ({ children, onClick }: { children: React.ReactNode; onClick?: (event: unknown) => void }) => (
+      <div data-testid="area-chart" onClick={() => onClick?.({ activeLabel: "2026-11-01", activePayload: [{ value: 50 }] })}>{children}</div>
+    ),
+    Area: () => null,
+    XAxis: () => null,
+    YAxis: () => null,
+    CartesianGrid: () => null,
+    Tooltip: () => null,
+    Legend: () => null,
+    defs: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    linearGradient: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    stop: () => null,
+    BarChart: ({ children, onClick }: { children: React.ReactNode; onClick?: (event: unknown) => void }) => (
+      <div data-testid="bar-chart" onClick={() => onClick?.({ activeLabel: "Checkout", activePayload: [{ value: 200 }] })}>{children}</div>
+    ),
+  };
+});
 
 const richData: DashboardData = {
   kpi: {
@@ -112,7 +135,9 @@ describe("Analytics SmartInsights & Premium Components", () => {
         />
       </LanguageProvider>,
     );
-    expect(document.body).toBeTruthy();
+    expect(screen.getByText((_, element) => element?.tagName === "SPAN" && element.textContent?.includes("20.0%") === true)).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("bar-chart"));
+    expect(onBarClick).toHaveBeenCalledWith("Checkout", 200);
 
     rerender(
       <LanguageProvider>
@@ -134,6 +159,19 @@ describe("Analytics SmartInsights & Premium Components", () => {
         <PremiumConversionPieChart data={[]} isLoading={true} />
       </LanguageProvider>,
     );
-    expect(document.body).toBeTruthy();
+    expect(screen.getByTestId("area-chart")).toBeInTheDocument();
+    expect(screen.getByTestId("bar-chart")).toBeInTheDocument();
+    expect(screen.getByText("1.2M€")).toBeInTheDocument();
+  });
+
+  it("PremiumSalesLineChart forwards the selected point to its callback", () => {
+    const onPointClick = vi.fn();
+    render(
+      <LanguageProvider>
+        <PremiumSalesLineChart data={richData.salesTrend} isLoading={false} onPointClick={onPointClick} />
+      </LanguageProvider>,
+    );
+    fireEvent.click(screen.getByTestId("area-chart"));
+    expect(onPointClick).toHaveBeenCalledWith("2026-11-01", 50);
   });
 });

@@ -2,7 +2,7 @@ import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from '
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import RegistroDatos, { type RegistroInicial } from '../pages/auth/RegistroDatos';
-import { auth, loginAsAdmin, loginAsOwner, signOut } from '../demo/demoAuth';
+import { auth, loginAsBoardExecutive, loginAsOwner, signOut } from '../demo/demoAuth';
 import { db } from '../demo/demoStore';
 import { DEMO_UNAVAILABLE_MESSAGE } from '../demo/demoConstants';
 import { findResidentProfile } from '../firebase/residentProfile';
@@ -306,19 +306,6 @@ function sanitizeReference(markup: string) {
   });
   const authForm = parsed.getElementById('auth-form');
   authForm?.removeAttribute('onsubmit');
-  if (authForm && !parsed.getElementById('demo-role-entry-box')) {
-    const demoBox = parsed.createElement('div');
-    demoBox.id = 'demo-role-entry-box';
-    demoBox.className = 'mb-5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5';
-    demoBox.innerHTML = `
-      <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-900">Acceso rápido Demo (sin credenciales)</p>
-      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <button type="button" data-demo-entry="owner" class="w-full rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800">Entrar como Propietario</button>
-        <button type="button" data-demo-entry="admin" class="w-full rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">Entrar como Administrador</button>
-      </div>
-    `;
-    authForm.parentElement?.insertBefore(demoBox, authForm);
-  }
   parsed.querySelectorAll('[onclick]').forEach((element) => element.removeAttribute('onclick'));
   parsed.querySelectorAll('*').forEach((element) => {
     [...element.attributes].forEach((attribute) => {
@@ -340,6 +327,20 @@ function referenceFor(pageId: string) {
   const markup = sanitizeReference(entry[1]);
   if (pageId !== 'login' || typeof window === 'undefined' || !window.DOMParser) return markup;
   const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  const authForm = parsed.getElementById('auth-form');
+  if (authForm && !parsed.getElementById('demo-role-entry-box')) {
+    const demoBox = parsed.createElement('div');
+    demoBox.id = 'demo-role-entry-box';
+    demoBox.className = 'mb-5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5';
+    demoBox.innerHTML = `
+      <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-900">Acceso rápido Demo (sin credenciales)</p>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <button type="button" data-demo-entry="owner" class="w-full rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800">Entrar como Propietario</button>
+        <button type="button" data-demo-entry="admin" class="w-full rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">Entrar como Administrador</button>
+      </div>
+    `;
+    authForm.parentElement?.insertBefore(demoBox, authForm);
+  }
   const apartmentMark = [...parsed.querySelectorAll<HTMLElement>('.material-symbols-outlined')]
     .find((element) => element.textContent?.trim() === 'apartment');
   const logoFrame = apartmentMark?.parentElement;
@@ -2856,8 +2857,9 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
         if (demoEntryButton) {
           event.preventDefault();
           if (demoEntryButton.dataset.demoEntry === 'admin') {
-            loginAsAdmin();
-            navigate('/admin', { replace: true });
+            loginAsBoardExecutive().then(() => navigate('/admin', { replace: true })).catch((error) => {
+              setLoginError(authError(error));
+            });
           } else {
             loginAsOwner();
             navigate('/dashboard', { replace: true });
@@ -3227,6 +3229,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
     frameDocument.addEventListener('change', change, true);
     frameDocument.addEventListener('submit', submit, true);
     frameDocument.addEventListener('keydown', keydown, true);
+    frameDocument.body.dataset.neighnetzInteractionsReady = 'true';
     if (pageId === 'login') {
       showMessage(loginError);
       if (busy) {
@@ -3240,6 +3243,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
       frameDocument.removeEventListener('change', change, true);
       frameDocument.removeEventListener('submit', submit, true);
       frameDocument.removeEventListener('keydown', keydown, true);
+      delete frameDocument.body.dataset.neighnetzInteractionsReady;
       frameDocument.getElementById('auth-form')?.removeEventListener('input', input);
       cleanupIncidenceFilters();
       cleanupIncidentImagePicker();

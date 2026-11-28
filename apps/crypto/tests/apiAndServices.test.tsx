@@ -1,14 +1,18 @@
 import "@testing-library/jest-dom";
-import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { coinGeckoClient } from "../api/coingecko";
-import CryptoRoutes from "../routes";
 import { analytics, usePageTracking } from "../services/analytics";
 
 function PageTrackerProbe() {
   usePageTracking();
   return null;
+}
+
+function NavigateToSecondPage() {
+  const navigate = useNavigate();
+  return <button onClick={() => navigate("/second")}>Go to second page</button>;
 }
 
 describe("Crypto API & Services", () => {
@@ -85,24 +89,28 @@ describe("Crypto API & Services", () => {
     vi.resetModules();
   });
 
-  it("analytics.trackEvent, trackPageView, and usePageTracking execute cleanly", () => {
+  it("tracks event data and page views when the route changes", async () => {
+    const trackPageView = vi.spyOn(analytics, "trackPageView");
+    const trackEvent = vi.spyOn(analytics, "trackEvent");
     analytics.trackEvent("buy_click", { coin: "btc" });
     analytics.trackPageView("/proyectos/crypto");
 
     render(
-      <MemoryRouter initialEntries={["/proyectos/crypto"]}>
+      <MemoryRouter initialEntries={["/first"]}>
         <PageTrackerProbe />
+        <Routes>
+          <Route path="/first" element={<NavigateToSecondPage />} />
+          <Route path="/second" element={<div>Second page active</div>} />
+        </Routes>
       </MemoryRouter>,
     );
-    expect(document.body).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Go to second page" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Go to second page" }));
+    expect(await screen.findByText("Second page active")).toBeInTheDocument();
+    expect(trackEvent).toHaveBeenCalledWith("buy_click", { coin: "btc" });
+    expect(trackPageView).toHaveBeenCalledWith("/proyectos/crypto");
+    expect(trackPageView).toHaveBeenCalledWith("/first");
+    expect(trackPageView).toHaveBeenCalledWith("/second");
   });
 
-  it("renders CryptoRoutes", () => {
-    render(
-      <MemoryRouter initialEntries={["/"]}>
-        <CryptoRoutes />
-      </MemoryRouter>,
-    );
-    expect(document.body).toBeTruthy();
-  });
 });

@@ -8,7 +8,6 @@ i18n
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
-		showSupportNotice: false,
 		lng: "es",
 		resources: {
 			es: { translation: es },

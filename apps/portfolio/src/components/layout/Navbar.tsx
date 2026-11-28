@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logoZero from "@/assets/zerocode-horizontal-optimized.webp";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -125,17 +126,19 @@ export function Navbar() {
 					</div>
 
 					<div className="flex items-center gap-2.5 sm:gap-3">
-						<button
-							type="button"
-							className="group hidden min-h-11 items-center gap-2.5 rounded-full bg-[#F7F6F3] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors duration-300 hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] active:scale-[0.98] sm:inline-flex"
-							onClick={() => handleNavClick("#contacto")}
-						>
-							<span>Solicitar propuesta</span>
-							<span
-								className="h-1.5 w-1.5 rounded-full bg-[#0077CC] transition-colors group-hover:bg-white"
-								aria-hidden="true"
-							/>
-						</button>
+						<Magnetic>
+							<button
+								type="button"
+								className="group hidden min-h-11 items-center gap-2.5 rounded-full bg-[#F7F6F3] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors duration-300 hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] active:scale-[0.98] sm:inline-flex"
+								onClick={() => handleNavClick("#contacto")}
+							>
+								<span>Solicitar propuesta</span>
+								<span
+									className="h-1.5 w-1.5 rounded-full bg-[#0077CC] transition-colors group-hover:bg-white"
+									aria-hidden="true"
+								/>
+							</button>
+						</Magnetic>
 
 						<button
 							type="button"

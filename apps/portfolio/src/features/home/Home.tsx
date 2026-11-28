@@ -16,6 +16,11 @@ import { HomeProjectGallery } from "./HomeProjectGallery";
 const Contact = lazy(() =>
 	import("@/components/sections/Contact").then((m) => ({ default: m.Contact })),
 );
+const LusionFluidCanvas = lazy(() =>
+	import("@/components/ui/LusionFluidCanvas").then((m) => ({
+		default: m.LusionFluidCanvas,
+	})),
+);
 
 export default function Home() {
 	const { hash } = useLocation();
@@ -95,6 +100,9 @@ export default function Home() {
 			/>
 			<CustomCursor />
 			<ScrollJourneyOverlay />
+			<Suspense fallback={null}>
+				<LusionFluidCanvas />
+			</Suspense>
 			<main>
 				<Hero />
 				<HomeOfferSections />

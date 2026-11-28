@@ -14,7 +14,8 @@ export function readCookieConsent(): CookieConsent | null {
     if (
       typeof parsed !== 'object' || parsed === null ||
       !('necessary' in parsed) || parsed.necessary !== true ||
-      !('analytics' in parsed) || typeof parsed.analytics !== 'boolean'
+      !('analytics' in parsed) || typeof parsed.analytics !== 'boolean' ||
+      !('savedAt' in parsed) || typeof parsed.savedAt !== 'string' || Number.isNaN(Date.parse(parsed.savedAt))
     ) return null;
     return parsed as CookieConsent;
   } catch {

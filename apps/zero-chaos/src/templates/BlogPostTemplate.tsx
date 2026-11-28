@@ -33,16 +33,6 @@ export const BlogPostTemplate = ({ post }: BlogPostTemplateProps) => {
           <div className="prose prose-xl max-w-none prose-headings:text-[#2B302E] prose-headings:font-black prose-headings:uppercase prose-p:text-gray-600 prose-p:leading-relaxed prose-strong:text-[#2B302E] prose-li:text-gray-600">
             {/* Split content by newlines and render */}
             {post.content.split("\n").map((line, i) => {
-              if (line.trim().startsWith("##")) {
-                return (
-                  <h2
-                    key={i}
-                    className="text-3xl font-black mt-16 mb-8 uppercase tracking-tight"
-                  >
-                    {line.replace("##", "").trim()}
-                  </h2>
-                );
-              }
               if (line.trim().startsWith("###")) {
                 return (
                   <h3
@@ -51,6 +41,16 @@ export const BlogPostTemplate = ({ post }: BlogPostTemplateProps) => {
                   >
                     {line.replace("###", "").trim()}
                   </h3>
+                );
+              }
+              if (line.trim().startsWith("##")) {
+                return (
+                  <h2
+                    key={i}
+                    className="text-3xl font-black mt-16 mb-8 uppercase tracking-tight"
+                  >
+                    {line.replace("##", "").trim()}
+                  </h2>
                 );
               }
               if (line.trim()) {

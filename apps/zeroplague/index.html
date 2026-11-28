@@ -38,7 +38,7 @@
       <nav class="hidden xl:flex items-center gap-7" aria-label="Navegación principal">
         <a aria-current="page" class="font-body-md text-bio-emerald-light font-semibold py-2" href="#hero-section">Inicio</a>
         <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="servicios.html">Servicios</a>
-        <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="#segment-particulares" onclick="showSegment('particulares')">Particulares</a>
+        <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="#segment-particulares" data-segment="particulares">Particulares</a>
         <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="empresas-y-comunidades.html">Empresas y Comunidades</a>
         <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="#pilares">Metodología</a>
         <a class="font-body-md text-ink-muted hover:text-ink-light transition-colors py-2" href="contacto.html">Contacto</a>
@@ -77,7 +77,7 @@
         <nav class="flex flex-col gap-2" aria-label="Navegación móvil">
           <a class="px-3 py-2.5 rounded-lg font-body-lg text-bio-emerald-light font-semibold bg-forest/60" href="#hero-section">Inicio</a>
           <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="servicios.html">Servicios</a>
-          <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="#segment-particulares" onclick="showSegment('particulares')">Particulares</a>
+          <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="#segment-particulares" data-segment="particulares">Particulares</a>
           <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="empresas-y-comunidades.html">Empresas y Comunidades</a>
           <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="#pilares">Metodología</a>
           <a class="px-3 py-2.5 rounded-lg font-body-lg text-ink-light hover:bg-forest transition-colors" href="contacto.html">Contacto</a>
@@ -254,10 +254,10 @@
             </h2>
           </div>
           <div class="inline-flex rounded-lg bg-surface-container p-1 border border-ink-dark/10">
-            <button id="tab-btn-particulares" type="button" onclick="showSegment('particulares')" class="px-4 py-2 rounded-md font-label-md text-sm bg-obsidian text-ink-light transition-colors">
+            <button id="tab-btn-particulares" type="button" data-segment="particulares" aria-pressed="true" class="px-4 py-2 rounded-md font-label-md text-sm bg-obsidian text-ink-light transition-colors">
               Particulares
             </button>
-            <button id="tab-btn-empresas" type="button" onclick="showSegment('empresas')" class="px-4 py-2 rounded-md font-label-md text-sm text-ink-dark-muted hover:text-ink-dark transition-colors">
+            <button id="tab-btn-empresas" type="button" data-segment="empresas" aria-pressed="false" class="px-4 py-2 rounded-md font-label-md text-sm text-ink-dark-muted hover:text-ink-dark transition-colors">
               Empresas y HORECA
             </button>
           </div>
@@ -484,30 +484,17 @@
   </footer>
 
   <!-- Scripts -->
-  <script>
-    function showSegment(seg) {
-      const pPart = document.getElementById("segment-panel-particulares");
-      const pEmp = document.getElementById("segment-panel-empresas");
-      const bPart = document.getElementById("tab-btn-particulares");
-      const bEmp = document.getElementById("tab-btn-empresas");
-      if (!pPart || !pEmp || !bPart || !bEmp) return;
-
-      const isPart = seg === "particulares";
-      pPart.classList.toggle("hidden", !isPart);
-      pEmp.classList.toggle("hidden", isPart);
-      bPart.className = isPart
-        ? "px-4 py-2 rounded-md font-label-md text-sm bg-obsidian text-ink-light transition-colors"
-        : "px-4 py-2 rounded-md font-label-md text-sm text-ink-dark-muted hover:text-ink-dark transition-colors";
-      bEmp.className = !isPart
-        ? "px-4 py-2 rounded-md font-label-md text-sm bg-obsidian text-ink-light transition-colors"
-        : "px-4 py-2 rounded-md font-label-md text-sm text-ink-dark-muted hover:text-ink-dark transition-colors";
-    }
-  </script>
+  <script src="assets/js/segmentController.js" defer></script>
+  <script src="assets/js/segmentBootstrap.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
+  <script src="assets/js/navigationController.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/formValidation.js" defer></script>
+  <script src="assets/js/formsController.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/motionController.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ const config: Linter.Config[] = [
     ignores: [
       "src/dataconnect-generated/**",
       "apps/portfolio/src/dataconnect-generated/**",
+      "apps/portfolio/coverage/**",
       "apps/portfolio/node_modules/**",
       "apps/portfolio/dist/**",
       "apps/portfolio/.git/**",

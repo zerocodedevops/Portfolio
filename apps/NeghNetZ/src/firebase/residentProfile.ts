@@ -33,10 +33,11 @@ export async function findResidentProfile(user: Pick<User, 'uid' | 'email'> & { 
     const profileId = access.get('idFicha');
     if (typeof profileId !== 'string' || !profileId) throw new Error('La vinculación de tu ficha no es válida. Contacta con la administración.');
     const profile = await getDoc(doc(db, 'vecinos', profileId));
-    if (profile.exists() && profile.get('uid') === user.uid) {
-      await syncMessagingAccess(profile);
-      return profile;
+    if (!profile.exists() || profile.get('uid') !== user.uid) {
+      throw new Error('La ficha vinculada no coincide con tu cuenta. Contacta con la administración.');
     }
+    await syncMessagingAccess(profile);
+    return profile;
   }
 
   const email = user.email?.trim().toLocaleLowerCase('es');

@@ -1,9 +1,11 @@
 {
-    "name": "zero-crypto",
-    "version": "1.0.0",
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "typecheck": "tsc --noEmit"
-    }
+  "name": "zero-crypto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --no-warn-ignored --max-warnings=0 api components context hooks pages services tests types utils routes.tsx vitest.config.ts"
+  }
 }

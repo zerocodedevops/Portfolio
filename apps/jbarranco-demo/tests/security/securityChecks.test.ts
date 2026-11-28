@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-const SRC_DIR = path.resolve(__dirname, "../../src");
+const SRC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../src");
 
 function walkFiles(dir: string): string[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true });

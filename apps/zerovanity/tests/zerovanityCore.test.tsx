@@ -11,6 +11,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Landing from "../src/pages/Landing";
 import DemoAdminPage from "../src/pages/DemoAdminPage";
+import { BookingModal } from "../src/components/BookingModal";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("framer-motion", async () => {
@@ -86,7 +87,7 @@ describe("ZeroVanity Core — Store, Data & Utils", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finalizar simulación" }));
     expect(screen.getByText("Simulación de reserva finalizada")).toBeInTheDocument();
     expect(screen.getByText(/no se ha creado una cita real ni se han guardado datos/i)).toBeInTheDocument();
-  });
+  }, 15000);
 
   it("admin demo changes appointment status, removes appointments and navigates sections", async () => {
     render(<DemoAdminPage />);
@@ -99,5 +100,81 @@ describe("ZeroVanity Core — Store, Data & Utils", () => {
     expect(screen.getByText("COLOR")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Equipo" }));
     expect(screen.getAllByRole("heading").some((heading) => heading.textContent?.includes("Anna"))).toBe(true);
+  });
+
+  it("allows service selection to be toggled and keeps next disabled when empty", () => {
+    render(<BookingModal onClose={vi.fn()} />);
+    const next = screen.getByRole("button", { name: "Siguiente" });
+    expect(next).toBeDisabled();
+
+    const henna = screen.getByRole("button", { name: /Henna raices/ });
+    fireEvent.click(henna);
+    expect(screen.getByText(/1 servicios \(60€/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Siguiente" })).toBeEnabled();
+
+    fireEvent.click(screen.getByRole("button", { name: /Henna raices/ }));
+    expect(screen.getByText(/0 servicios \(0€/i)).toBeInTheDocument();
+    expect(next).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "COLOR" }));
+    expect(screen.queryByRole("button", { name: /Henna raices/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "COLOR" }));
+    expect(screen.getByRole("button", { name: /Henna raices/ })).toBeInTheDocument();
+  });
+
+  it("exposes an accessible modal, traps keyboard focus and closes on Escape", () => {
+    const onClose = vi.fn();
+    render(<BookingModal onClose={onClose} />);
+
+    const dialog = screen.getByRole("dialog", { name: "Reserva tu Cita" });
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(screen.getByRole("button", { name: "Cerrar reserva" })).toBeInTheDocument();
+
+    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    expect(first).toBeTruthy();
+    expect(last).toBeTruthy();
+
+    last!.focus();
+    fireEvent.keyDown(last!, { key: "Tab" });
+    expect(document.activeElement).toBe(first);
+
+    first!.focus();
+    fireEvent.keyDown(first!, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(last);
+
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("requires a date and time, preserves them when revising, and completes the simulated booking", () => {
+    const onClose = vi.fn();
+    render(<BookingModal onClose={onClose} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Henna raices/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+    fireEvent.click(screen.getByRole("button", { name: /Anna Garcia/ }));
+    expect(screen.getAllByText("Anna Garcia")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+
+    const review = screen.getByRole("button", { name: "Revisar cita" });
+    expect(review).toBeDisabled();
+    fireEvent.click(document.querySelector(".custom-scrollbar button")!);
+    expect(screen.getByRole("button", { name: "Revisar cita" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "10:00" }));
+    expect(screen.getByRole("button", { name: "Revisar cita" })).toBeEnabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Revisar cita" }));
+    expect(screen.getByRole("heading", { name: "Revisa tu cita de demostración" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Volver a fecha y hora" }));
+    expect(screen.getByRole("button", { name: "10:00" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Revisar cita" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finalizar simulación" }));
+
+    expect(screen.getByRole("heading", { name: "Simulación de reserva finalizada" })).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

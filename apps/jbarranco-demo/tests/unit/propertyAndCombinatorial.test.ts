@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildLocalAvatarSvg } from "../../src/demo/demoConstants";
 import { getDashboardRoute } from "../../src/utils/navigation";
 import { DEMO_PRIMARY_CREDENTIALS } from "../../src/demo/demoAuth";
