@@ -85,7 +85,7 @@ describe("Portfolio Navbar", () => {
 		vi.spyOn(document.getElementById("contacto")!, "getBoundingClientRect").mockReturnValue({ top: 200 } as DOMRect);
 		vi.spyOn(document.querySelector("header")!, "getBoundingClientRect").mockReturnValue({ height: 64 } as DOMRect);
 
-		fireEvent.click(screen.getByRole("button", { name: "Solicitar propuesta" }));
+		fireEvent.click(screen.getByRole("button", { name: "Pedir presupuesto" }));
 		expect(window.scrollTo).toHaveBeenCalledWith({ top: 136, behavior: "auto" });
 		expect(document.querySelector('[aria-hidden="true"].fixed')).toBeNull();
 
@@ -103,10 +103,10 @@ describe("Portfolio Navbar", () => {
 	it("updates the header treatment after scrolling and removes its listener on unmount", () => {
 		const { unmount } = render(<Navbar />);
 		const header = document.querySelector("header")!;
-		expect(header.className).toContain("bg-[#09090B]/90");
+		expect(header.className).toContain("bg-[#07182D]/90");
 		Object.defineProperty(window, "scrollY", { configurable: true, value: 32 });
 		fireEvent.scroll(window);
-		expect(header.className).toContain("bg-[#09090B]/95");
+		expect(header.className).toContain("bg-[#07182D]/95");
 
 		const removeSpy = vi.spyOn(window, "removeEventListener");
 		unmount();

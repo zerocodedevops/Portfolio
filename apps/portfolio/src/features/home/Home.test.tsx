@@ -15,6 +15,7 @@ vi.mock("@/components/layout/Layout", () => ({
 	Layout: ({ children }: { children: React.ReactNode }) => <div data-testid="layout">{children}</div>,
 }));
 vi.mock("@/components/sections/Hero", () => ({ Hero: () => <section data-testid="hero" /> }));
+vi.mock("@/components/sections/AboutSection", () => ({ AboutSection: () => <section data-testid="about" /> }));
 vi.mock("@/components/sections/Contact", () => ({ Contact: () => <section data-testid="contact" /> }));
 vi.mock("@/components/ui/CustomCursor", () => ({ CustomCursor: () => <div data-testid="custom-cursor" /> }));
 vi.mock("@/components/ui/ScrollJourneyOverlay", () => ({ ScrollJourneyOverlay: () => <div data-testid="journey-overlay" /> }));
@@ -23,6 +24,7 @@ vi.mock("./HomeOfferSections", () => ({
 	HomeOfferSections: () => <section data-testid="offers" />,
 	HomeProcessSections: () => <section data-testid="process" />,
 	HomePricingSection: () => <section data-testid="pricing" />,
+	HomeCapabilitiesSection: () => <section data-testid="capabilities" />,
 	HomeFaqSection: () => <section data-testid="faq" />,
 }));
 vi.mock("./HomeProjectGallery", () => ({ HomeProjectGallery: () => <section data-testid="projects" /> }));

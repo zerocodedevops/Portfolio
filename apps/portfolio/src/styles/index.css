@@ -3,16 +3,19 @@
 @source "../../../zerovanity/src";
 
 :root {
-  --zc-bg: #F7F6F3;
+  --zc-bg: #F7F2E9;
   --zc-surface: #FFFFFF;
-  --zc-surface-alt: #EFECE6;
-  --zc-obsidian: #09090B;
-  --zc-ink: #111111;
-  --zc-muted: #5C5B57;
-  --zc-border: #E2DFD7;
-  --zc-accent: #0077CC;
-  --zc-accent-light: #4DB7FF;
-  --zc-accent-deep: #004B8A;
+  --zc-surface-alt: #EFE8DA;
+  --zc-obsidian: #07182D;
+  --zc-navy: #07182D;
+  --zc-navy-surface: #0B2340;
+  --zc-ink: #0F172A;
+  --zc-muted: #475569;
+  --zc-border: #E5DEC9;
+  --zc-accent: #E50924;
+  --zc-accent-light: #FFC629;
+  --zc-accent-deep: #B8071D;
+  --zc-gold: #FFC629;
   --zc-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --zc-font-serif: 'Instrument Serif', Georgia, serif;
   --zc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;

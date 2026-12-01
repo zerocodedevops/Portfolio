@@ -163,22 +163,26 @@ export function Contact() {
 	};
 
 	const inputClass =
-		"w-full rounded-xl border border-[#E2DFD7] bg-[#F7F6F3] px-4 py-3.5 text-[#111111] placeholder:text-[#5C5B57]/70 transition-colors focus:border-[#0077CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0077CC]/20";
+		"w-full rounded-xl border border-white/15 bg-[#07182D] px-4 py-3.5 text-white placeholder:text-white/45 transition-colors focus:border-[#FFC629] focus:bg-[#0B2340] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/25";
 
 	return (
 		<section
 			id="contacto"
-			className="relative isolate overflow-hidden border-b border-[#E2DFD7] bg-[#F7F6F3] py-20 text-[#111111] sm:py-28"
+			className="relative isolate overflow-hidden border-b border-white/10 bg-[#07182D] py-20 text-[#F7F2E9] sm:py-24"
 		>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_30%,rgba(229,9,36,0.18),transparent_48%),radial-gradient(circle_at_85%_75%,rgba(255,198,41,0.12),transparent_45%)]"
+			/>
 			<div className="container-custom relative z-10">
-				<div className="mb-12 border-b border-[#E2DFD7] pb-6">
-					<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
+				<div className="mb-12 border-b border-white/15 pb-6">
+					<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#FFC629]">
 						07 / CONTACTO
 					</p>
-					<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111111]">
-						Hablemos de tu proyecto.
+					<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-white">
+						Cuéntame <span className="text-[#FFC629]">qué necesitas</span>
 					</h2>
-					<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#5C5B57]">
+					<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-white/80">
 						Tanto si necesitas lanzar la web de tu negocio como si buscas
 						desarrollar una aplicación a medida, cuéntame qué necesitas.
 					</p>
@@ -194,16 +198,16 @@ export function Contact() {
 					>
 						<form
 							onSubmit={handleSubmit(onSubmit)}
-							className="h-full rounded-2xl border border-[#E2DFD7] bg-white p-6 sm:p-8"
+							className="h-full rounded-2xl border border-white/15 bg-[#0B2340] p-6 sm:p-8"
 						>
-							<div className="mb-6 border-b border-[#E2DFD7] pb-5">
-								<p className="font-tech mb-2 text-[11px] font-medium uppercase tracking-widest text-[#0077CC]">
+							<div className="mb-6 border-b border-white/15 pb-5">
+								<p className="font-tech mb-2 text-[11px] font-medium uppercase tracking-widest text-[#FFC629]">
 									SOLICITAR PROPUESTA
 								</p>
-								<h3 className="text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+								<h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
 									Cuéntame qué tienes en mente
 								</h3>
-								<p className="mt-2 text-sm leading-6 text-[#5C5B57]">
+								<p className="mt-2 text-sm leading-6 text-white/75">
 									Respuesta directa sin compromiso. Tus datos se utilizan
 									únicamente para atender tu solicitud.
 								</p>

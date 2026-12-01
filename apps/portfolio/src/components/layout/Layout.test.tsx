@@ -51,7 +51,7 @@ describe("Layout", () => {
 		expect(within(shell.children[1] as HTMLElement).getByRole("heading", { name: "Contenido de la página" })).toBeInTheDocument();
 		expect(shell.children[2].tagName).toBe("FOOTER");
 		expect(within(shell.children[0] as HTMLElement).getByRole("navigation", { name: "Navegación principal" })).toBeInTheDocument();
-		expect(within(shell.children[2] as HTMLElement).getByRole("heading", { name: "Navegación" })).toBeInTheDocument();
+		expect(within(shell.children[2] as HTMLElement).getByRole("navigation", { name: "Navegación del pie de página" })).toBeInTheDocument();
 	});
 
 	it("keeps the shared header and footer navigation functional around route content", () => {

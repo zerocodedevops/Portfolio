@@ -12,11 +12,15 @@ import { calculatePricingTotal, PricingConfigurator } from './PricingConfigurato
 afterEach(() => {
 	cleanup();
 	vi.clearAllMocks();
+	vi.unstubAllEnvs();
 	vi.useRealTimers();
 });
 
 describe('PricingConfigurator selection and estimate', () => {
 	it('selects a priced option by pointer and keyboard and recalculates the email total', async () => {
+		vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'service_hth4z7n');
+		vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'template_ucm5yep');
+		vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'O_-FDDvpOCMwqGv1I');
 		vi.mocked(emailjs.send).mockResolvedValue({ status: 200, text: 'OK' });
 		render(<PricingConfigurator />);
 		const home = screen.getByRole('checkbox', { name: /Página de Inicio/ });

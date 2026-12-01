@@ -24,8 +24,8 @@ describe("Footer", () => {
 		render(<Footer />);
 		expect(screen.getByRole("contentinfo")).toBeInTheDocument();
 		expect(screen.getByRole("img", { name: "ZeroCode DevOps" })).toBeInTheDocument();
-		expect(screen.getByText(`© ${new Date().getFullYear()} ZeroCode DevOps`)).toBeInTheDocument();
-		for (const label of ["Estudio", "Servicios", "Proyectos", "Metodología", "Tarifas", "FAQs", "Contacto", "Aviso legal", "Privacidad", "Cookies"]) {
+		expect(screen.getByText(`© ${new Date().getFullYear()} ZeroCode DevOps. Todos los derechos reservados.`)).toBeInTheDocument();
+		for (const label of ["Estudio", "Servicios", "Proyectos", "Metodología", "Tarifas", "FAQs", "Contacto", "Aviso legal", "Política de privacidad", "Política de cookies"]) {
 			expect(screen.getByRole("link", { name: new RegExp(label) })).toBeInTheDocument();
 		}
 		expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:admin@zerocode-devops.com");
@@ -56,10 +56,8 @@ describe("Footer", () => {
 		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
 	});
 
-	it("returns to the top from the accessible scroll button and brand logo", () => {
+	it("returns to the top from the brand logo", () => {
 		render(<Footer />);
-		fireEvent.click(screen.getByRole("button", { name: "footer.scrollButton" }));
-		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
 		fireEvent.click(screen.getByRole("link", { name: "ZeroCode DevOps" }));
 		expect(navigate).toHaveBeenCalledWith("/");
 	});
