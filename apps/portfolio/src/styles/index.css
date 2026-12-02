@@ -308,16 +308,34 @@
     width: 8px;
   }
 
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: #E50924 #FFC629;
+    }
+  }
+
   ::-webkit-scrollbar-track {
     @apply bg-dark-900;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary-600 rounded-full;
+    @apply rounded-full;
+    background-color: #E50924;
+    background-image: linear-gradient(
+      to bottom,
+      #E50924 0 25%,
+      #FFC629 25% 75%,
+      #E50924 75% 100%
+    );
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary-500;
+    background-image: linear-gradient(
+      to bottom,
+      #E50924 0 25%,
+      #FFC629 25% 75%,
+      #E50924 75% 100%
+    );
   }
 
   /* Light mode scrollbar */
@@ -326,7 +344,13 @@
   }
 
   html.light ::-webkit-scrollbar-thumb {
-    @apply bg-primary-600;
+    background-color: #E50924;
+    background-image: linear-gradient(
+      to bottom,
+      #E50924 0 25%,
+      #FFC629 25% 75%,
+      #E50924 75% 100%
+    );
   }
 }
 
