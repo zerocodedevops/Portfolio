@@ -17,6 +17,7 @@ vi.mock("@/components/layout/Layout", () => ({
 vi.mock("@/components/sections/Hero", () => ({ Hero: () => <section data-testid="hero" /> }));
 vi.mock("@/components/sections/AboutSection", () => ({ AboutSection: () => <section data-testid="about" /> }));
 vi.mock("@/components/sections/Contact", () => ({ Contact: () => <section data-testid="contact" /> }));
+vi.mock("@/components/ui/ScrollJourneyOverlay", () => ({ ScrollJourneyOverlay: () => <div data-testid="journey-overlay" /> }));
 vi.mock("./HomeOfferSections", () => ({
 	HomeOfferSections: () => <section data-testid="offers" />,
 	HomeProcessSections: () => <section data-testid="process" />,

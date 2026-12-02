@@ -117,9 +117,11 @@ export function Contact() {
 				};
 			}
 
-			return Object.keys(errors).length
-				? { values: {}, errors }
-				: { values: data, errors };
+			if (Object.keys(errors).length > 0) {
+				return { values: {}, errors };
+			}
+
+			return { values: data, errors: {} };
 		},
 		[t],
 	);

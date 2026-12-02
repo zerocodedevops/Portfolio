@@ -4,6 +4,7 @@ import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { Hero } from "@/components/sections/Hero";
+import { ScrollJourneyOverlay } from "@/components/ui/ScrollJourneyOverlay";
 import {
 	HomeCapabilitiesSection,
 	HomeFaqSection,
@@ -89,6 +90,7 @@ export default function Home() {
 					],
 				}}
 			/>
+			<ScrollJourneyOverlay />
 			<main>
 				<Hero />
 				<HomeProcessSections />
