@@ -191,9 +191,7 @@ export function Contact() {
 				<div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
 					<motion.div
 						variants={slideInLeft}
-						initial="hidden"
-						whileInView="visible"
-						viewport={{ once: true }}
+						initial={false}
 						className="h-full"
 					>
 						<form
@@ -353,11 +351,31 @@ export function Contact() {
 									/>
 								) : !captchaSiteKey ? (
 									<div
-										className="space-y-1 rounded-xl border border-[#0077CC]/30 bg-[#EFECE6] p-3 text-sm text-[#111111]"
+										className="space-y-3 rounded-xl border border-[#FFC629]/45 bg-[#07182D] p-4 text-sm text-[#F7F2E9]"
 										role="status"
 									>
-										<p>La protección antispam aún no está configurada.</p>
-										<p>Puedes contactar por correo o WhatsApp.</p>
+										<p className="font-semibold text-[#FFC629]">
+											El envío del formulario está pendiente de configurar la protección antispam.
+										</p>
+										<p className="text-white/80">
+											Mientras tanto, puedes escribirme directamente:
+										</p>
+										<div className="flex flex-wrap gap-3">
+											<a
+												href="mailto:admin@zerocode-devops.com"
+												className="font-semibold text-white underline decoration-[#FFC629] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+											>
+												Correo electrónico
+											</a>
+											<a
+												href="https://wa.me/34912622712"
+												target="_blank"
+												rel="noopener noreferrer"
+												className="font-semibold text-white underline decoration-[#E50924] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+											>
+												WhatsApp
+											</a>
+										</div>
 									</div>
 								) : (
 									<p className="text-xs text-[#5C5B57]">
@@ -375,7 +393,9 @@ export function Contact() {
 										<span>
 											{status === "loading"
 												? t("contact.form.sending")
-												: "Enviar consulta"}
+												: captchaSiteKey
+													? "Enviar consulta"
+													: "Formulario no disponible"}
 										</span>
 										<Send className="h-4 w-4" aria-hidden="true" />
 									</button>
@@ -441,9 +461,7 @@ export function Contact() {
 
 					<motion.div
 						variants={slideInRight}
-						initial="hidden"
-						whileInView="visible"
-						viewport={{ once: true }}
+						initial={false}
 						className="self-start lg:sticky lg:top-24"
 					>
 						<div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 text-[#F7F6F3] sm:p-8">

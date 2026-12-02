@@ -1,121 +1,180 @@
-import { ArrowRight, Biohazard, Box, Clock, Gem, Home, Palette, Shield, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
+
+const productionProjects = [
+	{
+		name: "J.Barranco · Web comercial",
+		description: "Web pública para servicios de limpieza profesional.",
+		status: "CASO REAL · WEB PÚBLICA",
+		href: "https://jbarrancolimpieza.com",
+		image: "/assets/projects/thumbnails/project-jbarranco-gallery.webp",
+		alt: "Vista de la web comercial de J.Barranco",
+		external: true,
+	},
+	{
+		name: "J.Barranco · ERP de gestión",
+		description: "Entorno de demostración con datos simulados y acceso por perfiles.",
+		status: "CASO REAL · DEMO AISLADA",
+		href: "/proyectos/jbarranco",
+		image: "/assets/projects/thumbnails/project-jbarranco-erp-gallery.webp",
+		alt: "Vista del ERP de gestión de J.Barranco",
+		external: false,
+	},
+] as const;
 
 const demoProjects = [
 	{
-		name: "Zero Plague",
+		name: "Zero Chaos",
+		sector: "Reformas integrales",
+		description: "Prototipo web para presentar servicios de reforma.",
+		href: "/proyectos/zero-chaos",
+		image: "/assets/projects/thumbnails/project-zerochaos-gallery.webp",
+	},
+	{
+		name: "Zero Delay",
+		sector: "Mudanzas",
+		description: "Demostración web de servicios y solicitud de presupuesto.",
+		href: "/proyectos/zerodelay",
+		image: "/assets/projects/thumbnails/project-zerodelay-gallery.webp",
+	},
+	{
+		name: "Zero Shop",
+		sector: "Catálogo interactivo",
+		description: "Catálogo filtrable con búsqueda y flujo de compra simulado.",
+		href: "/proyectos/zeroshop",
+		image: "/assets/projects/thumbnails/project-zeroshop-gallery.webp",
+	},
+	{
+		name: "Zero Vanity",
+		sector: "Peluquería y estética",
+		description: "Demo local con recorrido de reserva y pago simulado.",
+		href: "/proyectos/zerovanity",
+		image: "/assets/projects/thumbnails/project-zerovanity-gallery.webp",
+	},
+	{
+		name: "Zero Breakdown",
+		sector: "Fontanería · Electricidad · Clima",
+		description: "Concepto web para servicios de asistencia técnica.",
 		href: "/proyectos/zero-breakdown",
-		icon: Biohazard,
-		gradient: "from-[#0E402D] via-[#0B2E22] to-[#071F17]",
+		image: "/assets/projects/thumbnails/project-zero-breakdown-gallery.webp",
+	},
+	{
+		name: "Zero Risk",
+		sector: "Prevención de riesgos laborales",
+		description: "Concepto web para prevención y seguridad laboral.",
+		href: "/proyectos/zerorisk.html",
+		image: "/assets/projects/thumbnails/project-zerorisk-gallery.webp",
 	},
 	{
 		name: "Zero Atelier",
-		href: "/proyectos/zero-chaos",
-		icon: Palette,
-		gradient: "from-[#3F1651] via-[#2B103A] to-[#1A0926]",
+		sector: "Enmarcación y conservación",
+		description: "Prototipo para un taller de enmarcación artesanal.",
+		href: "/proyectos/zeroatelier.html",
+		image: "/assets/projects/thumbnails/project-zeroatelier-gallery.webp",
+	},
+	{
+		name: "Zero Plague",
+		sector: "Sanidad ambiental y bioseguridad",
+		description: "Concepto web para control de plagas y bioseguridad.",
+		href: "/proyectos/zeroplague/index.html",
+		image: "/assets/projects/thumbnails/project-zeroplague-gallery.jpg",
 	},
 	{
 		name: "NeighNet",
-		href: "/proyectos/zerodelay",
-		icon: Home,
-		gradient: "from-[#0B3B66] via-[#082A4A] to-[#051B31]",
+		sector: "Comunidades de propietarios",
+		description: "Plataforma demostrativa para gestión de comunidades.",
+		href: "/proyectos/neighnet",
+		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
 	},
-	{
-		name: "ZeroDelay",
-		href: "/proyectos/zerodelay",
-		icon: Clock,
-		gradient: "from-[#1A2942] via-[#121E33] to-[#0B1322]",
-	},
-	{
-		name: "ZeroChaos",
-		href: "/proyectos/zero-chaos",
-		icon: Box,
-		gradient: "from-[#6E2C0E] via-[#4A1C08] to-[#2E1104]",
-	},
-	{
-		name: "ZeroShop",
-		href: "/proyectos/zeroshop",
-		icon: ShoppingCart,
-		gradient: "from-[#185225] via-[#103819] to-[#09220F]",
-	},
-	{
-		name: "ZeroRisk",
-		href: "/proyectos/zero-breakdown",
-		icon: Shield,
-		gradient: "from-[#0E2F5C] via-[#092042] to-[#06142B]",
-	},
-	{
-		name: "ZeroVanity",
-		href: "/proyectos/zerovanity",
-		icon: Gem,
-		gradient: "from-[#6B0F3A] via-[#4A0A28] to-[#2D0518]",
-	},
-];
+] as const;
 
 export function HomeProjectGallery() {
 	return (
 		<section
 			id="projects"
-			className="border-b border-[#E5DEC9] bg-[#F7F2E9] py-16 text-[#07182D] md:py-20"
+			className="overflow-hidden border-b border-[#E5DEC9] bg-[#F7F2E9] py-16 text-[#07182D] md:py-20"
 		>
 			<div className="container-custom">
-				<h2 className="text-center text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]">
-					<span className="text-[#E50924]">Proyectos</span> y demostraciones
-				</h2>
+				<div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#07182D]/15 pb-6 md:mb-12">
+					<div>
+						<p className="font-tech mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6A00]">
+							05 / TRABAJO REAL Y DEMOSTRACIONES
+						</p>
+						<h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]">
+							<span className="text-[#E50924]">Proyectos</span> y demostraciones
+						</h2>
+					</div>
+					<span className="h-1 w-20 rounded-full bg-gradient-to-r from-[#E50924] via-[#FFC629] to-[#E50924]" aria-hidden="true" />
+				</div>
 
-				<div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
-					{/* Columna izquierda: Caso real J.Barranco */}
-					<article className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-xl border border-[#07182D]/15 bg-[#07182D] text-white shadow-lg lg:col-span-5">
-						<img
-							src="/assets/projects/thumbnails/project-jbarranco-gallery.webp"
-							alt="J.Barranco — Caso real en producción"
-							className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-							loading="lazy"
-							decoding="async"
-						/>
-						<div
-							aria-hidden="true"
-							className="absolute inset-0 bg-gradient-to-t from-[#07182D] via-[#07182D]/65 to-transparent"
-						/>
-						<div className="relative z-10 p-6 sm:p-8">
-							<h3 className="text-2xl font-bold text-white">J.Barranco</h3>
-							<p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-white/85">
-								Un ERP completo para la gestión de tu empresa.
-							</p>
-							<div className="mt-5">
+				<div className="mb-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+					{productionProjects.map((project) => (
+						<article
+							key={project.name}
+							className="group overflow-hidden rounded-xl border border-[#07182D]/15 bg-[#07182D] text-white shadow-lg shadow-[#07182D]/10 transition-transform duration-300 hover:-translate-y-1"
+						>
+							<div className="relative aspect-[16/8.5] overflow-hidden border-b-4 border-[#E50924] bg-[#0B2340] after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-[#FFC629] after:content-['']">
+								<img
+									src={project.image}
+									alt={project.alt}
+									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+									loading="lazy"
+									decoding="async"
+								/>
+								<span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#07182D]/90 px-3 py-1.5 font-tech text-[10px] font-semibold tracking-wider text-[#FFC629]">
+									<ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+									{project.status}
+								</span>
+							</div>
+							<div className="grid min-h-[176px] grid-rows-[3.5rem_1fr_auto] gap-2 p-5 sm:min-h-[184px] sm:p-6">
+								<h3 className="text-xl font-bold leading-7 tracking-tight">{project.name}</h3>
+								<p className="text-sm leading-relaxed text-white/75">{project.description}</p>
 								<a
-									href="https://jbarrancolimpieza.com"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#E50924] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D]"
+									href={project.href}
+									{...(project.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+									className="inline-flex min-h-11 w-36 items-center justify-center gap-2 rounded-md bg-[#E50924] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
-									<span>Ver caso real</span>
-									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+									<span>{project.external ? "Visitar web" : "Explorar demo"}</span>
+									<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
 								</a>
 							</div>
-						</div>
-					</article>
+						</article>
+					))}
+				</div>
 
-					{/* Columna derecha: 8 demostraciones en cuadrícula 2x4 con idéntica jerarquía */}
-					<div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
-						{demoProjects.map((demo) => {
-							const Icon = demo.icon;
-							return (
-								<a
-									key={demo.name}
-									href={demo.href}
-									className={`group flex items-center justify-center gap-3 rounded-lg bg-gradient-to-r ${demo.gradient} px-5 py-5 text-white shadow-md transition-transform duration-200 hover:-translate-y-0.5 hover:ring-2 hover:ring-[#FFC629]/60`}
-								>
-									<Icon
-										className="h-6 w-6 shrink-0 text-white/90 transition-transform duration-200 group-hover:scale-110"
-										aria-hidden="true"
-									/>
-									<span className="text-lg font-semibold tracking-tight text-white">
-										{demo.name}
-									</span>
-								</a>
-							);
-						})}
-					</div>
+				<div className="mb-5 flex items-center gap-3">
+					<span className="h-5 w-1 rounded-full bg-[#E50924]" aria-hidden="true" />
+					<h3 className="font-tech text-xs font-semibold uppercase tracking-[0.16em] text-[#07182D]/75">
+						Conceptos y demos sectoriales · Datos simulados
+					</h3>
+				</div>
+
+				<div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+					{demoProjects.map((project, index) => (
+						<a
+							key={project.name}
+							href={project.href}
+							className="group overflow-hidden rounded-xl border border-[#07182D]/15 bg-white shadow-md shadow-[#07182D]/8 transition-transform duration-300 hover:-translate-y-1 hover:border-[#E50924]/45 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E50924]"
+						>
+							<div className="relative aspect-[16/10] overflow-hidden bg-[#07182D]">
+								<img
+									src={project.image}
+									alt={`Vista previa de ${project.name}`}
+									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+									loading={index < 3 ? "eager" : "lazy"}
+									decoding="async"
+								/>
+								<span className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#E50924] via-[#FFC629] to-[#E50924]" aria-hidden="true" />
+							</div>
+							<div className="flex min-h-28 items-start justify-between gap-3 p-4">
+								<div>
+									<h4 className="text-lg font-bold text-[#07182D]">{project.name}</h4>
+									<p className="mt-0.5 font-tech text-[10px] font-semibold uppercase tracking-wider text-[#9A6A00]">{project.sector}</p>
+									<p className="mt-2 text-sm leading-relaxed text-[#07182D]/75">{project.description}</p>
+								</div>
+								<ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#E50924] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+							</div>
+						</a>
+					))}
 				</div>
 			</div>
 		</section>

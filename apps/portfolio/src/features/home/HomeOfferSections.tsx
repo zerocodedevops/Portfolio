@@ -95,7 +95,7 @@ export function HomeProcessSections() {
 		>
 			<div className="container-custom">
 				<motion.h2
-					initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+					initial={false}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true, amount: 0.3 }}
 					className="text-center text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]"
@@ -108,7 +108,7 @@ export function HomeProcessSections() {
 					{processSteps.map((step, index) => (
 						<div key={step.num} className="contents">
 							<motion.div
-								initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+								initial={false}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, amount: 0.2 }}
 								transition={{ duration: 0.4, delay: index * 0.08 }}
@@ -153,7 +153,7 @@ export function HomeOfferSections() {
 					{serviceCards.map((card, index) => (
 						<motion.article
 							key={card.title}
-							initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+							initial={false}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, amount: 0.2 }}
 							transition={{ duration: 0.45, delay: index * 0.08 }}
