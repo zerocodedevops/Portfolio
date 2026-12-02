@@ -33,7 +33,7 @@ export function CookieConsent() {
 		() => readCookieConsent()?.analytics ?? false,
 	);
 	const previousAnalytics = useRef(readCookieConsent()?.analytics ?? false);
-	const dialogRef = useRef<HTMLElement>(null);
+	const dialogRef = useRef<HTMLDivElement>(null);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: consent transition must restore focus when the dialog closes
 	useEffect(() => {
@@ -112,11 +112,11 @@ export function CookieConsent() {
 	if (consent && !showSettings) return null;
 
 	return (
-		<aside
+		<div
 			ref={dialogRef}
 			aria-label="Preferencias de privacidad"
 			aria-labelledby="cookie-consent-title"
-			className="fixed inset-x-3 bottom-3 z-[200] mx-auto max-w-4xl border border-slate-300 bg-white p-5 text-slate-900 shadow-2xl sm:inset-x-6 sm:bottom-6 sm:p-6"
+			className="fixed inset-x-3 bottom-3 z-[200] mx-auto max-w-4xl border border-slate-300 bg-white p-5 font-[system-ui] text-slate-900 shadow-2xl sm:inset-x-6 sm:bottom-6 sm:p-6"
 			role="dialog"
 			aria-modal="true"
 		>
@@ -215,7 +215,7 @@ export function CookieConsent() {
 					</>
 				)}
 			</div>
-		</aside>
+		</div>
 	);
 }
 

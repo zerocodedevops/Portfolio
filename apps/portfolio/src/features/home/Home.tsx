@@ -4,8 +4,6 @@ import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { Hero } from "@/components/sections/Hero";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { ScrollJourneyOverlay } from "@/components/ui/ScrollJourneyOverlay";
 import {
 	HomeCapabilitiesSection,
 	HomeFaqSection,
@@ -18,26 +16,17 @@ import { HomeProjectGallery } from "./HomeProjectGallery";
 const Contact = lazy(() =>
 	import("@/components/sections/Contact").then((m) => ({ default: m.Contact })),
 );
-const LusionFluidCanvas = lazy(() =>
-	import("@/components/ui/LusionFluidCanvas").then((m) => ({
-		default: m.LusionFluidCanvas,
-	})),
-);
-
 export default function Home() {
 	const { hash } = useLocation();
 
 	useEffect(() => {
-		// Scroll to top on root path change, or to section if hash exists
-		if (hash) {
-			globalThis.setTimeout(() => {
-				globalThis.document
-					.querySelector(hash)
-					?.scrollIntoView({ behavior: "smooth" });
-			}, 150);
-		} else {
-			globalThis.scrollTo({ top: 0, behavior: "smooth" });
-		}
+		if (!hash) return;
+		const timeout = globalThis.setTimeout(() => {
+			globalThis.document
+				.querySelector(hash)
+				?.scrollIntoView({ behavior: "smooth" });
+		}, 150);
+		return () => globalThis.clearTimeout(timeout);
 	}, [hash]);
 
 	return (
@@ -100,11 +89,6 @@ export default function Home() {
 					],
 				}}
 			/>
-			<CustomCursor />
-			<ScrollJourneyOverlay />
-			<Suspense fallback={null}>
-				<LusionFluidCanvas />
-			</Suspense>
 			<main>
 				<Hero />
 				<HomeProcessSections />

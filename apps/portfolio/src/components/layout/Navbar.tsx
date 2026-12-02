@@ -8,7 +8,8 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logoZero from "@/assets/zerocode-horizontal-optimized.webp";
+import logoZero from "@/assets/zerocode-horizontal-lighthouse.webp";
+import logoZeroSmall from "@/assets/zerocode-horizontal-lighthouse-211.webp";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { cn } from "@/lib/utils";
 
@@ -109,7 +110,11 @@ export function Navbar() {
 					>
 						<img
 							src={logoZero}
+							srcSet={`${logoZeroSmall} 211w, ${logoZero} 422w`}
+							sizes="(min-width: 640px) 208px, 176px"
 							alt="ZeroCode DevOps"
+							width={422}
+							height={140}
 							className="h-12 w-44 object-contain sm:h-14 sm:w-52"
 							fetchPriority="high"
 						/>

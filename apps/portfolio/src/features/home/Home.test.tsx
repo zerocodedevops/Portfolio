@@ -17,9 +17,6 @@ vi.mock("@/components/layout/Layout", () => ({
 vi.mock("@/components/sections/Hero", () => ({ Hero: () => <section data-testid="hero" /> }));
 vi.mock("@/components/sections/AboutSection", () => ({ AboutSection: () => <section data-testid="about" /> }));
 vi.mock("@/components/sections/Contact", () => ({ Contact: () => <section data-testid="contact" /> }));
-vi.mock("@/components/ui/CustomCursor", () => ({ CustomCursor: () => <div data-testid="custom-cursor" /> }));
-vi.mock("@/components/ui/ScrollJourneyOverlay", () => ({ ScrollJourneyOverlay: () => <div data-testid="journey-overlay" /> }));
-vi.mock("@/components/ui/LusionFluidCanvas", () => ({ LusionFluidCanvas: () => <div data-testid="fluid-canvas" /> }));
 vi.mock("./HomeOfferSections", () => ({
 	HomeOfferSections: () => <section data-testid="offers" />,
 	HomeProcessSections: () => <section data-testid="process" />,
@@ -42,14 +39,14 @@ describe("Home", () => {
 
 	it("mounts its page sections and describes the real business in structured metadata", async () => {
 		render(<Home />);
-		for (const testId of ["hero", "offers", "projects", "process", "pricing", "faq", "contact", "fluid-canvas"]) {
+		for (const testId of ["hero", "offers", "projects", "process", "pricing", "faq", "contact"]) {
 			expect(await screen.findByTestId(testId)).toBeInTheDocument();
 		}
 		expect(screen.getByTestId("layout")).toContainElement(screen.getByRole("main"));
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-title", "Diseño Web para Autónomos y Pymes en Madrid y Rivas | ZeroCode");
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-business", "ZeroCode DevOps - Diseño Web Autónomos y Pymes");
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-phone", "+34912622712");
-		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+		expect(globalThis.scrollTo).not.toHaveBeenCalled();
 	});
 
 	it("scrolls to a target after a hash navigation delay", () => {

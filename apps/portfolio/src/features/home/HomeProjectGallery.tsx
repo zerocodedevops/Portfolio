@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const productionProjects = [
 	{
@@ -7,6 +7,8 @@ const productionProjects = [
 		status: "CASO REAL · WEB PÚBLICA",
 		href: "https://jbarrancolimpieza.com",
 		image: "/assets/projects/thumbnails/project-jbarranco-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 974,
 		alt: "Vista de la web comercial de J.Barranco",
 		external: true,
 	},
@@ -16,6 +18,8 @@ const productionProjects = [
 		status: "CASO REAL · DEMO AISLADA",
 		href: "/proyectos/jbarranco",
 		image: "/assets/projects/thumbnails/project-jbarranco-erp-gallery.webp",
+		imageWidth: 1200,
+		imageHeight: 960,
 		alt: "Vista del ERP de gestión de J.Barranco",
 		external: false,
 	},
@@ -28,6 +32,8 @@ const demoProjects = [
 		description: "Prototipo web para presentar servicios de reforma.",
 		href: "/proyectos/zero-chaos",
 		image: "/assets/projects/thumbnails/project-zerochaos-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 994,
 	},
 	{
 		name: "Zero Delay",
@@ -35,6 +41,8 @@ const demoProjects = [
 		description: "Demostración web de servicios y solicitud de presupuesto.",
 		href: "/proyectos/zerodelay",
 		image: "/assets/projects/thumbnails/project-zerodelay-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 964,
 	},
 	{
 		name: "Zero Shop",
@@ -42,6 +50,8 @@ const demoProjects = [
 		description: "Catálogo filtrable con búsqueda y flujo de compra simulado.",
 		href: "/proyectos/zeroshop",
 		image: "/assets/projects/thumbnails/project-zeroshop-gallery.webp",
+		imageWidth: 800,
+		imageHeight: 630,
 	},
 	{
 		name: "Zero Vanity",
@@ -49,6 +59,8 @@ const demoProjects = [
 		description: "Demo local con recorrido de reserva y pago simulado.",
 		href: "/proyectos/zerovanity",
 		image: "/assets/projects/thumbnails/project-zerovanity-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 984,
 	},
 	{
 		name: "Zero Breakdown",
@@ -56,6 +68,8 @@ const demoProjects = [
 		description: "Concepto web para servicios de asistencia técnica.",
 		href: "/proyectos/zero-breakdown",
 		image: "/assets/projects/thumbnails/project-zero-breakdown-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 974,
 	},
 	{
 		name: "Zero Risk",
@@ -63,6 +77,8 @@ const demoProjects = [
 		description: "Concepto web para prevención y seguridad laboral.",
 		href: "/proyectos/zerorisk.html",
 		image: "/assets/projects/thumbnails/project-zerorisk-gallery.webp",
+		imageWidth: 1254,
+		imageHeight: 974,
 	},
 	{
 		name: "Zero Atelier",
@@ -70,13 +86,17 @@ const demoProjects = [
 		description: "Prototipo para un taller de enmarcación artesanal.",
 		href: "/proyectos/zeroatelier.html",
 		image: "/assets/projects/thumbnails/project-zeroatelier-gallery.webp",
+		imageWidth: 800,
+		imageHeight: 580,
 	},
 	{
 		name: "Zero Plague",
 		sector: "Sanidad ambiental y bioseguridad",
 		description: "Concepto web para control de plagas y bioseguridad.",
 		href: "/proyectos/zeroplague/index.html",
-		image: "/assets/projects/thumbnails/project-zeroplague-gallery.jpg",
+		image: "/assets/projects/thumbnails/project-zeroplague-gallery.webp",
+		imageWidth: 1200,
+		imageHeight: 960,
 	},
 	{
 		name: "NeighNet",
@@ -84,8 +104,21 @@ const demoProjects = [
 		description: "Plataforma demostrativa para gestión de comunidades.",
 		href: "/proyectos/neighnet",
 		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
+		imageWidth: 1200,
+		imageHeight: 960,
 	},
 ] as const;
+
+function getResponsiveImageSrcSet(src: string, maxWidth: number) {
+	const widths = [...new Set([480, 960, maxWidth].filter((width) => width <= maxWidth))].sort(
+		(a, b) => a - b,
+	);
+	const basePath = src.replace(/\.(?:webp|jpe?g)$/i, "");
+
+	return widths
+		.map((width) => `${basePath}-w${width}.webp ${width}w`)
+		.join(", ");
+}
 
 export function HomeProjectGallery() {
 	return (
@@ -96,7 +129,7 @@ export function HomeProjectGallery() {
 			<div className="container-custom">
 				<div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#07182D]/15 pb-6 md:mb-12">
 					<div>
-						<p className="font-tech mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6A00]">
+						<p className="font-tech mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#765000]">
 							05 / TRABAJO REAL Y DEMOSTRACIONES
 						</p>
 						<h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]">
@@ -115,7 +148,11 @@ export function HomeProjectGallery() {
 							<div className="relative aspect-[16/8.5] overflow-hidden border-b-4 border-[#E50924] bg-[#0B2340] after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-[#FFC629] after:content-['']">
 								<img
 									src={project.image}
+									srcSet={getResponsiveImageSrcSet(project.image, project.imageWidth)}
+									sizes="(min-width: 1024px) 50vw, 100vw"
 									alt={project.alt}
+									width={project.imageWidth}
+									height={project.imageHeight}
 									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
 									loading="lazy"
 									decoding="async"
@@ -158,7 +195,11 @@ export function HomeProjectGallery() {
 							<div className="relative aspect-[16/10] overflow-hidden bg-[#07182D]">
 								<img
 									src={project.image}
+									srcSet={getResponsiveImageSrcSet(project.image, project.imageWidth)}
+									sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
 									alt={`Vista previa de ${project.name}`}
+									width={project.imageWidth}
+									height={project.imageHeight}
 									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
 									loading={index < 3 ? "eager" : "lazy"}
 									decoding="async"
@@ -168,7 +209,7 @@ export function HomeProjectGallery() {
 							<div className="flex min-h-28 items-start justify-between gap-3 p-4">
 								<div>
 									<h4 className="text-lg font-bold text-[#07182D]">{project.name}</h4>
-									<p className="mt-0.5 font-tech text-[10px] font-semibold uppercase tracking-wider text-[#9A6A00]">{project.sector}</p>
+									<p className="mt-0.5 font-tech text-[10px] font-semibold uppercase tracking-wider text-[#765000]">{project.sector}</p>
 									<p className="mt-2 text-sm leading-relaxed text-[#07182D]/75">{project.description}</p>
 								</div>
 								<ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#E50924] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

@@ -44,13 +44,21 @@
     />
 
     <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/redesign/hero-spain-bg-w1920.webp"
+      imagesrcset="/assets/redesign/hero-spain-bg-w480.webp 480w, /assets/redesign/hero-spain-bg-w960.webp 960w, /assets/redesign/hero-spain-bg-w1920.webp 1920w, /assets/redesign/hero-spain-bg-w3168.webp 3168w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
-      onload="this.media='all'"
+      data-async-fonts
     />
     <noscript>
       <link
@@ -60,6 +68,7 @@
     </noscript>
 
     <title>Diseño Web para Autónomos y Pymes en Madrid y Rivas | ZeroCode</title>
+    <script src="/activate-fonts.js" defer></script>
   </head>
   <body class="bg-[#F7F6F3] text-[#111111] antialiased selection:bg-[#0077CC]/15 selection:text-[#111111]">
     <div id="root">

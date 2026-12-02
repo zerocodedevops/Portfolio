@@ -163,7 +163,7 @@ export function Contact() {
 	};
 
 	const inputClass =
-		"w-full rounded-xl border border-white/15 bg-[#07182D] px-4 py-3.5 text-white placeholder:text-white/45 transition-colors focus:border-[#FFC629] focus:bg-[#0B2340] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/25";
+		"w-full rounded-xl border border-white/30 bg-[#07182D] px-4 py-3.5 text-white placeholder:text-white/65 transition-colors focus:border-[#FFC629] focus:bg-[#0B2340] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/25";
 
 	return (
 		<section
@@ -225,7 +225,7 @@ export function Contact() {
 								<div className="flex flex-col">
 									<label
 										htmlFor="name"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="mb-2 text-sm font-semibold text-[#F7F2E9]"
 									>
 										{t("contact.form.name")}
 									</label>
@@ -243,7 +243,7 @@ export function Contact() {
 									{errors.name && (
 										<p
 											id="name-error"
-											className="mt-2 text-sm font-medium text-red-700"
+											className="mt-2 text-sm font-medium text-red-300"
 											role="alert"
 										>
 											{errors.name.message}
@@ -254,7 +254,7 @@ export function Contact() {
 								<div className="flex flex-col">
 									<label
 										htmlFor="email"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="mb-2 text-sm font-semibold text-[#F7F2E9]"
 									>
 										{t("contact.form.email")}
 									</label>
@@ -272,7 +272,7 @@ export function Contact() {
 									{errors.email && (
 										<p
 											id="email-error"
-											className="mt-2 text-sm font-medium text-red-700"
+											className="mt-2 text-sm font-medium text-red-300"
 											role="alert"
 										>
 											{errors.email.message}
@@ -283,7 +283,7 @@ export function Contact() {
 								<div className="flex flex-col">
 									<label
 										htmlFor="subject"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="mb-2 text-sm font-semibold text-[#F7F2E9]"
 									>
 										{t("contact.form.subject")}
 									</label>
@@ -303,7 +303,7 @@ export function Contact() {
 									{errors.subject && (
 										<p
 											id="subject-error"
-											className="mt-2 text-sm font-medium text-red-700"
+											className="mt-2 text-sm font-medium text-red-300"
 											role="alert"
 										>
 											{errors.subject.message}
@@ -314,7 +314,7 @@ export function Contact() {
 								<div className="flex flex-col">
 									<label
 										htmlFor="message"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="mb-2 text-sm font-semibold text-[#F7F2E9]"
 									>
 										{t("contact.form.message")}
 									</label>
@@ -334,7 +334,7 @@ export function Contact() {
 									{errors.message && (
 										<p
 											id="message-error"
-											className="mt-2 text-sm font-medium text-red-700"
+											className="mt-2 text-sm font-medium text-red-300"
 											role="alert"
 										>
 											{errors.message.message}
@@ -378,7 +378,7 @@ export function Contact() {
 										</div>
 									</div>
 								) : (
-									<p className="text-xs text-[#5C5B57]">
+									<p className="text-xs text-white/75">
 										La verificación de seguridad se carga cuando intentas enviar
 										el formulario.
 									</p>
@@ -388,7 +388,7 @@ export function Contact() {
 									<button
 										type="submit"
 										disabled={!captchaSiteKey || status === "loading"}
-										className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] disabled:cursor-not-allowed disabled:opacity-50"
+										className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#D6001E] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#C50020] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										<span>
 											{status === "loading"
@@ -401,11 +401,11 @@ export function Contact() {
 									</button>
 								</Magnetic>
 
-								<div className="space-y-1 pt-2 text-xs leading-5 text-[#5C5B57]">
+								<div className="space-y-1 pt-2 text-xs leading-5 text-white/75">
 									<p>Responsable: David G. (ZeroCode DevOps).</p>
 									<p>
 										<a
-											className="font-semibold text-[#111111] underline underline-offset-2 hover:text-[#0077CC]"
+											className="font-semibold text-[#F7F2E9] underline underline-offset-2 hover:text-[#FFC629]"
 											href="/politica-de-privacidad"
 										>
 											Privacidad y derechos
@@ -421,7 +421,7 @@ export function Contact() {
 											animate={{ opacity: 1, y: 0 }}
 											exit={{ opacity: 0, y: -10 }}
 											role="status"
-											className="mt-4 flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-green-900"
+											className="mt-4 flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-green-200"
 										>
 											<CheckCircle className="h-5 w-5 shrink-0" />
 											<p className="text-sm font-medium">
@@ -436,7 +436,7 @@ export function Contact() {
 											animate={{ opacity: 1, y: 0 }}
 											exit={{ opacity: 0, y: -10 }}
 											role="alert"
-											className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-900"
+											className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-200"
 										>
 											<AlertCircle className="h-5 w-5 shrink-0" />
 											<div className="text-sm font-medium">
@@ -465,7 +465,7 @@ export function Contact() {
 						className="self-start lg:sticky lg:top-24"
 					>
 						<div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 text-[#F7F6F3] sm:p-8">
-							<p className="font-tech mb-3 text-[11px] font-medium uppercase tracking-widest text-[#0077CC]">
+							<p className="font-tech mb-3 text-[11px] font-medium uppercase tracking-widest text-[#FFC629]">
 								CONTACTO DIRECTO
 							</p>
 							<h4 className="mb-3 text-2xl font-semibold tracking-tight text-[#F7F6F3]">
@@ -477,9 +477,9 @@ export function Contact() {
 							<div className="space-y-3.5">
 								<a
 									href="mailto:admin@zerocode-devops.com"
-									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
-									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0077CC]/15 text-[#0077CC] transition-colors group-hover:bg-[#0077CC] group-hover:text-white">
+									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#FFC629]/15 text-[#FFC629] transition-colors group-hover:bg-[#C50020] group-hover:text-white">
 										<Mail className="h-5 w-5" aria-hidden="true" />
 									</div>
 									<div className="min-w-0 flex-1">
@@ -491,7 +491,7 @@ export function Contact() {
 										</p>
 									</div>
 									<ArrowUpRight
-										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0077CC]"
+										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFC629]"
 										aria-hidden="true"
 									/>
 								</a>
@@ -500,9 +500,9 @@ export function Contact() {
 									href="https://wa.me/34912622712"
 									target="_blank"
 									rel="noopener noreferrer"
-									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
-									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0077CC]/15 text-[#0077CC] transition-colors group-hover:bg-[#0077CC] group-hover:text-white">
+									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#FFC629]/15 text-[#FFC629] transition-colors group-hover:bg-[#C50020] group-hover:text-white">
 										<WhatsAppIcon className="h-5 w-5" />
 									</div>
 									<div className="min-w-0 flex-1">
@@ -514,7 +514,7 @@ export function Contact() {
 										</p>
 									</div>
 									<ArrowUpRight
-										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0077CC]"
+										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFC629]"
 										aria-hidden="true"
 									/>
 								</a>

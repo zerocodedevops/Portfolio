@@ -36,19 +36,25 @@ const serviceCards = [
 		title: "Diseño y desarrollo web",
 		description:
 			"Webs modernas, rápidas y seguras, adaptadas a tus necesidades.",
-		image: "/assets/redesign/service-web.jpg",
+		image: "/assets/redesign/service-web.webp",
+		imageSrcSet:
+			"/assets/redesign/service-web-w480.webp 480w, /assets/redesign/service-web-w960.webp 960w, /assets/redesign/service-web-w1376.webp 1376w",
 		alt: "Diseño y desarrollo web profesional en portátil",
 	},
 	{
 		title: "Aplicaciones y productos digitales",
 		description: "Soluciones innovadoras que impulsan tu negocio.",
-		image: "/assets/redesign/service-apps.jpg",
+		image: "/assets/redesign/service-apps.webp",
+		imageSrcSet:
+			"/assets/redesign/service-apps-w480.webp 480w, /assets/redesign/service-apps-w960.webp 960w, /assets/redesign/service-apps-w1376.webp 1376w",
 		alt: "Aplicaciones y productos digitales en múltiples pantallas",
 	},
 	{
 		title: "Automatización e ingeniería tecnológica",
 		description: "Optimiza procesos y gana eficiencia con tecnología.",
-		image: "/assets/redesign/service-automation.jpg",
+		image: "/assets/redesign/service-automation.webp",
+		imageSrcSet:
+			"/assets/redesign/service-automation-w480.webp 480w, /assets/redesign/service-automation-w960.webp 960w, /assets/redesign/service-automation-w1376.webp 1376w",
 		alt: "Automatización e ingeniería tecnológica",
 	},
 ];
@@ -87,6 +93,7 @@ const faqs = [
 
 export function HomeProcessSections() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
+	const reveal = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
 	return (
 		<section
@@ -96,7 +103,7 @@ export function HomeProcessSections() {
 			<div className="container-custom">
 				<motion.h2
 					initial={false}
-					whileInView={{ opacity: 1, y: 0 }}
+					whileInView={reveal}
 					viewport={{ once: true, amount: 0.3 }}
 					className="text-center text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]"
 				>
@@ -109,7 +116,7 @@ export function HomeProcessSections() {
 						<div key={step.num} className="contents">
 							<motion.div
 								initial={false}
-								whileInView={{ opacity: 1, y: 0 }}
+								whileInView={reveal}
 								viewport={{ once: true, amount: 0.2 }}
 								transition={{ duration: 0.4, delay: index * 0.08 }}
 								className="flex items-start gap-4"
@@ -142,6 +149,7 @@ export function HomeProcessSections() {
 
 export function HomeOfferSections() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
+	const reveal = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
 	return (
 		<section
@@ -154,7 +162,7 @@ export function HomeOfferSections() {
 						<motion.article
 							key={card.title}
 							initial={false}
-							whileInView={{ opacity: 1, y: 0 }}
+							whileInView={reveal}
 							viewport={{ once: true, amount: 0.2 }}
 							transition={{ duration: 0.45, delay: index * 0.08 }}
 							className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#07182D] text-[#F7F2E9] shadow-lg transition-transform duration-300 hover:-translate-y-1"
@@ -162,7 +170,11 @@ export function HomeOfferSections() {
 							<div className="aspect-16/10 w-full overflow-hidden bg-[#0B2340]">
 								<img
 									src={card.image}
+									srcSet={card.imageSrcSet}
+									sizes="(min-width: 768px) 33vw, 100vw"
 									alt={card.alt}
+									width={1376}
+									height={768}
 									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
 									loading="lazy"
 									decoding="async"
@@ -203,9 +215,13 @@ export function HomePricingSection() {
 		>
 			<img
 				src="/assets/redesign/tarifas-bg.webp"
+				srcSet="/assets/redesign/tarifas-bg-w480.webp 480w, /assets/redesign/tarifas-bg-w960.webp 960w, /assets/redesign/tarifas-bg-w1920.webp 1920w, /assets/redesign/tarifas-bg-w3000.webp 3000w"
+				sizes="100vw"
 				alt=""
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+				width={5348}
+				height={768}
+				className="pointer-events-none absolute inset-0 h-full w-full object-cover"
 				loading="lazy"
 				decoding="async"
 			/>
@@ -283,6 +299,7 @@ export function HomeCapabilitiesSection() {
 }
 
 export function HomeFaqSection() {
+	const prefersReducedMotion = useReducedMotion() ?? false;
 	const [openIndex, setOpenIndex] = useState<number | null>(null);
 
 	return (
@@ -317,10 +334,10 @@ export function HomeFaqSection() {
 								<AnimatePresence initial={false}>
 									{isOpen && (
 										<motion.div
-											initial={{ height: 0, opacity: 0 }}
+										initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
 											animate={{ height: "auto", opacity: 1 }}
-											exit={{ height: 0, opacity: 0 }}
-											transition={{ duration: 0.25 }}
+										exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+										transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
 											className="overflow-hidden"
 										>
 											<p className="pb-4 text-sm leading-relaxed text-[#5C5B57]">

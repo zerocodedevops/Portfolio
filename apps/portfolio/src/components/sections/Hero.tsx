@@ -13,8 +13,12 @@ export function Hero() {
 			{/* Imagen de fondo WebP con mapa luminoso de España y ondas patrióticas */}
 			<img
 				src="/assets/redesign/hero-spain-bg.webp"
+				srcSet="/assets/redesign/hero-spain-bg-w480.webp 480w, /assets/redesign/hero-spain-bg-w960.webp 960w, /assets/redesign/hero-spain-bg-w1920.webp 1920w, /assets/redesign/hero-spain-bg-w3168.webp 3168w"
+				sizes="100vw"
 				alt=""
 				aria-hidden="true"
+				width={3168}
+				height={1344}
 				className="pointer-events-none absolute inset-x-0 top-16 h-52 w-full object-contain object-center sm:h-64 lg:inset-0 lg:h-full lg:object-cover lg:object-right"
 				fetchPriority="high"
 			/>

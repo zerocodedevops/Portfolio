@@ -11,8 +11,12 @@ export function AboutSection() {
 		>
 			<img
 				src="/assets/redesign/sobre-mi-bg.webp"
+				srcSet="/assets/redesign/sobre-mi-bg-w480.webp 480w, /assets/redesign/sobre-mi-bg-w960.webp 960w, /assets/redesign/sobre-mi-bg-w1855.webp 1855w"
+				sizes="100vw"
 				alt=""
 				aria-hidden="true"
+				width={1855}
+				height={570}
 				className="pointer-events-none absolute inset-0 h-full w-full object-contain object-left"
 				loading="lazy"
 				decoding="async"
