@@ -60,7 +60,7 @@ export function ScrollJourneyOverlay() {
 			{[25, 50, 75].map((point) => (
 				<span
 					key={point}
-					className="absolute left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#4DB7FF]/70"
+					className="absolute left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#FFC629] shadow-[0_0_3px_rgba(7,24,45,0.8)]"
 					style={{ top: `${point}%` }}
 				/>
 			))}
