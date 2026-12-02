@@ -71,6 +71,26 @@ describe('ZeroRisk inline contact form handler', () => {
 });
 
 describe('ZeroRisk contact form component', () => {
+  it('GIVEN a valid advisory request WHEN submitted THEN confirms only the local simulation', () => {
+    const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+    const { document } = component.window;
+    const formElement = document.querySelector('#contact-advisory-form');
+    const feedback = document.querySelector('#form-feedback');
+    document.querySelector('#contact-name').value = 'Prueba QA';
+    document.querySelector('#contact-company').value = 'energia';
+    document.querySelector('#contact-email').value = 'qa@example.invalid';
+    document.querySelector('#contact-phone').value = '+34 600 000 000';
+    document.querySelector('#contact-urgency').value = 'auditoria-inmediata';
+    document.querySelector('#contact-consent').checked = true;
+    formElement.requestSubmit();
+
+    expect(formElement.checkValidity()).toBe(true);
+    expect(feedback.hidden).toBe(false);
+    expect(feedback.textContent).toContain('Simulación completada');
+    expect(Object.keys(component.window.localStorage)).toHaveLength(0);
+    component.window.close();
+  });
+
   it('blocks invalid submissions and shows the simulation result after a valid submission', () => {
     const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
     const { document } = component.window;

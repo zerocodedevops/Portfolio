@@ -7,6 +7,7 @@
     "dev": "npm run build:css && vite",
     "build:css": "tailwindcss -i src/index.css -o public/stitch-tailwind.css --minify",
     "build": "npm run build:css && vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "test": "vitest run",

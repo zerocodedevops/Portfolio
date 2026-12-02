@@ -11,10 +11,10 @@ const socialLinks = [
 
 const footerLinks = [
 	{ code: "01", label: "Estudio", href: "/#sobre-mi" },
-	{ code: "02", label: "Servicios", href: "/#servicio" },
-	{ code: "03", label: "Proyectos", href: "/#projects" },
-	{ code: "04", label: "Metodología", href: "/#proceso" },
-	{ code: "05", label: "Tarifas", href: "/#tarifas" },
+	{ code: "02", label: "Metodología", href: "/#proceso" },
+	{ code: "03", label: "Servicios", href: "/#servicio" },
+	{ code: "04", label: "Tarifas", href: "/#tarifas" },
+	{ code: "05", label: "Proyectos", href: "/#projects" },
 	{ code: "06", label: "FAQs", href: "/#preguntas" },
 	{ code: "07", label: "Contacto", href: "/#contacto" },
 ];

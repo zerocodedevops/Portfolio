@@ -157,6 +157,54 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     expect(pageErrors).toEqual([]);
   });
 
+  test("Zero Chaos blog renders Markdown headings and the unknown-article state", async ({ page }) => {
+    const pageErrors: string[] = [];
+    await page.addInitScript(() => {
+      localStorage.setItem("zerocode-cookie-consent-v1", JSON.stringify({
+        necessary: true,
+        analytics: false,
+        savedAt: new Date().toISOString(),
+      }));
+    });
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.goto("/proyectos/zero-chaos/blog", { waitUntil: "domcontentloaded" });
+
+    await expect(page.getByRole("heading", { level: 1, name: /Blog de Reformas/ })).toBeVisible();
+    await page.getByRole("link", { name: /Leer más/ }).first().click();
+    await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/blog\/consejos-reforma-integral-sin-estres\/?$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Planificación: El Secreto del Éxito" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "1. Define un presupuesto real" })).toBeVisible();
+    await expect(page.locator("h3").filter({ hasText: "1. Define un presupuesto real" })).not.toContainText("#");
+    await expect(page.getByRole("link", { name: "Pide Presupuesto Gratis" })).toHaveAttribute(
+      "href", "/proyectos/zero-chaos/contacto",
+    );
+
+    await page.goto("/proyectos/zero-chaos/blog/no-existe", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: "Artículo no encontrado" })).toBeVisible();
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("Zero Chaos borough route renders configured local content and redirects unknown slugs", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("zerocode-cookie-consent-v1", JSON.stringify({
+        necessary: true,
+        analytics: false,
+        savedAt: new Date().toISOString(),
+      }));
+    });
+
+    await page.goto("/proyectos/zero-chaos/reformas-madrid/chamberi", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Chamberí.");
+    await expect(page.getByRole("link", { name: "Hablar de mi espacio" })).toHaveAttribute(
+      "href", "/proyectos/zero-chaos/contacto",
+    );
+    await expect(page.getByRole("img", { name: "Imagen de inspiración para una vivienda en Madrid" })).toBeVisible();
+
+    await page.goto("/proyectos/zero-chaos/reformas-madrid/no-existe", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/?$/);
+    await expect(page.locator("main h1")).toBeVisible();
+  });
+
   test("ZeroAtelier gallery filters and project details transfer to the quote", async ({ page }) => {
     const requests: string[] = [];
     await page.route(/https:\/\/(lh3\.googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());

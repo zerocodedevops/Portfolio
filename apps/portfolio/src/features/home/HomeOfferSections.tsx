@@ -9,16 +9,15 @@ import {
 	useTransform,
 	useVelocity,
 } from "framer-motion";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { ArrowUpRight, Check, MessageCircle, Plus } from "lucide-react";
 import { useRef, useState } from "react";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 const pillars = [
 	{
 		code: "01",
 		title: "Diseño y Desarrollo Web a Medida",
-		headline:
-			"Webs corporativas y landing pages con identidad propia.",
+		headline: "Webs corporativas y landing pages con identidad propia.",
 		description:
 			"Diseñamos y maquetamos sitios web claros y adaptados a cualquier dispositivo, orientados a comunicar el valor de tu negocio con solidez.",
 		includes:
@@ -431,9 +430,9 @@ export function HomePricingSection() {
 							</div>
 
 							<p className="mt-5 text-sm leading-relaxed text-white/75">
-								Para empresas y proyectos con necesidades específicas de
-								diseño, portales de gestión, aplicaciones interactivas o
-								soluciones a medida.
+								Para empresas y proyectos con necesidades específicas de diseño,
+								portales de gestión, aplicaciones interactivas o soluciones a
+								medida.
 							</p>
 
 							<ul className="mt-6 grid gap-3 border-t border-white/15 pt-6 text-sm text-[#F7F6F3]">

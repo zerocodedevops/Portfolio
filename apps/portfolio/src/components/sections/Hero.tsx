@@ -45,11 +45,16 @@ export function Hero() {
 
 	useEffect(() => {
 		const win = globalThis as typeof globalThis & {
-			requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+			requestIdleCallback?: (
+				cb: () => void,
+				opts?: { timeout: number },
+			) => number;
 			cancelIdleCallback?: (id: number) => void;
 		};
 		if (win.requestIdleCallback) {
-			const id = win.requestIdleCallback(() => setShowCanvas3D(true), { timeout: 250 });
+			const id = win.requestIdleCallback(() => setShowCanvas3D(true), {
+				timeout: 250,
+			});
 			return () => win.cancelIdleCallback?.(id);
 		}
 		const timer = setTimeout(() => setShowCanvas3D(true), 120);
@@ -120,7 +125,10 @@ export function Hero() {
 						>
 							<div className="pointer-events-none max-w-[min(56rem,68%)] max-sm:max-w-full">
 								<p className="font-tech mb-4 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-widest text-white/70 sm:mb-6">
-									<span className="inline-block h-1.5 w-1.5 rounded-full bg-[#0077CC]" aria-hidden="true" />
+									<span
+										className="inline-block h-1.5 w-1.5 rounded-full bg-[#0077CC]"
+										aria-hidden="true"
+									/>
 									<span>ESTUDIO TECNOLÓGICO · ENFOQUE REMOTO</span>
 								</p>
 								<motion.h1
@@ -130,32 +138,56 @@ export function Hero() {
 									className="max-w-[18ch] text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-white"
 									style={{ fontFamily: "var(--zc-font-sans)" }}
 								>
-										<span className="sm:block">Diseño web y</span>{" "}
-										<span className="font-editorial font-normal italic text-[#0077CC] sm:block">Producto Digital</span>{" "}
-										<span className="sm:block">a medida.</span>
+									<span className="sm:block">Diseño web y</span>{" "}
+									<span className="font-editorial font-normal italic text-[#0077CC] sm:block">
+										Producto Digital
+									</span>{" "}
+									<span className="sm:block">a medida.</span>
 								</motion.h1>
 							</div>
 
 							<div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 								<p className="max-w-[42ch] text-sm leading-relaxed text-white/75 sm:text-base">
-									Construimos sitios web rápidos y aplicaciones con código a medida y trato directo, sin intermediarios.
+									Construimos sitios web rápidos y aplicaciones con código a
+									medida y trato directo, sin intermediarios.
 								</p>
 								<div className="flex flex-wrap items-center gap-3">
 									<Magnetic>
-										<a href="#contacto" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
-											<span>Solicitar propuesta</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
+										<a
+											href="#contacto"
+											className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+										>
+											<span>Solicitar propuesta</span>
+											<ArrowUpRight
+												className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+												strokeWidth={1.75}
+												aria-hidden="true"
+											/>
 										</a>
 									</Magnetic>
 									<Magnetic>
-										<a href="#projects" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#111114]/75 px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]">
-											<span>Explorar proyectos</span><ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+										<a
+											href="#projects"
+											className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#111114]/75 px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+										>
+											<span>Explorar proyectos</span>
+											<ArrowDownRight
+												className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+												strokeWidth={1.5}
+												aria-hidden="true"
+											/>
 										</a>
 									</Magnetic>
 								</div>
 							</div>
 						</motion.div>
-						<div aria-hidden="true" className="pointer-events-none absolute right-6 top-1/2 z-1 hidden -translate-y-1/2 font-tech text-right text-[10px] uppercase leading-6 tracking-[0.24em] text-white/45 lg:block">
-							<span className="block">DIGITAL SYSTEM</span><span className="block text-[#0077CC]">001 / ENGINEERED</span><span className="mt-2 block">FOR THE WEB</span>
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute right-6 top-1/2 z-1 hidden -translate-y-1/2 font-tech text-right text-[10px] uppercase leading-6 tracking-[0.24em] text-white/45 lg:block"
+						>
+							<span className="block">DIGITAL SYSTEM</span>
+							<span className="block text-[#0077CC]">001 / ENGINEERED</span>
+							<span className="mt-2 block">FOR THE WEB</span>
 						</div>
 					</motion.div>
 				</div>

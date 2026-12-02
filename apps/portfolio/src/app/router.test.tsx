@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "./router";
@@ -30,27 +36,48 @@ vi.mock("@/features/home/Home", async () => {
 	const React = await import("react");
 	const { Link } = await import("react-router-dom");
 	return {
-		default: () => React.createElement("main", null,
-			React.createElement("h1", null, "Home route fixture"),
-			React.createElement("nav", null, routeLinks.map(([name, path]) =>
-				React.createElement(Link, { key: path, to: path }, name),
-			)),
-		),
+		default: () =>
+			React.createElement(
+				"main",
+				null,
+				React.createElement("h1", null, "Home route fixture"),
+				React.createElement(
+					"nav",
+					null,
+					routeLinks.map(([name, path]) =>
+						React.createElement(Link, { key: path, to: path }, name),
+					),
+				),
+			),
 	};
 });
 
-vi.mock("@zerovanity/routes", () => ({ default: () => <h1>Zero Vanity route fixture</h1> }));
-vi.mock("@zerodelay/App", () => ({ default: () => <h1>Zero Delay route fixture</h1> }));
-vi.mock("@zero-chaos/routes", () => ({ default: () => <h1>Zero Chaos route fixture</h1> }));
-vi.mock("@zeroshop/App", () => ({ default: () => <h1>Zero Shop route fixture</h1> }));
-vi.mock("@/features/zero-breakdown/ZeroBreakdownDemo", () => ({ default: () => <h1>Zero Breakdown route fixture</h1> }));
+vi.mock("@zerovanity/routes", () => ({
+	default: () => <h1>Zero Vanity route fixture</h1>,
+}));
+vi.mock("@zerodelay/App", () => ({
+	default: () => <h1>Zero Delay route fixture</h1>,
+}));
+vi.mock("@zero-chaos/routes", () => ({
+	default: () => <h1>Zero Chaos route fixture</h1>,
+}));
+vi.mock("@zeroshop/App", () => ({
+	default: () => <h1>Zero Shop route fixture</h1>,
+}));
+vi.mock("@/features/zero-breakdown/ZeroBreakdownDemo", () => ({
+	default: () => <h1>Zero Breakdown route fixture</h1>,
+}));
 vi.mock("@/features/legal/LegalPages", () => ({
 	LegalNoticePage: () => <h1>Legal notice fixture</h1>,
 	PrivacyPolicyPage: () => <h1>Privacy policy fixture</h1>,
 	CookiesPolicyPage: () => <h1>Cookies policy fixture</h1>,
 }));
-vi.mock("@/components/ui/PageLoader", () => ({ PageLoader: ({ text }: { text: string }) => <p>{text}</p> }));
-vi.mock("@/components/RootErrorPage", () => ({ RootErrorPage: () => <h1>Route error fixture</h1> }));
+vi.mock("@/components/ui/PageLoader", () => ({
+	PageLoader: ({ text }: { text: string }) => <p>{text}</p>,
+}));
+vi.mock("@/components/RootErrorPage", () => ({
+	RootErrorPage: () => <h1>Route error fixture</h1>,
+}));
 vi.mock("@/components/common/SEO", () => ({ Seo: () => null }));
 
 beforeEach(() => {
@@ -63,7 +90,9 @@ afterEach(cleanup);
 describe("Portfolio route table", () => {
 	it("renders the index route", async () => {
 		render(<Router />);
-		expect(await screen.findByRole("heading", { name: "Home route fixture" })).toBeVisible();
+		expect(
+			await screen.findByRole("heading", { name: "Home route fixture" }),
+		).toBeVisible();
 	});
 
 	it.each([
@@ -103,6 +132,10 @@ describe("Portfolio route table", () => {
 	])("redirects %s to its canonical destination", async (linkName, expectedUrl) => {
 		render(<Router />);
 		fireEvent.click(await screen.findByRole("link", { name: linkName }));
-		await waitFor(() => expect(`${window.location.pathname}${window.location.hash}`).toBe(expectedUrl));
+		await waitFor(() =>
+			expect(`${window.location.pathname}${window.location.hash}`).toBe(
+				expectedUrl,
+			),
+		);
 	});
 });

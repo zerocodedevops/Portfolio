@@ -105,10 +105,10 @@ export default function Home() {
 			</Suspense>
 			<main>
 				<Hero />
-				<HomeOfferSections />
-				<HomeProjectGallery />
 				<HomeProcessSections />
+				<HomeOfferSections />
 				<HomePricingSection />
+				<HomeProjectGallery />
 				<HomeFaqSection />
 				<Suspense fallback={null}>
 					<Contact />

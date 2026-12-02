@@ -1,63 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { spawn, type ChildProcess } from "node:child_process";
-import { resolve } from "node:path";
-import { setTimeout as delay } from "node:timers/promises";
 
 const NEIGHNET_PREVIEW_URL = "http://127.0.0.1:4174/proyectos/neighnet/";
-let previewProcess: ChildProcess | undefined;
-
-test.beforeAll(async () => {
-  const { request } = await import("@playwright/test");
-  const probe = await request.newContext();
-  try {
-    const response = await probe.get(NEIGHNET_PREVIEW_URL);
-    if (response.ok() && (await response.text()).includes("NeighNetZ Demo")) return;
-  } catch {
-    // Start an isolated local preview below when the expected module is absent.
-  } finally {
-    await probe.dispose();
-  }
-
-  previewProcess = spawn(process.execPath, [resolve("apps/NeghNetZ/node_modules/vite/bin/vite.js"), "preview", "--host", "127.0.0.1", "--port", "4174", "--strictPort"], {
-    cwd: "apps/NeghNetZ",
-    stdio: "ignore",
-    windowsHide: true,
-  });
-  const startedAt = Date.now();
-  let ready = false;
-  while (Date.now() - startedAt < 15_000) {
-    if (previewProcess.exitCode !== null) throw new Error(`NeighNet preview exited with code ${previewProcess.exitCode}`);
-    try {
-      const { request } = await import("@playwright/test");
-      const probe = await request.newContext();
-      try {
-        const response = await probe.get(NEIGHNET_PREVIEW_URL);
-        ready = response.ok() && (await response.text()).includes("NeighNetZ Demo");
-      } finally {
-        await probe.dispose();
-      }
-    } catch {
-      ready = false;
-    }
-    if (ready) break;
-    await delay(250);
-  }
-  if (!ready) {
-    previewProcess.kill();
-    throw new Error("NeighNet preview did not become ready on port 4174");
-  }
-});
-
-test.afterAll(async () => {
-  if (previewProcess && previewProcess.exitCode === null) {
-    previewProcess.kill();
-    await Promise.race([
-      new Promise<void>((resolveExit) => previewProcess?.once("exit", () => resolveExit())),
-      delay(2_000),
-    ]);
-  }
-  previewProcess = undefined;
-});
 
 test.describe("NeighNet Demo — Forensic E2E Suite", () => {
   test("loads /proyectos/neighnet/ without console errors or horizontal overflow", async ({

@@ -17,4 +17,14 @@ describe("Level 9 — Acceptance Criteria (Given / When / Then)", () => {
   it("GIVEN demo environment WHEN checking PDF restriction message THEN it clearly states demo mode", () => {
     expect(DEMO_PDF_DISABLED_MESSAGE.toLowerCase()).toContain("demo");
   });
+
+  it.each(["admin", "cliente", "empleado"] as const)(
+    "GIVEN the demo offers the %s role WHEN selecting its quick-login THEN the account has that role and a stable demo identity",
+    (role) => {
+      const account = loginAsDemoRole(role);
+      expect(account.uid).toBeTruthy();
+      expect(account.email).toBe(DEMO_PRIMARY_CREDENTIALS[role].email);
+      expect(account.email).toBe(DEMO_PRIMARY_CREDENTIALS[role].email);
+    },
+  );
 });

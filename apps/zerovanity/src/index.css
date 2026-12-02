@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -80,7 +105,8 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728];
   }
   .border-gradient-gold {
-    @apply border-image-source bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728];
+    border-image-source: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    border-image-slice: 1;
   }
 
   .bg-noise {
@@ -98,50 +124,50 @@
 }
 
 .rbc-header {
-  @apply text-[#BF953F] border-b border-[#BF953F]/30 uppercase tracking-widest text-xs py-4 font-bold !important;
+  @apply text-[#BF953F]! border-b! border-[#BF953F]/30! uppercase! tracking-widest! text-xs! py-4! font-bold!;
 }
 
 .rbc-month-view,
 .rbc-time-view,
 .rbc-agenda-view {
-  @apply border border-[#BF953F]/20 rounded-sm !important;
+  @apply border! border-[#BF953F]/20! rounded-sm!;
 }
 
 .rbc-day-bg + .rbc-day-bg,
 .rbc-month-row + .rbc-month-row {
-  @apply border-l border-[#BF953F]/10 !important;
+  @apply border-l! border-[#BF953F]/10!;
 }
 
 .rbc-month-row + .rbc-month-row {
-  @apply border-t border-[#BF953F]/10 !important;
+  @apply border-t! border-[#BF953F]/10!;
 }
 
 .rbc-off-range-bg {
-  @apply bg-neutral-900/50 !important;
+  @apply bg-neutral-900/50!;
 }
 
 .rbc-today {
-  @apply bg-[#BF953F]/5 !important;
+  @apply bg-[#BF953F]/5!;
 }
 
 .rbc-btn-group button {
-  @apply text-[#BF953F] border border-[#BF953F]/30 bg-transparent hover:bg-[#BF953F]/10 px-4 py-2 text-xs uppercase tracking-widest transition-colors !important;
+  @apply text-[#BF953F]! border! border-[#BF953F]/30! bg-transparent! hover:bg-[#BF953F]/10! px-4! py-2! text-xs! uppercase! tracking-widest! transition-colors!;
 }
 
 .rbc-btn-group button.rbc-active {
-  @apply bg-[#BF953F] text-black font-bold !important;
+  @apply bg-[#BF953F]! text-black! font-bold!;
 }
 
 .rbc-toolbar-label {
-  @apply text-lg font-heading text-[#FCF6BA] !important;
+  @apply text-lg! font-semibold! text-[#FCF6BA]!;
 }
 
 .rbc-date-cell {
-  @apply text-neutral-500 text-xs p-2 !important;
+  @apply text-neutral-500! text-xs! p-2!;
 }
 
 .rbc-event {
-  @apply bg-gradient-to-r from-[#BF953F] to-[#B38728] border border-[#FCF6BA]/50 text-black font-bold text-xs rounded-none shadow-lg !important;
+  @apply bg-gradient-to-r! from-[#BF953F]! to-[#B38728]! border! border-[#FCF6BA]/50! text-black! font-bold! text-xs! rounded-none! shadow-lg!;
 }
 
 .booking-cta {

@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	within,
+} from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -52,24 +58,22 @@ describe("Home offer sections", () => {
 				name: "Dos pilares técnicos, un mismo estándar.",
 			}),
 		).toBeVisible();
+		expect(screen.getByText("APLICACIONES Y PRODUCTO DIGITAL")).toBeVisible();
 		expect(
-			screen.getByText("APLICACIONES Y PRODUCTO DIGITAL"),
-		).toBeVisible();
-		expect(screen.getByRole("link", { name: "Consultar para mi web" })).toHaveAttribute(
-			"href",
-			"#contacto",
-		);
-		expect(screen.getByRole("link", { name: "Plantear un producto" })).toHaveAttribute(
-			"href",
-			"#contacto",
-		);
+			screen.getByRole("link", { name: "Consultar para mi web" }),
+		).toHaveAttribute("href", "#contacto");
+		expect(
+			screen.getByRole("link", { name: "Plantear un producto" }),
+		).toHaveAttribute("href", "#contacto");
 	});
 
 	it("renders all four process stages in their intended order", () => {
 		const { container } = render(<HomeProcessSections />);
 
 		expect(
-			screen.getByRole("heading", { name: "Cuatro etapas claras, sin fricción." }),
+			screen.getByRole("heading", {
+				name: "Cuatro etapas claras, sin fricción.",
+			}),
 		).toBeInTheDocument();
 		const process = container.querySelector<HTMLElement>("#proceso");
 		expect(process).not.toBeNull();
@@ -87,10 +91,16 @@ describe("Home offer sections", () => {
 	it("shows both pricing levels and keeps the external WhatsApp link isolated", () => {
 		render(<HomePricingSection />);
 
-		expect(screen.getByRole("heading", { name: "Presencia profesional rápida" })).toBeVisible();
-		expect(screen.getByRole("heading", { name: "Plataformas y producto digital" })).toBeVisible();
+		expect(
+			screen.getByRole("heading", { name: "Presencia profesional rápida" }),
+		).toBeVisible();
+		expect(
+			screen.getByRole("heading", { name: "Plataformas y producto digital" }),
+		).toBeVisible();
 		expect(screen.getByText("Certificado SSL")).toBeVisible();
-		expect(screen.getByText("Portales de cliente y flujos interactivos")).toBeVisible();
+		expect(
+			screen.getByText("Portales de cliente y flujos interactivos"),
+		).toBeVisible();
 		const whatsapp = screen.getByRole("link", { name: "WhatsApp" });
 		expect(whatsapp).toHaveAttribute("target", "_blank");
 		expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
@@ -121,24 +131,38 @@ describe("Home offer sections", () => {
 vi.mock("framer-motion", async () => {
 	const React = await import("react");
 	const motionComponent = (tag: string) =>
-		React.forwardRef<HTMLElement, Record<string, unknown> & { children?: React.ReactNode }>(
-			({
-				children,
-				initial: _initial,
-				animate: _animate,
-				exit: _exit,
-				transition: _transition,
-				viewport: _viewport,
-				whileInView: _whileInView,
-				style: _style,
-				...props
-			},
-			ref,
-			) => React.createElement(tag, { ...props, ref }, children as React.ReactNode),
+		React.forwardRef<
+			HTMLElement,
+			Record<string, unknown> & { children?: React.ReactNode }
+		>(
+			(
+				{
+					children,
+					initial: _initial,
+					animate: _animate,
+					exit: _exit,
+					transition: _transition,
+					viewport: _viewport,
+					whileInView: _whileInView,
+					style: _style,
+					...props
+				},
+				ref,
+			) =>
+				React.createElement(
+					tag,
+					{ ...props, ref },
+					children as React.ReactNode,
+				),
 		);
 	return {
-		AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-		motion: new Proxy({}, { get: (_target, tag: string) => motionComponent(tag) }),
+		AnimatePresence: ({ children }: { children: React.ReactNode }) => (
+			<>{children}</>
+		),
+		motion: new Proxy(
+			{},
+			{ get: (_target, tag: string) => motionComponent(tag) },
+		),
 		useAnimationFrame: (frame: (time: number, delta: number) => void) => {
 			motionTestState.frame = frame;
 		},

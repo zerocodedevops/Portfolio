@@ -1,4 +1,9 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import {
+	motion,
+	useMotionValue,
+	useReducedMotion,
+	useSpring,
+} from "framer-motion";
 import type { PointerEvent, ReactNode } from "react";
 import { useRef } from "react";
 

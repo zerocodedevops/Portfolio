@@ -58,7 +58,17 @@ function CheckoutForm() {
   };
 
   if (items.length === 0) {
-    return <div className="text-center py-20">Tu carrito está vacío.</div>;
+    return (
+      <>
+        <div className="text-center py-20">Tu carrito está vacío.</div>
+        <Toast
+          message="Pago SIMULADO con éxito"
+          type="success"
+          isVisible={showToast}
+          onClose={() => setShowToast(false)}
+        />
+      </>
+    );
   }
 
   return (

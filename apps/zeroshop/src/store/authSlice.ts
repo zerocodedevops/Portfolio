@@ -9,9 +9,33 @@ interface AuthState {
   isAuthenticated: boolean;
 }
 
+const loadUser = (): User | null => {
+  try {
+    const storedUser = localStorage.getItem("ecommerce_user");
+    if (!storedUser) return null;
+
+    const parsed: unknown = JSON.parse(storedUser);
+    if (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      "username" in parsed &&
+      typeof parsed.username === "string"
+    ) {
+      return { username: parsed.username };
+    }
+  } catch {
+    // Ignore malformed browser storage and allow a fresh simulated session.
+  }
+
+  localStorage.removeItem("ecommerce_user");
+  return null;
+};
+
+const storedUser = loadUser();
+
 const initialState: AuthState = {
-  user: JSON.parse(localStorage.getItem("ecommerce_user") || "null"),
-  isAuthenticated: !!localStorage.getItem("ecommerce_user"),
+  user: storedUser,
+  isAuthenticated: storedUser !== null,
 };
 
 export const authSlice = createSlice({

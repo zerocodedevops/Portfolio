@@ -10,16 +10,26 @@ vi.mock("react-router-dom", async () => {
 	const React = await import("react");
 	return {
 		useParams: () => ({ id: route.id }),
-		Link: ({ to, children, className }: { to: string; children: React.ReactNode; className?: string }) =>
-			React.createElement("a", { href: to, className }, children),
+		Link: ({
+			to,
+			children,
+			className,
+		}: {
+			to: string;
+			children: React.ReactNode;
+			className?: string;
+		}) => React.createElement("a", { href: to, className }, children),
 	};
 });
 vi.mock("@/components/layout", () => ({
-	Layout: ({ children }: { children: React.ReactNode }) => <div data-testid="layout">{children}</div>,
+	Layout: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="layout">{children}</div>
+	),
 }));
 vi.mock("@/components/common/SEO", () => ({
-	Seo: ({ title, description }: { title: string; description: string }) =>
-		<div data-testid="seo" data-title={title} data-description={description} />,
+	Seo: ({ title, description }: { title: string; description: string }) => (
+		<div data-testid="seo" data-title={title} data-description={description} />
+	),
 }));
 vi.mock("@/data/articles", () => ({
 	articles: [
@@ -33,7 +43,8 @@ vi.mock("@/data/articles", () => ({
 			type: "business",
 			image: "/business.webp",
 			icon: () => <span aria-hidden="true">Icono</span>,
-			content: '<p>Contenido seguro</p><script>window.compromised=true</script><a href="javascript:alert(1)">Enlace</a>',
+			content:
+				'<p>Contenido seguro</p><script>window.compromised=true</script><a href="javascript:alert(1)">Enlace</a>',
 		},
 		{
 			id: 1,
@@ -62,33 +73,59 @@ describe("BlogPost", () => {
 
 	it("renders the business article, business CTAs and sanitized content", () => {
 		const { container } = render(<BlogPost />);
-		expect(screen.getByRole("heading", { level: 1, name: "Guía de negocio local" })).toBeInTheDocument();
+		expect(
+			screen.getByRole("heading", { level: 1, name: "Guía de negocio local" }),
+		).toBeInTheDocument();
 		expect(screen.getByText("Contenido seguro")).toBeInTheDocument();
 		expect(container.querySelector("script")).toBeNull();
 		expect(container.querySelector('a[href^="javascript:"]')).toBeNull();
-		expect(screen.getByRole("link", { name: "Volver a inicio" })).toHaveAttribute("href", "/");
-		expect(screen.getAllByRole("link", { name: /Hablemos de tu proyecto|Solicita presupuesto/ })[0]).toHaveAttribute("href", "/#contacto");
-		expect(screen.getByTestId("seo")).toHaveAttribute("data-title", "Guía de negocio local | ZeroCode Blog");
+		expect(
+			screen.getByRole("link", { name: "Volver a inicio" }),
+		).toHaveAttribute("href", "/");
+		expect(
+			screen.getAllByRole("link", {
+				name: /Hablemos de tu proyecto|Solicita presupuesto/,
+			})[0],
+		).toHaveAttribute("href", "/#contacto");
+		expect(screen.getByTestId("seo")).toHaveAttribute(
+			"data-title",
+			"Guía de negocio local | ZeroCode Blog",
+		);
 		expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
 	});
 
 	it("uses the technical navigation and CTA destinations for tech articles", () => {
 		route.id = "1";
 		render(<BlogPost />);
-		expect(screen.getByRole("heading", { level: 1, name: "Artículo técnico" })).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Volver a Laboratorio técnico" })).toHaveAttribute("href", "/tech");
-		expect(screen.getByRole("link", { name: "Hablemos de tu proyecto" })).toHaveAttribute("href", "/disenador-web-freelance-madrid");
-		expect(screen.getByRole("link", { name: /Solicita presupuesto/ })).toHaveAttribute("href", "/disenador-web-freelance-madrid");
+		expect(
+			screen.getByRole("heading", { level: 1, name: "Artículo técnico" }),
+		).toBeInTheDocument();
+		expect(
+			screen.getByRole("link", { name: "Volver a Laboratorio técnico" }),
+		).toHaveAttribute("href", "/tech");
+		expect(
+			screen.getByRole("link", { name: "Hablemos de tu proyecto" }),
+		).toHaveAttribute("href", "/disenador-web-freelance-madrid");
+		expect(
+			screen.getByRole("link", { name: /Solicita presupuesto/ }),
+		).toHaveAttribute("href", "/disenador-web-freelance-madrid");
 		fireEvent.click(screen.getByRole("button", { name: "Volver arriba" }));
-		expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+		expect(window.scrollTo).toHaveBeenCalledWith({
+			top: 0,
+			behavior: "smooth",
+		});
 		expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
 	});
 
 	it("shows the not-found page for an unknown article ID", () => {
 		route.id = "999";
 		render(<BlogPost />);
-		expect(screen.getByRole("heading", { level: 1, name: "Artículo no encontrado" })).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Volver a inicio" })).toHaveAttribute("href", "/");
+		expect(
+			screen.getByRole("heading", { level: 1, name: "Artículo no encontrado" }),
+		).toBeInTheDocument();
+		expect(
+			screen.getByRole("link", { name: "Volver a inicio" }),
+		).toHaveAttribute("href", "/");
 		expect(screen.queryByTestId("seo")).not.toBeInTheDocument();
 		expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
 	});

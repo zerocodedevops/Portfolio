@@ -13,6 +13,7 @@ import SobreNosotros, { meta as aboutMeta } from "../../app/routes/sobre-nosotro
 import Proyectos from "../../app/routes/proyectos";
 import Blog from "../../app/routes/blog._index";
 import BlogPost from "../../app/routes/blog.$slug";
+import Barrio from "../../app/routes/reformas-madrid.$barrio";
 import { SchemaFAQ } from "../../src/core/seo/SchemaFAQ";
 import { SchemaLocalBusiness } from "../../src/core/seo/SchemaLocalBusiness";
 
@@ -140,6 +141,34 @@ describe("React Router contact route integration", () => {
     expect(aboutMeta({} as Parameters<typeof aboutMeta>[0])).toContainEqual({
       title: "Nuestra filosofía | Zero Chaos",
     });
+  });
+
+  it("renders a configured borough page and routes its CTA to contact", () => {
+    render(
+      <MemoryRouter initialEntries={["/reformas-madrid/chamberi"]}>
+        <Routes>
+          <Route path="/reformas-madrid/:barrio" element={<Barrio />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Chamberí.");
+    expect(screen.getByText(/Propuestas para viviendas de Chamberí/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Imagen de inspiración para una vivienda en Madrid" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Hablar de mi espacio" })).toHaveAttribute("href", "/contacto");
+  });
+
+  it("redirects an unknown borough slug to the standalone home route", async () => {
+    render(
+      <MemoryRouter initialEntries={["/reformas-madrid/no-existe"]}>
+        <Routes>
+          <Route path="/reformas-madrid/:barrio" element={<Barrio />} />
+          <Route path="/" element={<h1>Inicio Zero Chaos</h1>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Inicio Zero Chaos" })).toBeInTheDocument();
   });
 
   it("labels the projects page as inspiration rather than completed client work", () => {

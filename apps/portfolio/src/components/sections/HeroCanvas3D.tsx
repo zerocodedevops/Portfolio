@@ -275,8 +275,16 @@ export function HeroCanvas3D({ reducedMotion }: HeroCanvas3DProps) {
 				renderer.setSize(width, height);
 				const scale = width < 640 ? 0.82 : 1;
 				rootGroup.scale.setScalar(scale);
-				rootGroup.position.set(width < 640 ? 0 : width < 1024 ? 0.9 : 2.15, 0, 0);
-				orbitGroup.position.set(width < 640 ? 0 : width < 1024 ? 0.9 : 2.15, 0, -0.08);
+				rootGroup.position.set(
+					width < 640 ? 0 : width < 1024 ? 0.9 : 2.15,
+					0,
+					0,
+				);
+				orbitGroup.position.set(
+					width < 640 ? 0 : width < 1024 ? 0.9 : 2.15,
+					0,
+					-0.08,
+				);
 			};
 
 			handleResize();
@@ -338,7 +346,8 @@ export function HeroCanvas3D({ reducedMotion }: HeroCanvas3DProps) {
 			};
 
 			const startLoop = () => {
-				if (reducedMotion || isAnimating || !isVisible || !isPageVisible) return;
+				if (reducedMotion || isAnimating || !isVisible || !isPageVisible)
+					return;
 				isAnimating = true;
 				animationFrameId = window.requestAnimationFrame(renderLoop);
 			};
@@ -368,7 +377,10 @@ export function HeroCanvas3D({ reducedMotion }: HeroCanvas3DProps) {
 				window.removeEventListener("scroll", handleScroll);
 				window.removeEventListener("resize", handleResize);
 				observer.disconnect();
-				document.removeEventListener("visibilitychange", handleVisibilityChange);
+				document.removeEventListener(
+					"visibilitychange",
+					handleVisibilityChange,
+				);
 				for (const g of geometries) g.dispose();
 				orbitGeometry.dispose();
 				orbitGeometryWide.dispose();

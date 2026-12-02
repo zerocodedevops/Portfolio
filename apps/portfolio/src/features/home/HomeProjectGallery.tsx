@@ -52,7 +52,11 @@ const jbarrancoEcosystem: readonly [ProductionProject, ProductionProject] = [
 		subtitle: "Sistema integral multi-perfil (Admin · Comunidad · Operario)",
 		sector: "ERP a Medida · Operaciones, Rutas, Stock y Contabilidad",
 		note: "El motor operativo real de la empresa: planificación de rutas, control de almacén y stock por comunidad, contabilidad, tickets y portales de cliente y empleado. Por privacidad de datos reales, se abre al público como entorno demo interactivo en memoria.",
-		specs: ["3 Perfiles en 1 Clic", "19 Colecciones en Memoria", "30 Rutas ERP"],
+		specs: [
+			"3 Perfiles en 1 Clic",
+			"19 Colecciones en Memoria",
+			"30 Rutas ERP",
+		],
 		href: "/proyectos/jbarranco",
 		external: false,
 		ctaLabel: "Explorar demo del ERP",
@@ -160,11 +164,7 @@ function ProductionDiptychCard({ project, side }: ProductionDiptychCardProps) {
 
 	return (
 		<motion.article
-			initial={
-				prefersReducedMotion
-					? false
-					: { opacity: 0, y: 28 }
-			}
+			initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, amount: 0.2 }}
 			transition={{
@@ -190,9 +190,15 @@ function ProductionDiptychCard({ project, side }: ProductionDiptychCardProps) {
 					<div className="mb-4 flex items-center justify-between gap-2">
 						<span className="font-tech inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#38BDF8]">
 							{side === "left" ? (
-								<Globe className="h-3.5 w-3.5 shrink-0 text-[#0077CC]" aria-hidden="true" />
+								<Globe
+									className="h-3.5 w-3.5 shrink-0 text-[#0077CC]"
+									aria-hidden="true"
+								/>
 							) : (
-								<Layers className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+								<Layers
+									className="h-3.5 w-3.5 shrink-0 text-emerald-400"
+									aria-hidden="true"
+								/>
 							)}
 							<span>{project.badge}</span>
 						</span>
@@ -312,7 +318,11 @@ function ProductionDiptychCard({ project, side }: ProductionDiptychCardProps) {
 									: "bg-emerald-400/20 text-emerald-200 group-hover/btn:bg-slate-950/20 group-hover/btn:text-slate-950"
 							}`}
 						>
-							<ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+							<ArrowUpRight
+								className="h-4 w-4"
+								strokeWidth={1.75}
+								aria-hidden="true"
+							/>
 						</span>
 					</a>
 				</div>
@@ -465,16 +475,25 @@ export function HomeProjectGallery() {
 									<span>ECOSISTEMA REAL EN PRODUCCIÓN · CASO J.BARRANCO</span>
 								</span>
 								<span className="font-tech inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 px-3 py-1 text-[11px] uppercase tracking-wider text-white/65">
-									<ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-									<span>Datos reales protegidos mediante entorno demo aislado</span>
+									<ShieldCheck
+										className="h-3.5 w-3.5 text-emerald-400"
+										aria-hidden="true"
+									/>
+									<span>
+										Datos reales protegidos mediante entorno demo aislado
+									</span>
 								</span>
 							</div>
 							<h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#F7F6F3] sm:text-3xl">
-								Doble despliegue en producción: Portal Comercial + ERP de Gestión.
+								Doble despliegue en producción: Portal Comercial + ERP de
+								Gestión.
 							</h3>
 						</div>
 						<p className="max-w-[54ch] text-sm leading-relaxed text-white/65">
-							A la izquierda, la web comercial pública activa en producción. A la derecha, el sistema ERP interno con el que opera la empresa a diario, habilitado en modo demostración con datos simulados para proteger la privacidad de clientes y empleados.
+							A la izquierda, la web comercial pública activa en producción. A
+							la derecha, el sistema ERP interno con el que opera la empresa a
+							diario, habilitado en modo demostración con datos simulados para
+							proteger la privacidad de clientes y empleados.
 						</p>
 					</div>
 

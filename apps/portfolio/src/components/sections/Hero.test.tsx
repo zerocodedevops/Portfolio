@@ -15,10 +15,22 @@ vi.mock("framer-motion", async () => {
 				React.forwardRef<HTMLElement, Record<string, unknown>>(
 					({ children, ...props }, ref) => {
 						const forwarded = { ...props };
-						for (const key of ["initial", "animate", "transition", "whileInView", "viewport", "whileHover", "whileTap"]) {
+						for (const key of [
+							"initial",
+							"animate",
+							"transition",
+							"whileInView",
+							"viewport",
+							"whileHover",
+							"whileTap",
+						]) {
 							delete forwarded[key];
 						}
-						return React.createElement(tag, { ...forwarded, ref }, children as React.ReactNode);
+						return React.createElement(
+							tag,
+							{ ...forwarded, ref },
+							children as React.ReactNode,
+						);
 					},
 				),
 		},
@@ -39,7 +51,10 @@ vi.mock("./HeroCanvas3D", async () => {
 	const React = await import("react");
 	return {
 		HeroCanvas3D: ({ reducedMotion }: { reducedMotion: boolean }) =>
-			React.createElement("div", { "data-testid": "hero-canvas", "data-reduced-motion": String(reducedMotion) }),
+			React.createElement("div", {
+				"data-testid": "hero-canvas",
+				"data-reduced-motion": String(reducedMotion),
+			}),
 	};
 });
 
@@ -54,11 +69,19 @@ afterEach(() => {
 describe("Hero", () => {
 	it("renders the main message, navigation links, studio profile and principles", () => {
 		render(<Hero />);
-		expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Diseño web y Producto Digital a medida.");
-		expect(screen.getByRole("link", { name: /Solicitar propuesta/ })).toHaveAttribute("href", "#contacto");
-		expect(screen.getByRole("link", { name: /Explorar proyectos/ })).toHaveAttribute("href", "#projects");
+		expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+			"Diseño web y Producto Digital a medida.",
+		);
+		expect(
+			screen.getByRole("link", { name: /Solicitar propuesta/ }),
+		).toHaveAttribute("href", "#contacto");
+		expect(
+			screen.getByRole("link", { name: /Explorar proyectos/ }),
+		).toHaveAttribute("href", "#projects");
 		expect(screen.getByRole("img", { name: /David G\./ })).toBeInTheDocument();
-		expect(screen.getByRole("heading", { name: /Soy David G\./ })).toBeInTheDocument();
+		expect(
+			screen.getByRole("heading", { name: /Soy David G\./ }),
+		).toBeInTheDocument();
 		expect(screen.getByText("Ingeniería sin lastre")).toBeInTheDocument();
 		expect(screen.getByText("Prototipos verificables")).toBeInTheDocument();
 		expect(screen.getByText("Trato directo")).toBeInTheDocument();
@@ -75,7 +98,10 @@ describe("Hero", () => {
 		const { unmount } = render(<Hero />);
 		expect(screen.queryByTestId("hero-canvas")).not.toBeInTheDocument();
 		runIdle?.();
-		expect(await screen.findByTestId("hero-canvas")).toHaveAttribute("data-reduced-motion", "false");
+		expect(await screen.findByTestId("hero-canvas")).toHaveAttribute(
+			"data-reduced-motion",
+			"false",
+		);
 		unmount();
 		expect(cancelIdleCallback).toHaveBeenCalledWith(17);
 	});
@@ -88,7 +114,10 @@ describe("Hero", () => {
 		await act(async () => {
 			await vi.advanceTimersByTimeAsync(120);
 		});
-		expect(screen.getByTestId("hero-canvas")).toHaveAttribute("data-reduced-motion", "false");
+		expect(screen.getByTestId("hero-canvas")).toHaveAttribute(
+			"data-reduced-motion",
+			"false",
+		);
 		unmount();
 	});
 
@@ -99,6 +128,9 @@ describe("Hero", () => {
 			return 1;
 		});
 		render(<Hero />);
-		expect(await screen.findByTestId("hero-canvas")).toHaveAttribute("data-reduced-motion", "true");
+		expect(await screen.findByTestId("hero-canvas")).toHaveAttribute(
+			"data-reduced-motion",
+			"true",
+		);
 	});
 });

@@ -67,7 +67,8 @@ export function LusionFluidCanvas() {
 			const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
 			for (let i = 0; i < count; i++) {
 				const info = gl.getActiveUniform(program, i);
-				if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+				if (info)
+					uniforms[info.name] = gl.getUniformLocation(program, info.name);
 			}
 			return { program, uniforms };
 		};
@@ -240,13 +241,26 @@ export function LusionFluidCanvas() {
 		const pressProg = createProgram(baseVS, pressureFS);
 		const gradProg = createProgram(baseVS, gradientSubtractFS);
 		const dispProg = createProgram(baseVS, displayFS);
-		if (!splatProg || !advectProg || !divProg || !curlProg || !vortProg || !pressProg || !gradProg || !dispProg) {
+		if (
+			!splatProg ||
+			!advectProg ||
+			!divProg ||
+			!curlProg ||
+			!vortProg ||
+			!pressProg ||
+			!gradProg ||
+			!dispProg
+		) {
 			return;
 		}
 
 		const quadBuf = gl.createBuffer();
 		gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+		gl.bufferData(
+			gl.ARRAY_BUFFER,
+			new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]),
+			gl.STATIC_DRAW,
+		);
 		gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 		gl.enableVertexAttribArray(0);
 
@@ -270,7 +284,14 @@ export function LusionFluidCanvas() {
 			releaseFBO(buffer.write);
 		};
 
-		const createFBO = (w: number, h: number, internalFormat: number, format: number, type: number, param: number): FBO | null => {
+		const createFBO = (
+			w: number,
+			h: number,
+			internalFormat: number,
+			format: number,
+			type: number,
+			param: number,
+		): FBO | null => {
 			gl.activeTexture(gl.TEXTURE0);
 			const texture = gl.createTexture();
 			if (!texture) return null;
@@ -279,7 +300,17 @@ export function LusionFluidCanvas() {
 			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
 			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
 			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-			gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, format, type, null);
+			gl.texImage2D(
+				gl.TEXTURE_2D,
+				0,
+				internalFormat,
+				w,
+				h,
+				0,
+				format,
+				type,
+				null,
+			);
 
 			const fbo = gl.createFramebuffer();
 			if (!fbo) {
@@ -287,7 +318,13 @@ export function LusionFluidCanvas() {
 				return null;
 			}
 			gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-			gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+			gl.framebufferTexture2D(
+				gl.FRAMEBUFFER,
+				gl.COLOR_ATTACHMENT0,
+				gl.TEXTURE_2D,
+				texture,
+				0,
+			);
 			gl.viewport(0, 0, w, h);
 			gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -304,7 +341,14 @@ export function LusionFluidCanvas() {
 			};
 		};
 
-		const createDoubleFBO = (w: number, h: number, internalFormat: number, format: number, type: number, param: number): DoubleFBO | null => {
+		const createDoubleFBO = (
+			w: number,
+			h: number,
+			internalFormat: number,
+			format: number,
+			type: number,
+			param: number,
+		): DoubleFBO | null => {
 			const initialRead = createFBO(w, h, internalFormat, format, type, param);
 			if (!initialRead) return null;
 			const initialWrite = createFBO(w, h, internalFormat, format, type, param);
@@ -317,18 +361,59 @@ export function LusionFluidCanvas() {
 			return {
 				width: w,
 				height: h,
-				get read() { return fbo1; },
-				get write() { return fbo2; },
-				swap() { [fbo1, fbo2] = [fbo2, fbo1]; },
+				get read() {
+					return fbo1;
+				},
+				get write() {
+					return fbo2;
+				},
+				swap() {
+					[fbo1, fbo2] = [fbo2, fbo1];
+				},
 			};
 		};
 
 		const filter = supportLinear ? gl.LINEAR : gl.NEAREST;
-		const dye = createDoubleFBO(DYE_RES, DYE_RES, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, filter);
-		const velocity = createDoubleFBO(SIM_RES, SIM_RES, gl.RG16F, gl.RG, gl.HALF_FLOAT, filter);
-		const divergence = createFBO(SIM_RES, SIM_RES, gl.R16F, gl.RED, gl.HALF_FLOAT, gl.NEAREST);
-		const curl = createFBO(SIM_RES, SIM_RES, gl.R16F, gl.RED, gl.HALF_FLOAT, gl.NEAREST);
-		const pressure = createDoubleFBO(SIM_RES, SIM_RES, gl.R16F, gl.RED, gl.HALF_FLOAT, gl.NEAREST);
+		const dye = createDoubleFBO(
+			DYE_RES,
+			DYE_RES,
+			gl.RGBA16F,
+			gl.RGBA,
+			gl.HALF_FLOAT,
+			filter,
+		);
+		const velocity = createDoubleFBO(
+			SIM_RES,
+			SIM_RES,
+			gl.RG16F,
+			gl.RG,
+			gl.HALF_FLOAT,
+			filter,
+		);
+		const divergence = createFBO(
+			SIM_RES,
+			SIM_RES,
+			gl.R16F,
+			gl.RED,
+			gl.HALF_FLOAT,
+			gl.NEAREST,
+		);
+		const curl = createFBO(
+			SIM_RES,
+			SIM_RES,
+			gl.R16F,
+			gl.RED,
+			gl.HALF_FLOAT,
+			gl.NEAREST,
+		);
+		const pressure = createDoubleFBO(
+			SIM_RES,
+			SIM_RES,
+			gl.R16F,
+			gl.RED,
+			gl.HALF_FLOAT,
+			gl.NEAREST,
+		);
 		if (!dye || !velocity || !divergence || !curl || !pressure) {
 			if (dye) releaseDoubleFBO(dye);
 			if (velocity) releaseDoubleFBO(velocity);
@@ -338,10 +423,19 @@ export function LusionFluidCanvas() {
 			return;
 		}
 
-		const splat = (x: number, y: number, dx: number, dy: number, color: [number, number, number]) => {
+		const splat = (
+			x: number,
+			y: number,
+			dx: number,
+			dy: number,
+			color: [number, number, number],
+		) => {
 			gl.useProgram(splatProg.program);
 			gl.uniform1i(splatProg.uniforms.uTarget, velocity.read.attach(0));
-			gl.uniform1f(splatProg.uniforms.aspectRatio, canvas.width / canvas.height);
+			gl.uniform1f(
+				splatProg.uniforms.aspectRatio,
+				canvas.width / canvas.height,
+			);
 			gl.uniform2f(splatProg.uniforms.point, x, y);
 			gl.uniform3f(splatProg.uniforms.color, dx, dy, 0.0);
 			gl.uniform1f(splatProg.uniforms.radius, SPLAT_RADIUS);

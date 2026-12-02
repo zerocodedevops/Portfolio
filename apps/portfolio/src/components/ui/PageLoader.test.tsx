@@ -10,7 +10,9 @@ describe("PageLoader", () => {
 	it("uses its default loading message", () => {
 		const { container } = render(<PageLoader />);
 		expect(screen.getByText("Loading...")).toBeInTheDocument();
-		expect(container.querySelectorAll("div.border-2.rounded-full")).toHaveLength(2);
+		expect(
+			container.querySelectorAll("div.border-2.rounded-full"),
+		).toHaveLength(2);
 	});
 
 	it("shows the route-specific loading message", () => {

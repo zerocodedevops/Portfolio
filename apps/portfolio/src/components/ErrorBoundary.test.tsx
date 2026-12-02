@@ -17,17 +17,34 @@ describe("ErrorBoundary", () => {
 
 	it("shows the regular recovery message when a child throws", () => {
 		vi.spyOn(console, "error").mockImplementation(() => undefined);
-		render(<ErrorBoundary><Broken message="render failed" /></ErrorBoundary>);
-		expect(screen.getByRole("heading", { name: "Algo salió mal" })).toBeInTheDocument();
+		render(
+			<ErrorBoundary>
+				<Broken message="render failed" />
+			</ErrorBoundary>,
+		);
+		expect(
+			screen.getByRole("heading", { name: "Algo salió mal" }),
+		).toBeInTheDocument();
 		expect(screen.getByText(/error inesperado/)).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: /Actualizar Aplicación/ })).toBeInTheDocument();
+		expect(
+			screen.getByRole("button", { name: /Actualizar Aplicación/ }),
+		).toBeInTheDocument();
 		expect(screen.queryByText("render failed")).not.toBeInTheDocument();
 	});
 
-	it.each(["fetch failed", "ChunkLoadError"])("shows the update message for chunk error: %s", (message) => {
+	it.each([
+		"fetch failed",
+		"ChunkLoadError",
+	])("shows the update message for chunk error: %s", (message) => {
 		vi.spyOn(console, "error").mockImplementation(() => undefined);
-		render(<ErrorBoundary><Broken message={message} /></ErrorBoundary>);
-		expect(screen.getByRole("heading", { name: "Nueva versión disponible" })).toBeInTheDocument();
+		render(
+			<ErrorBoundary>
+				<Broken message={message} />
+			</ErrorBoundary>,
+		);
+		expect(
+			screen.getByRole("heading", { name: "Nueva versión disponible" }),
+		).toBeInTheDocument();
 		expect(screen.getByText(/actualizado la aplicación/)).toBeInTheDocument();
 	});
 
@@ -35,8 +52,14 @@ describe("ErrorBoundary", () => {
 		vi.spyOn(console, "error").mockImplementation(() => undefined);
 		const reload = vi.fn();
 		vi.stubGlobal("location", { reload });
-		render(<ErrorBoundary><Broken message="ChunkLoadError" /></ErrorBoundary>);
-		fireEvent.click(screen.getByRole("button", { name: /Actualizar Aplicación/ }));
+		render(
+			<ErrorBoundary>
+				<Broken message="ChunkLoadError" />
+			</ErrorBoundary>,
+		);
+		fireEvent.click(
+			screen.getByRole("button", { name: /Actualizar Aplicación/ }),
+		);
 		expect(reload).toHaveBeenCalledOnce();
 	});
 });

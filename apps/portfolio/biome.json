@@ -1,6 +1,13 @@
 {
   "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
   "root": false,
+  "files": {
+    "includes": [
+      "**",
+      "!src/dataconnect-generated/package.json",
+      "!src/features/zero-breakdown/zero-breakdown-reference.css"
+    ]
+  },
   "css": {
     "parser": {
       "tailwindDirectives": true

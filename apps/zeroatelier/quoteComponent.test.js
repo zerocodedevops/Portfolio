@@ -82,4 +82,21 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
     expect(document.querySelector('#form-notas').value).toContain('Configuración visualizador:');
     expect(document.querySelector('#frame-glass-layer').style.opacity).toBe('0.04');
   });
+
+  it('handles quote submission locally without network calls and shows the simulated confirmation', () => {
+    const form = document.querySelector('#quote-form');
+    const banner = document.querySelector('#form-success-banner');
+    const fetchRequest = window.fetch = vi.fn();
+    const xhrRequest = window.XMLHttpRequest = vi.fn();
+
+    const event = new window.Event('submit', { bubbles: true, cancelable: true });
+    form.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(banner.hidden).toBe(false);
+    expect(banner.textContent).toContain('¡Solicitud simulada con éxito!');
+    expect(fetchRequest).not.toHaveBeenCalled();
+    expect(xhrRequest).not.toHaveBeenCalled();
+    expect(window.localStorage.length).toBe(0);
+  });
 });

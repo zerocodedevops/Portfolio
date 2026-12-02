@@ -34,6 +34,15 @@ function mount(markup) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("ZeroPlague forms controller", () => {
+  it("GIVEN the required lead form is incomplete WHEN submitted THEN blocks acceptance and identifies invalid fields", () => {
+    const page = mountPageForm("index.html", "final-lead-form");
+    const form = page.document.querySelector("#final-lead-form");
+    form.dispatchEvent(new page.window.Event("submit", { bubbles: true, cancelable: true }));
+    expect(form.querySelectorAll('[role="alert"]').length).toBeGreaterThan(0);
+    expect(page.timers).toHaveLength(0);
+    expect(page.window.localStorage.length).toBe(0);
+    page.dom.window.close();
+  });
   it.each([
     ["index.html", "calc-form", ["codigo_postal", "telefono_diag"]],
     ["index.html", "final-lead-form", ["lead_nombre", "lead_telefono", "lead_email", "rgpd"]],

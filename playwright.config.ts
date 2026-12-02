@@ -30,10 +30,18 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
     },
   ],
-  webServer: {
-    command: "npx vite preview --outDir dist --port 4173 --host 127.0.0.1",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: !process.env.CI,
-    timeout: 30000,
-  },
+  webServer: [
+    {
+      command: "npx vite preview --outDir dist --port 4173 --host 127.0.0.1",
+      url: "http://127.0.0.1:4173",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30000,
+    },
+    {
+      command: "npm --prefix apps/NeghNetZ run preview -- --host 127.0.0.1 --port 4174 --strictPort",
+      url: "http://127.0.0.1:4174/proyectos/neighnet/",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30000,
+    },
+  ],
 });

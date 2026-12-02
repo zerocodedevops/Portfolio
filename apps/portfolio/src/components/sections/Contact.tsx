@@ -1,7 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { Magnetic } from "@/components/ui/Magnetic";
 import {
 	AlertCircle,
 	ArrowUpRight,
@@ -16,6 +15,7 @@ import { sileo } from "sileo";
 import { z } from "zod";
 import { RecaptchaV2, type RecaptchaV2Handle } from "@/components/RecaptchaV2";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { slideInLeft, slideInRight } from "@/hooks/useScrollAnimation";
 
 export function Contact() {
