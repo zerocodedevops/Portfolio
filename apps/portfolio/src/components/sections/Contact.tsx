@@ -4,10 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Magnetic } from "@/components/ui/Magnetic";
 import {
 	AlertCircle,
-	ArrowUpRight,
 	CheckCircle,
 	Mail,
-	Send,
 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -67,12 +65,16 @@ export function Contact() {
 					.trim()
 					.min(5, t("contact.form.validation.subject"))
 					.max(120),
+				budget: z.string().max(80).optional(),
 				message: z
 					.string()
 					.trim()
 					.min(10, t("contact.form.validation.message"))
 					.max(5000),
 				companyWebsite: z.string().max(0).optional(),
+				privacyAccepted: z.boolean().refine(Boolean, {
+					message: "Debes aceptar la política de privacidad.",
+				}),
 			}),
 		[t],
 	);
@@ -139,6 +141,7 @@ export function Contact() {
 					reply_to: data.email,
 					subject: data.subject,
 					message: data.message,
+					budget: data.budget ?? "",
 					"g-recaptcha-response": captchaToken,
 				},
 				publicKey,
@@ -163,53 +166,47 @@ export function Contact() {
 	};
 
 	const inputClass =
-		"w-full rounded-xl border border-white/15 bg-[#07182D] px-4 py-3.5 text-white placeholder:text-white/45 transition-colors focus:border-[#FFC629] focus:bg-[#0B2340] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/25";
+		"w-full min-w-0 rounded-md border border-white/10 bg-[#1C3A64] px-4 py-3 text-base leading-6 text-white placeholder:text-white/75 transition-colors focus:border-[#FFC629] focus:bg-[#234673] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/30 sm:text-lg";
 
 	return (
 		<section
 			id="contacto"
-			className="relative isolate overflow-hidden border-b border-white/10 bg-[#07182D] py-20 text-[#F7F2E9] sm:py-24"
+			className="relative isolate scroll-mt-16 overflow-hidden border-b border-white/10 bg-[#061B35] py-8 text-[#F7F2E9] sm:py-10"
 		>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_30%,rgba(229,9,36,0.18),transparent_48%),radial-gradient(circle_at_85%_75%,rgba(255,198,41,0.12),transparent_45%)]"
+				className="pointer-events-none absolute inset-0"
 			/>
+			<svg aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-24 w-[min(34vw,520px)]" viewBox="0 0 520 112" preserveAspectRatio="none">
+				<path d="M0 0C135 20 305 58 520 61V72C305 69 135 33 0 14Z" fill="#E50924" />
+				<path d="M0 14C135 33 305 69 520 72V91C305 87 135 56 0 55Z" fill="#FFC629" />
+				<path d="M0 55C135 56 305 87 520 91V105C305 102 135 80 0 82Z" fill="#E50924" />
+			</svg>
 			<div className="container-custom relative z-10">
-				<div className="mb-12 border-b border-white/15 pb-6">
-					<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#FFC629]">
-						07 / CONTACTO
-					</p>
-					<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-white">
-						Cuéntame <span className="text-[#FFC629]">qué necesitas</span>
-					</h2>
-					<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-white/80">
-						Tanto si necesitas lanzar la web de tu negocio como si buscas
-						desarrollar una aplicación a medida, cuéntame qué necesitas.
-					</p>
-				</div>
-
-				<div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+				<div className="grid items-start gap-7 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
 					<motion.div
 						variants={slideInLeft}
 						initial={false}
-						className="h-full"
+						className="flex h-full flex-col justify-center py-1 lg:-translate-y-6 lg:border-r-2 lg:border-[#FFC629] lg:pr-10"
 					>
-						<form
-							onSubmit={handleSubmit(onSubmit)}
-							className="h-full rounded-2xl border border-white/15 bg-[#0B2340] p-6 sm:p-8"
-						>
-							<div className="mb-6 border-b border-white/15 pb-5">
-								<p className="font-tech mb-2 text-[11px] font-medium uppercase tracking-widest text-[#FFC629]">
-									SOLICITAR PROPUESTA
-								</p>
-								<h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-									Cuéntame qué tienes en mente
-								</h3>
-								<p className="mt-2 text-sm leading-6 text-white/75">
-									Respuesta directa sin compromiso. Tus datos se utilizan
-									únicamente para atender tu solicitud.
-								</p>
-							</div>
+						<h2 className="text-[clamp(2rem,3vw,3rem)] font-bold leading-[1.05] tracking-tight text-white lg:whitespace-nowrap">
+							Cuéntame <span className="text-[#FFC629]">qué necesitas</span>
+						</h2>
+						<p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-white/85 sm:text-xl">
+							Estoy aquí para ayudarte. Escríbeme y hablemos sobre tu proyecto.
+						</p>
+						<div className="mt-6 flex flex-col gap-4">
+							<a href="https://wa.me/34912622712" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-xl font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl">
+								<WhatsAppIcon className="h-10 w-10 shrink-0" /> WhatsApp
+							</a>
+							<a href="mailto:admin@zerocode-devops.com" className="inline-flex min-w-0 items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl">
+								<Mail className="h-10 w-10 shrink-0" aria-hidden="true" /> <span className="break-all">admin@zerocode-devops.com</span>
+							</a>
+						</div>
+					</motion.div>
+
+					<motion.div variants={slideInRight} initial={false}>
+						<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
 							<div className="space-y-4">
 								<div className="sr-only" aria-hidden="true">
@@ -222,10 +219,11 @@ export function Contact() {
 									/>
 								</div>
 
+								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 								<div className="flex flex-col">
 									<label
 										htmlFor="name"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="sr-only"
 									>
 										{t("contact.form.name")}
 									</label>
@@ -233,7 +231,7 @@ export function Contact() {
 										id="name"
 										type="text"
 										className={inputClass}
-										placeholder={t("contact.form.placeholders.name")}
+										placeholder="Nombre *"
 										maxLength={120}
 										{...register("name")}
 										aria-invalid={errors.name ? "true" : "false"}
@@ -254,7 +252,7 @@ export function Contact() {
 								<div className="flex flex-col">
 									<label
 										htmlFor="email"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="sr-only"
 									>
 										{t("contact.form.email")}
 									</label>
@@ -262,7 +260,7 @@ export function Contact() {
 										id="email"
 										type="email"
 										className={inputClass}
-										placeholder={t("contact.form.placeholders.email")}
+										placeholder="Email *"
 										maxLength={254}
 										{...register("email")}
 										aria-invalid={errors.email ? "true" : "false"}
@@ -279,11 +277,13 @@ export function Contact() {
 										</p>
 									)}
 								</div>
+								</div>
 
+								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 								<div className="flex flex-col">
 									<label
 										htmlFor="subject"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="sr-only"
 									>
 										{t("contact.form.subject")}
 									</label>
@@ -291,7 +291,7 @@ export function Contact() {
 										id="subject"
 										type="text"
 										className={inputClass}
-										placeholder={t("contact.form.placeholders.subject")}
+										placeholder="Asunto *"
 										maxLength={120}
 										{...register("subject")}
 										aria-invalid={errors.subject ? "true" : "false"}
@@ -310,18 +310,23 @@ export function Contact() {
 										</p>
 									)}
 								</div>
+								<div className="flex flex-col">
+									<label htmlFor="budget" className="sr-only">Presupuesto (opcional)</label>
+									<input id="budget" type="text" className={inputClass} placeholder="Presupuesto (opcional)" maxLength={80} {...register("budget")} />
+								</div>
+								</div>
 
 								<div className="flex flex-col">
 									<label
 										htmlFor="message"
-										className="mb-2 text-sm font-semibold text-[#111111]"
+										className="sr-only"
 									>
 										{t("contact.form.message")}
 									</label>
 									<textarea
 										id="message"
-										className={inputClass}
-										placeholder={t("contact.form.placeholders.message")}
+										className={`${inputClass} h-[88px] resize-y`}
+										placeholder="Mensaje *"
 										rows={3}
 										maxLength={5000}
 										{...register("message")}
@@ -341,6 +346,11 @@ export function Contact() {
 										</p>
 									)}
 								</div>
+								<label className="flex items-start gap-2 text-sm text-white/90">
+									<input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#E50924] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]" {...register("privacyAccepted")} aria-invalid={errors.privacyAccepted ? "true" : "false"} aria-describedby={errors.privacyAccepted ? "privacy-error" : undefined} />
+									<span>Acepto la <a className="font-semibold text-[#FFC629] underline underline-offset-2" href="/politica-de-privacidad">política de privacidad</a> *</span>
+								</label>
+								{errors.privacyAccepted && <p id="privacy-error" className="text-sm font-medium text-[#FFC629]" role="alert">{errors.privacyAccepted.message}</p>}
 
 								{captchaSiteKey && captchaRequested ? (
 									<RecaptchaV2
@@ -377,42 +387,24 @@ export function Contact() {
 											</a>
 										</div>
 									</div>
-								) : (
-									<p className="text-xs text-[#5C5B57]">
-										La verificación de seguridad se carga cuando intentas enviar
-										el formulario.
-									</p>
-								)}
+				) : null}
 
 								<Magnetic strength={0.18} className="w-full">
 									<button
 										type="submit"
 										disabled={!captchaSiteKey || status === "loading"}
-										className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] disabled:cursor-not-allowed disabled:opacity-50"
+									className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] px-6 text-base font-semibold text-white transition-colors hover:bg-[#C90820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										<span>
 											{status === "loading"
 												? t("contact.form.sending")
 												: captchaSiteKey
-													? "Enviar consulta"
+												? "Enviar mensaje"
 													: "Formulario no disponible"}
 										</span>
-										<Send className="h-4 w-4" aria-hidden="true" />
+										<Mail className="h-4 w-4" aria-hidden="true" />
 									</button>
 								</Magnetic>
-
-								<div className="space-y-1 pt-2 text-xs leading-5 text-[#5C5B57]">
-									<p>Responsable: David G. (ZeroCode DevOps).</p>
-									<p>
-										<a
-											className="font-semibold text-[#111111] underline underline-offset-2 hover:text-[#0077CC]"
-											href="/politica-de-privacidad"
-										>
-											Privacidad y derechos
-										</a>
-										.
-									</p>
-								</div>
 
 								<AnimatePresence mode="wait">
 									{status === "success" && (
@@ -421,7 +413,7 @@ export function Contact() {
 											animate={{ opacity: 1, y: 0 }}
 											exit={{ opacity: 0, y: -10 }}
 											role="status"
-											className="mt-4 flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-green-900"
+											className="mt-4 flex items-center gap-2 rounded-lg border border-green-300/30 bg-green-500/10 p-4 text-white"
 										>
 											<CheckCircle className="h-5 w-5 shrink-0" />
 											<p className="text-sm font-medium">
@@ -436,7 +428,7 @@ export function Contact() {
 											animate={{ opacity: 1, y: 0 }}
 											exit={{ opacity: 0, y: -10 }}
 											role="alert"
-											className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-900"
+											className="mt-4 flex items-center gap-2 rounded-lg border border-red-300/30 bg-red-500/10 p-4 text-white"
 										>
 											<AlertCircle className="h-5 w-5 shrink-0" />
 											<div className="text-sm font-medium">
@@ -457,69 +449,6 @@ export function Contact() {
 								</AnimatePresence>
 							</div>
 						</form>
-					</motion.div>
-
-					<motion.div
-						variants={slideInRight}
-						initial={false}
-						className="self-start lg:sticky lg:top-24"
-					>
-						<div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 text-[#F7F6F3] sm:p-8">
-							<p className="font-tech mb-3 text-[11px] font-medium uppercase tracking-widest text-[#0077CC]">
-								CONTACTO DIRECTO
-							</p>
-							<h4 className="mb-3 text-2xl font-semibold tracking-tight text-[#F7F6F3]">
-								¿Prefieres una conversación rápida?
-							</h4>
-							<p className="mb-7 text-sm leading-relaxed text-white/70">
-								Escríbeme directamente por correo electrónico o WhatsApp.
-							</p>
-							<div className="space-y-3.5">
-								<a
-									href="mailto:admin@zerocode-devops.com"
-									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-								>
-									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0077CC]/15 text-[#0077CC] transition-colors group-hover:bg-[#0077CC] group-hover:text-white">
-										<Mail className="h-5 w-5" aria-hidden="true" />
-									</div>
-									<div className="min-w-0 flex-1">
-										<p className="font-tech mb-0.5 text-[10px] uppercase tracking-widest text-white/55">
-											Email
-										</p>
-										<p className="wrap-break-word text-sm font-semibold text-[#F7F6F3] sm:text-base">
-											admin@zerocode-devops.com
-										</p>
-									</div>
-									<ArrowUpRight
-										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0077CC]"
-										aria-hidden="true"
-									/>
-								</a>
-
-								<a
-									href="https://wa.me/34912622712"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/12 bg-[#141418] p-4 transition-colors hover:border-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-								>
-									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0077CC]/15 text-[#0077CC] transition-colors group-hover:bg-[#0077CC] group-hover:text-white">
-										<WhatsAppIcon className="h-5 w-5" />
-									</div>
-									<div className="min-w-0 flex-1">
-										<p className="font-tech mb-0.5 text-[10px] uppercase tracking-widest text-white/55">
-											WhatsApp
-										</p>
-										<p className="text-sm font-semibold text-[#F7F6F3] sm:text-base">
-											Enviar un mensaje
-										</p>
-									</div>
-									<ArrowUpRight
-										className="h-4 w-4 shrink-0 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0077CC]"
-										aria-hidden="true"
-									/>
-								</a>
-							</div>
-						</div>
 					</motion.div>
 				</div>
 			</div>

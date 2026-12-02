@@ -3,13 +3,13 @@ import {
 	ArrowRight,
 	Building2,
 	ChevronRight,
-	Cpu,
+	Cloud,
 	Database,
+	Monitor,
 	Plus,
 	ShieldCheck,
 	ShoppingCart,
 	Smartphone,
-	Workflow,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -54,10 +54,10 @@ const serviceCards = [
 ];
 
 const capabilities = [
-	{ icon: Building2, label: "Webs corporativas" },
+	{ icon: Monitor, label: "Webs corporativas" },
 	{ icon: ShoppingCart, label: "Tiendas online" },
 	{ icon: Smartphone, label: "Apps y aplicaciones web" },
-	{ icon: Workflow, label: "Automatización de procesos" },
+	{ icon: Cloud, label: "Automatización de procesos" },
 	{ icon: Database, label: "Integración de sistemas y APIs" },
 	{ icon: ShieldCheck, label: "Consultoría tecnológica" },
 ];
@@ -261,15 +261,13 @@ export function HomeCapabilitiesSection() {
 
 				<div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[#07182D]/15">
 					{capabilities.map((cap) => {
-						const Icon = cap.icon ?? Cpu;
+						const Icon = cap.icon;
 						return (
 							<div
 								key={cap.label}
 								className="flex flex-col items-center px-4 text-center"
 							>
-								<div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#07182D]/10 bg-white text-[#07182D] shadow-sm">
-									<Icon className="h-5 w-5" aria-hidden="true" />
-								</div>
+								<Icon className="h-10 w-10 text-[#07182D]" strokeWidth={1.6} aria-hidden="true" />
 								<p className="mt-3 text-sm font-semibold leading-snug text-[#07182D]">
 									{cap.label}
 								</p>
