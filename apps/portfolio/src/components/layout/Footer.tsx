@@ -62,6 +62,8 @@ export function Footer() {
 							<img
 								src={footerLogo}
 								alt="ZeroCode DevOps"
+								width={422}
+								height={140}
 								className="h-10 w-auto object-contain"
 								loading="lazy"
 								decoding="async"

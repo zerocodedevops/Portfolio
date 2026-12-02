@@ -1,5 +1,4 @@
 import emailjs from "@emailjs/browser";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import {
 	AlertCircle,
@@ -9,10 +8,9 @@ import {
 	Send,
 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { sileo } from "sileo";
-import { z } from "zod";
 import { RecaptchaV2, type RecaptchaV2Handle } from "@/components/RecaptchaV2";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -47,37 +45,84 @@ export function Contact() {
 		}
 	}, []);
 
-	const contactSchema = useMemo(
-		() =>
-			z.object({
-				name: z
-					.string()
-					.trim()
-					.min(2, t("contact.form.validation.name"))
-					.max(120),
-				email: z
-					.string()
-					.trim()
-					.max(254)
-					.regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {
-						message: t("contact.form.validation.email"),
-					}),
-				subject: z
-					.string()
-					.trim()
-					.min(5, t("contact.form.validation.subject"))
-					.max(120),
-				message: z
-					.string()
-					.trim()
-					.min(10, t("contact.form.validation.message"))
-					.max(5000),
-				companyWebsite: z.string().max(0).optional(),
-			}),
+	type ContactFormData = {
+		name: string;
+		email: string;
+		subject: string;
+		message: string;
+		companyWebsite?: string;
+	};
+
+	const contactResolver = useMemo<Resolver<ContactFormData>>(
+		() => async (values) => {
+			const data = {
+				...values,
+				name: values.name.trim(),
+				email: values.email.trim(),
+				subject: values.subject.trim(),
+				message: values.message.trim(),
+			};
+			const errors: FieldErrors<ContactFormData> = {};
+
+			if (data.name.length < 2) {
+				errors.name = {
+					type: "minLength",
+					message: t("contact.form.validation.name"),
+				};
+			} else if (data.name.length > 120) {
+				errors.name = {
+					type: "maxLength",
+					message: "El nombre no puede superar 120 caracteres.",
+				};
+			}
+
+			if (
+				data.email.length > 254 ||
+				!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
+			) {
+				errors.email = {
+					type: "pattern",
+					message: t("contact.form.validation.email"),
+				};
+			}
+
+			if (data.subject.length < 5) {
+				errors.subject = {
+					type: "minLength",
+					message: t("contact.form.validation.subject"),
+				};
+			} else if (data.subject.length > 120) {
+				errors.subject = {
+					type: "maxLength",
+					message: "El asunto no puede superar 120 caracteres.",
+				};
+			}
+
+			if (data.message.length < 10) {
+				errors.message = {
+					type: "minLength",
+					message: t("contact.form.validation.message"),
+				};
+			} else if (data.message.length > 5000) {
+				errors.message = {
+					type: "maxLength",
+					message: "El mensaje no puede superar 5000 caracteres.",
+				};
+			}
+
+			if (data.companyWebsite) {
+				errors.companyWebsite = {
+					type: "maxLength",
+					message: "Deja este campo vacío.",
+				};
+			}
+
+			return Object.keys(errors).length
+				? { values: {}, errors }
+				: { values: data, errors };
+		},
 		[t],
 	);
-
-	type ContactFormData = z.infer<typeof contactSchema>;
 
 	const {
 		register,
@@ -85,7 +130,7 @@ export function Contact() {
 		reset,
 		formState: { errors },
 	} = useForm<ContactFormData>({
-		resolver: zodResolver(contactSchema),
+		resolver: contactResolver,
 	});
 
 	const onSubmit = async (data: ContactFormData) => {
@@ -232,6 +277,7 @@ export function Contact() {
 									<input
 										id="name"
 										type="text"
+										autoComplete="name"
 										className={inputClass}
 										placeholder={t("contact.form.placeholders.name")}
 										maxLength={120}
@@ -261,6 +307,7 @@ export function Contact() {
 									<input
 										id="email"
 										type="email"
+										autoComplete="email"
 										className={inputClass}
 										placeholder={t("contact.form.placeholders.email")}
 										maxLength={254}
