@@ -23,6 +23,20 @@ const productionProjects = [
 
 const demoProjects = [
 	{
+		name: "NeighNet",
+		sector: "Comunidades de propietarios",
+		description: "Plataforma demostrativa para gestión de comunidades.",
+		href: "/proyectos/neighnet",
+		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
+	},
+	{
+		name: "Zero Vanity",
+		sector: "Peluquería y estética",
+		description: "Demo local con recorrido de reserva y pago simulado.",
+		href: "/proyectos/zerovanity",
+		image: "/assets/projects/thumbnails/project-zerovanity-gallery.webp",
+	},
+	{
 		name: "Zero Chaos",
 		sector: "Reformas integrales",
 		description: "Prototipo web para presentar servicios de reforma.",
@@ -35,20 +49,6 @@ const demoProjects = [
 		description: "Demostración web de servicios y solicitud de presupuesto.",
 		href: "/proyectos/zerodelay",
 		image: "/assets/projects/thumbnails/project-zerodelay-gallery.webp",
-	},
-	{
-		name: "Zero Shop",
-		sector: "Catálogo interactivo",
-		description: "Catálogo filtrable con búsqueda y flujo de compra simulado.",
-		href: "/proyectos/zeroshop",
-		image: "/assets/projects/thumbnails/project-zeroshop-gallery.webp",
-	},
-	{
-		name: "Zero Vanity",
-		sector: "Peluquería y estética",
-		description: "Demo local con recorrido de reserva y pago simulado.",
-		href: "/proyectos/zerovanity",
-		image: "/assets/projects/thumbnails/project-zerovanity-gallery.webp",
 	},
 	{
 		name: "Zero Breakdown",
@@ -79,11 +79,11 @@ const demoProjects = [
 		image: "/assets/projects/thumbnails/project-zeroplague-gallery.jpg",
 	},
 	{
-		name: "NeighNet",
-		sector: "Comunidades de propietarios",
-		description: "Plataforma demostrativa para gestión de comunidades.",
-		href: "/proyectos/neighnet",
-		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
+		name: "Zero Shop",
+		sector: "Catálogo interactivo",
+		description: "Catálogo filtrable con búsqueda y flujo de compra simulado.",
+		href: "/proyectos/zeroshop",
+		image: "/assets/projects/thumbnails/project-zeroshop-gallery.webp",
 	},
 ] as const;
 
