@@ -2,11 +2,7 @@ import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { Magnetic } from "@/components/ui/Magnetic";
-import {
-	AlertCircle,
-	CheckCircle,
-	Mail,
-} from "lucide-react";
+import { AlertCircle, CheckCircle, Mail } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -173,15 +169,18 @@ export function Contact() {
 			id="contacto"
 			className="relative isolate scroll-mt-16 overflow-hidden border-b border-white/10 bg-[#061B35] py-8 text-[#F7F2E9] sm:py-10"
 		>
+			<img
+				src="/assets/redesign/contact-background.webp"
+				alt=""
+				aria-hidden="true"
+				loading="lazy"
+				decoding="async"
+				className="pointer-events-none absolute inset-0 h-full w-full object-contain object-left"
+			/>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0"
+				className="pointer-events-none absolute inset-0 bg-[#061B35]/45"
 			/>
-			<svg aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-24 w-[min(34vw,520px)]" viewBox="0 0 520 112" preserveAspectRatio="none">
-				<path d="M0 0C135 20 305 58 520 61V72C305 69 135 33 0 14Z" fill="#E50924" />
-				<path d="M0 14C135 33 305 69 520 72V91C305 87 135 56 0 55Z" fill="#FFC629" />
-				<path d="M0 55C135 56 305 87 520 91V105C305 102 135 80 0 82Z" fill="#E50924" />
-			</svg>
 			<div className="container-custom relative z-10">
 				<div className="grid items-start gap-7 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
 					<motion.div
@@ -196,18 +195,26 @@ export function Contact() {
 							Estoy aquí para ayudarte. Escríbeme y hablemos sobre tu proyecto.
 						</p>
 						<div className="mt-6 flex flex-col gap-4">
-							<a href="https://wa.me/34912622712" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-xl font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl">
+							<a
+								href="https://wa.me/34912622712"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-3 text-xl font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl"
+							>
 								<WhatsAppIcon className="h-10 w-10 shrink-0" /> WhatsApp
 							</a>
-							<a href="mailto:admin@zerocode-devops.com" className="inline-flex min-w-0 items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl">
-								<Mail className="h-10 w-10 shrink-0" aria-hidden="true" /> <span className="break-all">admin@zerocode-devops.com</span>
+							<a
+								href="mailto:admin@zerocode-devops.com"
+								className="inline-flex min-w-0 items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl"
+							>
+								<Mail className="h-10 w-10 shrink-0" aria-hidden="true" />{" "}
+								<span className="break-all">admin@zerocode-devops.com</span>
 							</a>
 						</div>
 					</motion.div>
 
 					<motion.div variants={slideInRight} initial={false}>
 						<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-
 							<div className="space-y-4">
 								<div className="sr-only" aria-hidden="true">
 									<label htmlFor="companyWebsite">Deja este campo vacío</label>
@@ -220,107 +227,106 @@ export function Contact() {
 								</div>
 
 								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-								<div className="flex flex-col">
-									<label
-										htmlFor="name"
-										className="sr-only"
-									>
-										{t("contact.form.name")}
-									</label>
-									<input
-										id="name"
-										type="text"
-										className={inputClass}
-										placeholder="Nombre *"
-										maxLength={120}
-										{...register("name")}
-										aria-invalid={errors.name ? "true" : "false"}
-										aria-describedby={errors.name ? "name-error" : undefined}
-										required
-									/>
-									{errors.name && (
-										<p
-											id="name-error"
-											className="mt-2 text-sm font-medium text-red-700"
-											role="alert"
-										>
-											{errors.name.message}
-										</p>
-									)}
-								</div>
+									<div className="flex flex-col">
+										<label htmlFor="name" className="sr-only">
+											{t("contact.form.name")}
+										</label>
+										<input
+											id="name"
+											type="text"
+											className={inputClass}
+											placeholder="Nombre *"
+											maxLength={120}
+											{...register("name")}
+											aria-invalid={errors.name ? "true" : "false"}
+											aria-describedby={errors.name ? "name-error" : undefined}
+											required
+										/>
+										{errors.name && (
+											<p
+												id="name-error"
+												className="mt-2 text-sm font-medium text-red-700"
+												role="alert"
+											>
+												{errors.name.message}
+											</p>
+										)}
+									</div>
 
-								<div className="flex flex-col">
-									<label
-										htmlFor="email"
-										className="sr-only"
-									>
-										{t("contact.form.email")}
-									</label>
-									<input
-										id="email"
-										type="email"
-										className={inputClass}
-										placeholder="Email *"
-										maxLength={254}
-										{...register("email")}
-										aria-invalid={errors.email ? "true" : "false"}
-										aria-describedby={errors.email ? "email-error" : undefined}
-										required
-									/>
-									{errors.email && (
-										<p
-											id="email-error"
-											className="mt-2 text-sm font-medium text-red-700"
-											role="alert"
-										>
-											{errors.email.message}
-										</p>
-									)}
-								</div>
+									<div className="flex flex-col">
+										<label htmlFor="email" className="sr-only">
+											{t("contact.form.email")}
+										</label>
+										<input
+											id="email"
+											type="email"
+											className={inputClass}
+											placeholder="Email *"
+											maxLength={254}
+											{...register("email")}
+											aria-invalid={errors.email ? "true" : "false"}
+											aria-describedby={
+												errors.email ? "email-error" : undefined
+											}
+											required
+										/>
+										{errors.email && (
+											<p
+												id="email-error"
+												className="mt-2 text-sm font-medium text-red-700"
+												role="alert"
+											>
+												{errors.email.message}
+											</p>
+										)}
+									</div>
 								</div>
 
 								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-								<div className="flex flex-col">
-									<label
-										htmlFor="subject"
-										className="sr-only"
-									>
-										{t("contact.form.subject")}
-									</label>
-									<input
-										id="subject"
-										type="text"
-										className={inputClass}
-										placeholder="Asunto *"
-										maxLength={120}
-										{...register("subject")}
-										aria-invalid={errors.subject ? "true" : "false"}
-										aria-describedby={
-											errors.subject ? "subject-error" : undefined
-										}
-										required
-									/>
-									{errors.subject && (
-										<p
-											id="subject-error"
-											className="mt-2 text-sm font-medium text-red-700"
-											role="alert"
-										>
-											{errors.subject.message}
-										</p>
-									)}
-								</div>
-								<div className="flex flex-col">
-									<label htmlFor="budget" className="sr-only">Presupuesto (opcional)</label>
-									<input id="budget" type="text" className={inputClass} placeholder="Presupuesto (opcional)" maxLength={80} {...register("budget")} />
-								</div>
+									<div className="flex flex-col">
+										<label htmlFor="subject" className="sr-only">
+											{t("contact.form.subject")}
+										</label>
+										<input
+											id="subject"
+											type="text"
+											className={inputClass}
+											placeholder="Asunto *"
+											maxLength={120}
+											{...register("subject")}
+											aria-invalid={errors.subject ? "true" : "false"}
+											aria-describedby={
+												errors.subject ? "subject-error" : undefined
+											}
+											required
+										/>
+										{errors.subject && (
+											<p
+												id="subject-error"
+												className="mt-2 text-sm font-medium text-red-700"
+												role="alert"
+											>
+												{errors.subject.message}
+											</p>
+										)}
+									</div>
+									<div className="flex flex-col">
+										<label htmlFor="budget" className="sr-only">
+											Presupuesto (opcional)
+										</label>
+										<input
+											id="budget"
+											type="text"
+											className={inputClass}
+											placeholder="Presupuesto (opcional)"
+											maxLength={80}
+											{...register("budget")}
+										/>
+									</div>
 								</div>
 
 								<div className="flex flex-col">
-									<label
-										htmlFor="message"
-										className="sr-only"
-									>
+									<label htmlFor="message" className="sr-only">
 										{t("contact.form.message")}
 									</label>
 									<textarea
@@ -347,10 +353,35 @@ export function Contact() {
 									)}
 								</div>
 								<label className="flex items-start gap-2 text-sm text-white/90">
-									<input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#E50924] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]" {...register("privacyAccepted")} aria-invalid={errors.privacyAccepted ? "true" : "false"} aria-describedby={errors.privacyAccepted ? "privacy-error" : undefined} />
-									<span>Acepto la <a className="font-semibold text-[#FFC629] underline underline-offset-2" href="/politica-de-privacidad">política de privacidad</a> *</span>
+									<input
+										type="checkbox"
+										className="mt-1 h-4 w-4 shrink-0 accent-[#E50924] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+										{...register("privacyAccepted")}
+										aria-invalid={errors.privacyAccepted ? "true" : "false"}
+										aria-describedby={
+											errors.privacyAccepted ? "privacy-error" : undefined
+										}
+									/>
+									<span>
+										Acepto la{" "}
+										<a
+											className="font-semibold text-[#FFC629] underline underline-offset-2"
+											href="/politica-de-privacidad"
+										>
+											política de privacidad
+										</a>{" "}
+										*
+									</span>
 								</label>
-								{errors.privacyAccepted && <p id="privacy-error" className="text-sm font-medium text-[#FFC629]" role="alert">{errors.privacyAccepted.message}</p>}
+								{errors.privacyAccepted && (
+									<p
+										id="privacy-error"
+										className="text-sm font-medium text-[#FFC629]"
+										role="alert"
+									>
+										{errors.privacyAccepted.message}
+									</p>
+								)}
 
 								{captchaSiteKey && captchaRequested ? (
 									<RecaptchaV2
@@ -365,7 +396,8 @@ export function Contact() {
 										role="status"
 									>
 										<p className="font-semibold text-[#FFC629]">
-											El envío del formulario está pendiente de configurar la protección antispam.
+											El envío del formulario está pendiente de configurar la
+											protección antispam.
 										</p>
 										<p className="text-white/80">
 											Mientras tanto, puedes escribirme directamente:
@@ -387,19 +419,19 @@ export function Contact() {
 											</a>
 										</div>
 									</div>
-				) : null}
+								) : null}
 
 								<Magnetic strength={0.18} className="w-full">
 									<button
 										type="submit"
 										disabled={!captchaSiteKey || status === "loading"}
-									className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] px-6 text-base font-semibold text-white transition-colors hover:bg-[#C90820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
+										className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] px-6 text-base font-semibold text-white transition-colors hover:bg-[#C90820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										<span>
 											{status === "loading"
 												? t("contact.form.sending")
 												: captchaSiteKey
-												? "Enviar mensaje"
+													? "Enviar mensaje"
 													: "Formulario no disponible"}
 										</span>
 										<Mail className="h-4 w-4" aria-hidden="true" />
