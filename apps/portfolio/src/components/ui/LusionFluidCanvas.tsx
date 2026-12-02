@@ -365,9 +365,9 @@ export function LusionFluidCanvas() {
 		let lastX = 0.5;
 		let lastY = 0.5;
 		const palette: Array<[number, number, number]> = [
-			[0.0, 0.35, 0.72],
-			[0.0, 0.58, 0.82],
-			[0.08, 0.28, 0.75],
+			[0.72, 0.0, 0.0],
+			[0.82, 0.0, 0.0],
+			[0.75, 0.08, 0.08],
 		];
 		let colorIdx = 0;
 

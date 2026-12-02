@@ -6,6 +6,9 @@ import {
 } from "framer-motion";
 import { useEffect, useState } from "react";
 
+const spanishFlagBackground =
+	"linear-gradient(to bottom, #E50924 0 25%, #FFC629 25% 75%, #E50924 75% 100%)";
+
 export function ScrollJourneyOverlay() {
 	const { scrollYProgress } = useScroll();
 	const progress = useSpring(scrollYProgress, {
@@ -37,14 +40,17 @@ export function ScrollJourneyOverlay() {
 			>
 				<div className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-white/10" />
 				<motion.div
-					className="absolute left-1/2 top-0 h-full w-px origin-top -translate-x-1/2 bg-[#0077CC]/75"
-					style={{ scaleY: progress }}
+					className="absolute left-1/2 top-0 h-full w-px origin-top -translate-x-1/2 opacity-75"
+					style={{
+						scaleY: progress,
+						backgroundImage: spanishFlagBackground,
+					}}
 				/>
 
 				{[25, 50, 75].map((point) => (
 					<span
 						key={point}
-						className="absolute left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#4DB7FF]/70"
+						className="absolute left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#FFC629]/70"
 						style={{ top: `${point}%` }}
 					/>
 				))}
@@ -64,11 +70,11 @@ export function ScrollJourneyOverlay() {
 							cy="9"
 							rx="15.5"
 							ry="5.5"
-							stroke="#0077CC"
+							stroke="#FFC629"
 							strokeOpacity=".78"
 							strokeWidth=".8"
 						/>
-						<circle cx="31.5" cy="7" r="1.25" fill="#A7DCFF" />
+						<circle cx="31.5" cy="7" r="1.25" fill="#E50924" />
 					</motion.svg>
 
 					<motion.span
@@ -76,28 +82,28 @@ export function ScrollJourneyOverlay() {
 						style={{ transform: markerRotation, transformStyle: "preserve-3d" }}
 					>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-white/55 bg-gradient-to-br from-[#8CD4FF] via-[#0077CC] to-[#004B8A] shadow-[0_0_18px_rgba(0,119,204,0.68)]"
-							style={{ transform: "translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-white/55 shadow-[0_0_18px_rgba(229,9,36,0.68)]"
+							style={{ transform: "translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-white/25 bg-[#005EA9]"
-							style={{ transform: "rotateY(180deg) translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-white/25"
+							style={{ transform: "rotateY(180deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-white/20 bg-[#168CE0]"
-							style={{ transform: "rotateY(90deg) translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-white/20"
+							style={{ transform: "rotateY(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-black/20 bg-[#004B8A]"
-							style={{ transform: "rotateY(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-black/20"
+							style={{ transform: "rotateY(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-white/45 bg-[#8CD4FF]"
-							style={{ transform: "rotateX(90deg) translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-white/45"
+							style={{ transform: "rotateX(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 						<span
-							className="absolute inset-0 rounded-[3px] border border-black/30 bg-[#00345F]"
-							style={{ transform: "rotateX(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden" }}
+							className="absolute inset-0 rounded-[3px] border border-black/30"
+							style={{ transform: "rotateX(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
 						/>
 					</motion.span>
 				</motion.div>

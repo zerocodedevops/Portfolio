@@ -61,7 +61,7 @@ export function CustomCursor() {
 				opacity: cursorLabel ? 1 : 0,
 			}}
 			transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-			className="pointer-events-none fixed left-0 top-0 z-50 hidden items-center justify-center rounded-full bg-[#0077CC] px-4 py-2 text-[11px] font-semibold uppercase tracking-widest text-white shadow-xl lg:flex"
+			className="pointer-events-none fixed left-0 top-0 z-50 hidden items-center justify-center rounded-full bg-[#E50924] px-4 py-2 text-[11px] font-semibold uppercase tracking-widest text-white shadow-xl lg:flex"
 		>
 			{cursorLabel}
 		</motion.div>
