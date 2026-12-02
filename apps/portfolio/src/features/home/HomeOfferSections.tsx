@@ -1,135 +1,142 @@
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-	AnimatePresence,
-	motion,
-	useAnimationFrame,
-	useMotionValue,
-	useReducedMotion,
-	useScroll,
-	useSpring,
-	useTransform,
-	useVelocity,
-} from "framer-motion";
-import { ArrowUpRight, Check, MessageCircle, Plus } from "lucide-react";
-import { useRef, useState } from "react";
-import { Magnetic } from "@/components/ui/Magnetic";
+	ArrowRight,
+	Building2,
+	ChevronRight,
+	Cpu,
+	Database,
+	Plus,
+	ShieldCheck,
+	ShoppingCart,
+	Smartphone,
+	Workflow,
+} from "lucide-react";
+import { useState } from "react";
 
-const pillars = [
+const processSteps = [
 	{
-		code: "01",
-		title: "Diseño y Desarrollo Web a Medida",
-		headline: "Webs corporativas y landing pages con identidad propia.",
-		description:
-			"Diseñamos y maquetamos sitios web claros y adaptados a cualquier dispositivo, orientados a comunicar el valor de tu negocio con solidez.",
-		includes:
-			"Diseño personalizado · Maquetación responsive · Dominio, hosting y SSL",
-		cta: "Consultar para mi web",
+		num: "1",
+		title: "Hablamos de tu negocio",
+		description: "Cuéntame qué necesitas y analizamos tu proyecto.",
 	},
 	{
-		code: "02",
-		title: "Aplicaciones y Producto Digital",
-		headline:
-			"Aplicaciones web, portales de gestión y plataformas interactivas.",
-		description:
-			"Desarrollamos aplicaciones y herramientas digitales con código a medida cuando una web informativa no es suficiente.",
-		includes:
-			"Arquitectura modular · Portales de cliente · Flujos de reserva o presupuesto",
-		cta: "Plantear un producto",
+		num: "2",
+		title: "Diseñamos la solución",
+		description: "Proponemos la mejor opción para ti.",
+	},
+	{
+		num: "3",
+		title: "Desarrollamos y ponemos en marcha",
+		description: "Te acompañamos en todo el proceso.",
 	},
 ];
 
-const essentialInclusions = [
-	"Web de una página con Inicio y Contacto",
-	"Diseño adaptado a móviles",
-	"Dominio y hosting durante un año",
-	"Certificado SSL",
-	"Botón directo de WhatsApp",
-	"Banner de Cookies RGPD",
+const serviceCards = [
+	{
+		title: "Diseño y desarrollo web",
+		description:
+			"Webs modernas, rápidas y seguras, adaptadas a tus necesidades.",
+		image: "/assets/redesign/service-web.jpg",
+		alt: "Diseño y desarrollo web profesional en portátil",
+	},
+	{
+		title: "Aplicaciones y productos digitales",
+		description: "Soluciones innovadoras que impulsan tu negocio.",
+		image: "/assets/redesign/service-apps.jpg",
+		alt: "Aplicaciones y productos digitales en múltiples pantallas",
+	},
+	{
+		title: "Automatización e ingeniería tecnológica",
+		description: "Optimiza procesos y gana eficiencia con tecnología.",
+		image: "/assets/redesign/service-automation.jpg",
+		alt: "Automatización e ingeniería tecnológica",
+	},
 ];
 
-const customInclusions = [
-	"Webs multipágina, landing pages y arquitectura editorial",
-	"Portales de cliente y flujos interactivos",
-	"Aplicaciones web y sistemas de gestión con código a medida",
-	"Puesta en marcha y despliegue estructurado",
-];
-
-const steps = [
-	{
-		code: "01",
-		title: "Diagnóstico",
-		description:
-			"Analizamos tus objetivos, qué necesitas comunicar y cuál es la solución técnica adecuada sin sobredimensionar el alcance.",
-	},
-	{
-		code: "02",
-		title: "Arquitectura y Diseño",
-		description:
-			"Definimos la estructura de contenidos, la jerarquía visual y la experiencia de navegación antes de pasar a código.",
-	},
-	{
-		code: "03",
-		title: "Desarrollo",
-		description:
-			"Construimos la interfaz y las funcionalidades acordadas, cuidando la velocidad de carga, la accesibilidad y la adaptación móvil.",
-	},
-	{
-		code: "04",
-		title: "Despliegue y Soporte",
-		description:
-			"Publicamos el proyecto con dominio y certificado SSL configurados, dejándolo operativo y listo para evolucionar.",
-	},
+const capabilities = [
+	{ icon: Building2, label: "Webs corporativas" },
+	{ icon: ShoppingCart, label: "Tiendas online" },
+	{ icon: Smartphone, label: "Apps y aplicaciones web" },
+	{ icon: Workflow, label: "Automatización de procesos" },
+	{ icon: Database, label: "Integración de sistemas y APIs" },
+	{ icon: ShieldCheck, label: "Consultoría tecnológica" },
 ];
 
 const faqs = [
 	{
-		q: "¿Trabajáis con autónomos y pequeñas empresas?",
-		a: "Sí. El Nivel 1 (Lanzamiento Esencial) está pensado específicamente para profesionales y negocios que necesitan una presencia web sólida, rápida y sin complejidad innecesaria.",
+		q: "¿Cómo es el proceso de trabajo?",
+		a: "Trabajamos en tres pasos claros: primero hablamos de tu negocio y objetivos, después diseñamos la solución técnica adecuada y finalmente desarrollamos y ponemos en marcha el proyecto con acompañamiento directo.",
 	},
 	{
-		q: "¿Por qué no hay precios cerrados en la web?",
-		a: "Cada proyecto tiene un alcance distinto. Trabajamos bajo presupuesto personalizado tras un diagnóstico breve para no cobrar de más ni recortar en calidad técnica.",
+		q: "¿Cuál es el presupuesto?",
+		a: "Nos adaptamos a tu presupuesto para que el precio no sea un problema. Tras un diagnóstico breve, preparamos una propuesta personalizada ajustada al alcance real de tu proyecto.",
 	},
 	{
-		q: "¿Qué diferencia hay entre J.Barranco y las demás demos?",
-		a: "J.Barranco es un proyecto real en producción para un cliente real (tanto su web comercial como su ERP de gestión). Los otros nueve proyectos son demostraciones técnicas con datos simulados para mostrar nuestro criterio visual y técnico por sector.",
+		q: "¿Cuánto tardáis en entregar un proyecto?",
+		a: "Para proyectos web ofrecemos una demo personalizada en 48 horas. El plazo de entrega final depende del alcance acordado, con hitos claros desde el primer día.",
+	},
+	{
+		q: "¿Trabajáis de forma remota?",
+		a: "Sí, colaboramos de forma directa, remota y online con autónomos y pymes de toda España.",
+	},
+	{
+		q: "¿Qué tipo de soporte ofrecéis?",
+		a: "Ofrecemos acompañamiento completo en la puesta en marcha, configuración de dominio y certificado SSL, y soporte técnico continuo según las necesidades de evolución del proyecto.",
 	},
 ];
 
-function KineticMarquee() {
+export function HomeProcessSections() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
-	const baseX = useMotionValue(0);
-	const { scrollY } = useScroll();
-	const scrollVelocity = useVelocity(scrollY);
-	const smoothVelocity = useSpring(scrollVelocity, {
-		damping: 50,
-		stiffness: 380,
-	});
-	const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 4], {
-		clamp: false,
-	});
-	const x = useTransform(baseX, (v) => `${(((v % 50) + 50) % 50) - 50}%`);
-
-	useAnimationFrame((_, delta) => {
-		if (prefersReducedMotion) return;
-		const moveBy = -2.2 * (delta / 1000) * (1 + Math.abs(velocityFactor.get()));
-		baseX.set(baseX.get() + moveBy);
-	});
-
-	const items =
-		"DISEÑO WEB A MEDIDA · LANDING PAGES · APLICACIONES Y GESTIÓN · SEO LOCAL · VELOCIDAD Y RENDIMIENTO · DISEÑO RESPONSIVE · TRATO DIRECTO · ";
 
 	return (
-		<div className="overflow-hidden border-y border-[#E2DFD7] bg-[#09090B] py-4 text-[#F7F6F3]">
-			<motion.div
-				style={{ x }}
-				className="flex w-max whitespace-nowrap font-tech text-xs font-medium uppercase tracking-widest"
-			>
-				<span className="pr-4">{items}</span>
-				<span className="pr-4">{items}</span>
-				<span className="pr-4">{items}</span>
-				<span className="pr-4">{items}</span>
-			</motion.div>
-		</div>
+		<section
+			id="proceso"
+			className="border-b border-[#E5DEC9] bg-[#F7F2E9] py-8 text-[#07182D] md:py-10"
+		>
+			<div className="container-custom">
+				<motion.h2
+					initial={false}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: 0.3 }}
+					className="text-center text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]"
+				>
+					Un <span className="text-[#E50924]">proceso claro</span>, de principio
+					a fin
+				</motion.h2>
+
+				<div className="mt-7 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+					{processSteps.map((step, index) => (
+						<div key={step.num} className="contents">
+							<motion.div
+								initial={false}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true, amount: 0.2 }}
+								transition={{ duration: 0.4, delay: index * 0.08 }}
+								className="flex items-start gap-4"
+							>
+								<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E50924]/15 font-tech text-base font-bold text-[#E50924]">
+									{step.num}
+								</span>
+								<div>
+									<h3 className="text-base font-bold text-[#07182D]">
+										{step.title}
+									</h3>
+									<p className="mt-1 text-sm leading-relaxed text-[#5C5B57]">
+										{step.description}
+									</p>
+								</div>
+							</motion.div>
+							{index < processSteps.length - 1 && (
+								<ChevronRight
+									className="hidden h-5 w-5 text-[#07182D]/35 md:block"
+									aria-hidden="true"
+								/>
+							)}
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 }
 
@@ -137,159 +144,50 @@ export function HomeOfferSections() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
 
 	return (
-		<>
-			<KineticMarquee />
-			<section
-				id="servicio"
-				className="overflow-hidden border-b border-[#E2DFD7] bg-[#F7F6F3] py-20 text-[#111111] md:py-28"
-			>
-				<div className="container-custom">
-					<motion.div
-						initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, amount: 0.3 }}
-						transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-						className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-6"
-					>
-						<div>
-							<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
-								02 / SERVICIOS
-							</p>
-							<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-tight">
-								Dos pilares técnicos, un mismo estándar.
-							</h2>
-						</div>
-						<span className="font-tech text-[11px] uppercase tracking-widest text-[#5C5B57]">
-							ALCANCE MODULAR
-						</span>
-					</motion.div>
-
-					<div className="divide-y divide-[#E2DFD7] border-b border-[#E2DFD7]">
-						{pillars.map((pillar, idx) => (
-							<motion.div
-								key={pillar.code}
-								initial={prefersReducedMotion ? false : { opacity: 0, x: -24 }}
-								whileInView={{ opacity: 1, x: 0 }}
-								viewport={{ once: true, amount: 0.25 }}
-								transition={{
-									duration: 0.55,
-									delay: idx * 0.1,
-									ease: [0.22, 1, 0.36, 1],
-								}}
-								className="group grid gap-6 py-10 transition-colors duration-300 hover:bg-[#EFECE6]/70 lg:grid-cols-12 lg:items-start lg:px-5"
-							>
-								<div className="transition-transform duration-300 group-hover:translate-x-2 lg:col-span-5">
-									<span className="font-tech mb-2 block text-xs font-semibold text-[#0077CC]">
-										<span>{pillar.code}</span> <span>/</span>{" "}
-										<span>{pillar.title.toUpperCase()}</span>
-									</span>
-									<h3 className="text-xl font-semibold leading-snug text-[#111111] md:text-2xl">
-										{pillar.headline}
-									</h3>
-								</div>
-								<div className="space-y-3 lg:col-span-5">
-									<p className="text-base leading-relaxed text-[#5C5B57]">
-										{pillar.description}
-									</p>
-									<p className="font-tech text-xs text-[#111111]">
-										{pillar.includes}
-									</p>
-								</div>
-								<div className="lg:col-span-2 lg:flex lg:justify-end">
-									<a
-										href="#contacto"
-										className="group/link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#111111] underline decoration-[#E2DFD7] underline-offset-4 transition-colors hover:text-[#0077CC] hover:decoration-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077CC]"
-									>
-										<span>{pillar.cta}</span>
-										<ArrowUpRight
-											className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-											strokeWidth={1.5}
-											aria-hidden="true"
-										/>
-									</a>
-								</div>
-							</motion.div>
-						))}
-					</div>
-				</div>
-			</section>
-		</>
-	);
-}
-
-export function HomeProcessSections() {
-	const prefersReducedMotion = useReducedMotion() ?? false;
-	const processRef = useRef<HTMLElement>(null);
-	const { scrollYProgress } = useScroll({
-		target: processRef,
-		offset: ["start end", "center center"],
-	});
-	const lineScale = useTransform(
-		scrollYProgress,
-		[0.05, 0.9],
-		prefersReducedMotion ? [1, 1] : [0, 1],
-	);
-
-	return (
 		<section
-			ref={processRef}
-			id="proceso"
-			className="border-b border-[#E2DFD7] bg-white py-20 text-[#111111] md:py-28"
+			id="servicio"
+			className="border-b border-[#E5DEC9] bg-[#F7F2E9] py-8 text-[#07182D] md:py-10"
 		>
 			<div className="container-custom">
-				<motion.div
-					initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: 0.3 }}
-					transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-					className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-6"
-				>
-					<div>
-						<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
-							04 / METODOLOGÍA
-						</p>
-						<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-tight">
-							Cuatro etapas claras, sin fricción.
-						</h2>
-					</div>
-				</motion.div>
-
-				<div className="mb-10 h-0.5 w-full overflow-hidden bg-[#E2DFD7]">
-					<motion.div
-						style={{ scaleX: lineScale }}
-						className="h-full w-full origin-left bg-[#0077CC]"
-						aria-hidden="true"
-					/>
-				</div>
-
-				<div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-					{steps.map((step, idx) => (
-						<motion.div
-							key={step.code}
-							initial={
-								prefersReducedMotion
-									? false
-									: { opacity: 0, y: 32, scale: 0.96 }
-							}
-							whileInView={{ opacity: 1, y: 0, scale: 1 }}
-							viewport={{ once: true, amount: 0.25 }}
-							transition={{
-								duration: 0.52,
-								delay: idx * 0.1,
-								ease: [0.22, 1, 0.36, 1],
-							}}
-							className="border-t-2 border-[#111111] pt-5 transition-colors hover:border-[#0077CC]"
+				<div className="grid gap-6 md:grid-cols-3">
+					{serviceCards.map((card, index) => (
+						<motion.article
+							key={card.title}
+							initial={false}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, amount: 0.2 }}
+							transition={{ duration: 0.45, delay: index * 0.08 }}
+							className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#07182D] text-[#F7F2E9] shadow-lg transition-transform duration-300 hover:-translate-y-1"
 						>
-							<span className="font-tech block text-xs font-semibold text-[#0077CC]">
-								<span>{step.code}</span> <span>/</span>
-							</span>
-							<h3 className="mt-2 text-lg font-semibold text-[#111111]">
-								{step.title}
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-[#5C5B57]">
-								{step.description}
-							</p>
-						</motion.div>
+							<div className="aspect-16/10 w-full overflow-hidden bg-[#0B2340]">
+								<img
+									src={card.image}
+									alt={card.alt}
+									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div className="flex flex-1 flex-col justify-between p-6">
+								<div>
+									<h3 className="border-l-2 border-[#E50924] pl-3 text-lg font-bold leading-snug text-white">
+										{card.title}
+									</h3>
+									<p className="mt-3 text-sm leading-relaxed text-white/75">
+										{card.description}
+									</p>
+								</div>
+								<div className="mt-5">
+									<a
+										href="#contacto"
+										className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FFC629] transition-colors hover:text-white"
+									>
+										<span>Saber más</span>
+										<ArrowRight className="h-4 w-4" aria-hidden="true" />
+									</a>
+								</div>
+							</div>
+						</motion.article>
 					))}
 				</div>
 			</div>
@@ -298,173 +196,86 @@ export function HomeProcessSections() {
 }
 
 export function HomePricingSection() {
-	const prefersReducedMotion = useReducedMotion() ?? false;
-
 	return (
 		<section
 			id="tarifas"
-			className="border-b border-[#E2DFD7] bg-[#F7F6F3] py-20 text-[#111111] md:py-28"
+			className="relative flex items-center overflow-hidden border-b border-white/10 bg-[#07182D] py-10 text-[#F7F2E9] md:py-12"
 		>
-			<div className="container-custom">
-				<motion.header
-					initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: 0.3 }}
-					transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-					className="mb-14 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-6"
-				>
-					<div>
-						<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
-							05 / TARIFAS Y ALCANCE MODULAR
-						</p>
-						<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111111]">
-							Dos niveles claros, mismo rigor técnico.
+			<img
+				src="/assets/redesign/tarifas-bg.webp"
+				alt=""
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+				loading="lazy"
+				decoding="async"
+			/>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[#07182D]/55"
+			/>
+
+			<div className="container-custom relative z-10">
+				<div className="grid items-center gap-8 lg:grid-cols-12">
+					<div className="hidden lg:col-span-3 lg:block" aria-hidden="true" />
+
+					<div className="text-center lg:col-span-6">
+						<h2 className="text-[clamp(1.35rem,2.2vw,1.95rem)] font-bold leading-snug text-white">
+							<span className="block">
+								Nos adaptamos a tu{" "}
+								<span className="text-[#FFC629]">presupuesto</span>
+							</span>{" "}
+							<span className="block">
+								para que el precio no sea un problema
+							</span>
 						</h2>
-						<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#5C5B57]">
-							Trabajamos en remoto bajo presupuesto personalizado tras un
-							diagnóstico breve, adaptando el alcance a lo que tu negocio
-							necesita realmente.
+						<p className="mt-2 text-sm text-white/85">
+							Demo personalizada en 48 h solo para proyectos web.
 						</p>
 					</div>
-					<span className="font-tech text-[11px] uppercase tracking-widest text-[#5C5B57]">
-						PRESUPUESTO A MEDIDA
-					</span>
-				</motion.header>
 
-				<div className="grid gap-10 lg:grid-cols-12">
-					<section
-						className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-8 sm:p-10 lg:col-span-6"
-						aria-labelledby="nivel-1-title"
-					>
-						<div>
-							<div className="flex items-baseline justify-between gap-4 border-b border-[#E2DFD7] pb-6">
-								<div>
-									<span className="font-tech text-xs font-semibold uppercase tracking-widest text-[#0077CC]">
-										NIVEL 1 · LANZAMIENTO ESENCIAL
-									</span>
-									<h3
-										id="nivel-1-title"
-										className="mt-2 text-2xl font-semibold text-[#111111]"
-									>
-										Presencia profesional rápida
-									</h3>
+					<div className="flex justify-center lg:col-span-3 lg:justify-end lg:border-l lg:border-[#FFC629]/70 lg:pl-8">
+						<a
+							href="#contacto"
+							className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#E50924] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+						>
+							<span>Cuéntame qué necesitas</span>
+							<ArrowRight className="h-4 w-4" aria-hidden="true" />
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+}
+
+export function HomeCapabilitiesSection() {
+	return (
+		<section
+			id="capacidades"
+			className="border-b border-[#E5DEC9] bg-[#F7F2E9] py-8 text-[#07182D] md:py-10"
+		>
+			<div className="container-custom">
+				<h2 className="text-center text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold tracking-tight text-[#07182D]">
+					¿Qué <span className="text-[#E50924]">más</span> puedo hacer por ti?
+				</h2>
+
+				<div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[#07182D]/15">
+					{capabilities.map((cap) => {
+						const Icon = cap.icon ?? Cpu;
+						return (
+							<div
+								key={cap.label}
+								className="flex flex-col items-center px-4 text-center"
+							>
+								<div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#07182D]/10 bg-white text-[#07182D] shadow-sm">
+									<Icon className="h-5 w-5" aria-hidden="true" />
 								</div>
-								<a
-									href="#contacto"
-									className="font-tech shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-widest text-[#111111] underline decoration-[#E2DFD7] underline-offset-4 transition-colors hover:text-[#0077CC] hover:decoration-[#0077CC]"
-								>
-									Consultar presupuesto
-								</a>
+								<p className="mt-3 text-sm font-semibold leading-snug text-[#07182D]">
+									{cap.label}
+								</p>
 							</div>
-
-							<p className="mt-5 text-sm leading-relaxed text-[#5C5B57]">
-								Pensado para autónomos, profesionales y pequeñas empresas que
-								necesitan una web clara, rápida y lista para captar contactos.
-							</p>
-
-							<ul className="mt-6 grid gap-3 border-t border-[#E2DFD7] pt-6 text-sm text-[#111111]">
-								{essentialInclusions.map((item) => (
-									<li key={item} className="flex items-start gap-3">
-										<Check
-											className="mt-0.5 h-4 w-4 shrink-0 text-[#0077CC]"
-											strokeWidth={1.75}
-											aria-hidden="true"
-										/>
-										<span>{item}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-
-						<div className="mt-8 flex flex-wrap gap-3 border-t border-[#E2DFD7] pt-6">
-							<Magnetic>
-								<a
-									href="#contacto"
-									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-								>
-									<span>Consultar presupuesto</span>
-									<ArrowUpRight
-										className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-										strokeWidth={1.5}
-										aria-hidden="true"
-									/>
-								</a>
-							</Magnetic>
-							<Magnetic>
-								<a
-									href="https://wa.me/34912622712?text=Hola%2C%20quiero%20consultar%20presupuesto%20para%20el%20Nivel%201%20Lanzamiento%20Esencial."
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#111111] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#F7F6F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-								>
-									<MessageCircle className="h-4 w-4" aria-hidden="true" />
-									<span>WhatsApp</span>
-								</a>
-							</Magnetic>
-						</div>
-					</section>
-
-					<section
-						className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#09090B] p-8 text-[#F7F6F3] sm:p-10 lg:col-span-6"
-						aria-labelledby="nivel-2-title"
-					>
-						<div>
-							<div className="flex items-baseline justify-between gap-4 border-b border-white/15 pb-6">
-								<div>
-									<span className="font-tech text-xs font-semibold uppercase tracking-widest text-[#0077CC]">
-										NIVEL 2 · SOLUCIONES A MEDIDA
-									</span>
-									<h3
-										id="nivel-2-title"
-										className="mt-2 text-2xl font-semibold text-[#F7F6F3]"
-									>
-										Plataformas y producto digital
-									</h3>
-								</div>
-								<a
-									href="#contacto"
-									className="font-tech shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-widest text-white/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#38BDF8] hover:decoration-[#38BDF8]"
-								>
-									Consultar presupuesto
-								</a>
-							</div>
-
-							<p className="mt-5 text-sm leading-relaxed text-white/75">
-								Para empresas y proyectos con necesidades específicas de diseño,
-								portales de gestión, aplicaciones interactivas o soluciones a
-								medida.
-							</p>
-
-							<ul className="mt-6 grid gap-3 border-t border-white/15 pt-6 text-sm text-[#F7F6F3]">
-								{customInclusions.map((item) => (
-									<li key={item} className="flex items-start gap-3">
-										<Check
-											className="mt-0.5 h-4 w-4 shrink-0 text-[#0077CC]"
-											strokeWidth={1.75}
-											aria-hidden="true"
-										/>
-										<span>{item}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-
-						<div className="mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6">
-							<Magnetic>
-								<a
-									href="#contacto"
-									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
-								>
-									<span>Solicitar diagnóstico</span>
-									<ArrowUpRight
-										className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-										strokeWidth={1.5}
-										aria-hidden="true"
-									/>
-								</a>
-							</Magnetic>
-						</div>
-					</section>
+						);
+					})}
 				</div>
 			</div>
 		</section>
@@ -472,55 +283,48 @@ export function HomePricingSection() {
 }
 
 export function HomeFaqSection() {
-	const prefersReducedMotion = useReducedMotion() ?? false;
-	const [openIndex, setOpenIndex] = useState<number | null>(0);
+	const [openIndex, setOpenIndex] = useState<number | null>(null);
 
 	return (
 		<section
 			id="preguntas"
-			className="border-b border-[#E2DFD7] bg-[#EFECE6] py-20 text-[#111111] md:py-24"
+			className="border-b border-[#E5DEC9] bg-[#F7F2E9] py-16 text-[#07182D] md:py-20"
 		>
-			<div className="container-custom">
-				<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
-					06 / PREGUNTAS FRECUENTES
-				</p>
-				<div className="mt-8 divide-y divide-[#E2DFD7] border-y border-[#E2DFD7]">
-					{faqs.map((item, idx) => {
+			<div className="container-custom max-w-4xl">
+				<h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]">
+					<span className="text-[#E50924]">Preguntas</span> frecuentes
+				</h2>
+
+				<div className="mt-8 divide-y divide-[#07182D]/15 border-y border-[#07182D]/15">
+					{faqs.map((faq, idx) => {
 						const isOpen = openIndex === idx;
 						return (
-							<div key={item.q} className="py-5">
+							<div key={faq.q}>
 								<button
 									type="button"
 									aria-expanded={isOpen}
 									onClick={() => setOpenIndex(isOpen ? null : idx)}
-									className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077CC]"
+									className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-[#07182D] transition-colors hover:text-[#E50924]"
 								>
-									<span className="text-base font-semibold text-[#111111] md:text-lg">
-										{item.q}
-									</span>
+									<span>{faq.q}</span>
 									<Plus
-										className={`h-5 w-5 shrink-0 text-[#0077CC] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
-										strokeWidth={1.75}
+										className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+											isOpen ? "rotate-45 text-[#E50924]" : "text-[#07182D]/60"
+										}`}
 										aria-hidden="true"
 									/>
 								</button>
 								<AnimatePresence initial={false}>
 									{isOpen && (
 										<motion.div
-											initial={
-												prefersReducedMotion ? false : { opacity: 0, height: 0 }
-											}
-											animate={{ opacity: 1, height: "auto" }}
-											exit={
-												prefersReducedMotion
-													? undefined
-													: { opacity: 0, height: 0 }
-											}
-											transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+											initial={{ height: 0, opacity: 0 }}
+											animate={{ height: "auto", opacity: 1 }}
+											exit={{ height: 0, opacity: 0 }}
+											transition={{ duration: 0.25 }}
 											className="overflow-hidden"
 										>
-											<p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#5C5B57] md:text-base">
-												{item.a}
+											<p className="pb-4 text-sm leading-relaxed text-[#5C5B57]">
+												{faq.a}
 											</p>
 										</motion.div>
 									)}

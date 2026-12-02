@@ -7,9 +7,7 @@ import { Footer } from "./Footer";
 const { navigate } = vi.hoisted(() => ({ navigate: vi.fn() }));
 
 vi.mock("react-router-dom", () => ({ useNavigate: () => navigate }));
-vi.mock("react-i18next", () => ({
-	useTranslation: () => ({ t: (key: string) => key }),
-}));
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 describe("Footer", () => {
 	beforeEach(() => {
@@ -25,36 +23,13 @@ describe("Footer", () => {
 	it("renders the brand, current year, social links and all navigation/resources", () => {
 		render(<Footer />);
 		expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-		expect(
-			screen.getByRole("img", { name: "ZeroCode DevOps" }),
-		).toBeInTheDocument();
-		expect(
-			screen.getByText(`© ${new Date().getFullYear()} ZeroCode DevOps`),
-		).toBeInTheDocument();
-		for (const label of [
-			"Estudio",
-			"Servicios",
-			"Proyectos",
-			"Metodología",
-			"Tarifas",
-			"FAQs",
-			"Contacto",
-			"Aviso legal",
-			"Privacidad",
-			"Cookies",
-		]) {
-			expect(
-				screen.getByRole("link", { name: new RegExp(label) }),
-			).toBeInTheDocument();
+		expect(screen.getByRole("img", { name: "ZeroCode DevOps" })).toBeInTheDocument();
+		expect(screen.getByText(`© ${new Date().getFullYear()} ZeroCode DevOps. Todos los derechos reservados.`)).toBeInTheDocument();
+		for (const label of ["Estudio", "Servicios", "Proyectos", "Metodología", "Tarifas", "FAQs", "Contacto", "Aviso legal", "Política de privacidad", "Política de cookies"]) {
+			expect(screen.getByRole("link", { name: new RegExp(label) })).toBeInTheDocument();
 		}
-		expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute(
-			"href",
-			"mailto:admin@zerocode-devops.com",
-		);
-		expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
-			"href",
-			"https://wa.me/34912622712",
-		);
+		expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:admin@zerocode-devops.com");
+		expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/34912622712");
 	});
 
 	it("scrolls to an existing section and navigates to the home page when it is missing", () => {
@@ -62,11 +37,7 @@ describe("Footer", () => {
 		section.id = "sobre-mi";
 		section.scrollIntoView = vi.fn();
 		document.body.append(section);
-		const query = vi
-			.spyOn(document, "querySelector")
-			.mockImplementation((selector) =>
-				selector === "#sobre-mi" ? section : null,
-			);
+		const query = vi.spyOn(document, "querySelector").mockImplementation((selector) => selector === "#sobre-mi" ? section : null);
 		render(<Footer />);
 		fireEvent.click(screen.getByRole("link", { name: /Estudio/ }));
 		expect(query).toHaveBeenCalledWith("#sobre-mi");
@@ -82,21 +53,11 @@ describe("Footer", () => {
 		render(<Footer />);
 		fireEvent.click(screen.getByRole("link", { name: "Aviso legal" }));
 		expect(navigate).toHaveBeenCalledWith("/aviso-legal");
-		expect(globalThis.scrollTo).toHaveBeenCalledWith({
-			top: 0,
-			behavior: "smooth",
-		});
+		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
 	});
 
-	it("returns to the top from the accessible scroll button and brand logo", () => {
+	it("returns to the top from the brand logo", () => {
 		render(<Footer />);
-		fireEvent.click(
-			screen.getByRole("button", { name: "footer.scrollButton" }),
-		);
-		expect(globalThis.scrollTo).toHaveBeenCalledWith({
-			top: 0,
-			behavior: "smooth",
-		});
 		fireEvent.click(screen.getByRole("link", { name: "ZeroCode DevOps" }));
 		expect(navigate).toHaveBeenCalledWith("/");
 	});

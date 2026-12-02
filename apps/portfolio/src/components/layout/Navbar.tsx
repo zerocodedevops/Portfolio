@@ -13,10 +13,10 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-	{ code: "01", label: "Estudio", href: "#sobre-mi" },
-	{ code: "02", label: "Metodología", href: "#proceso" },
-	{ code: "03", label: "Servicios", href: "#servicio" },
-	{ code: "04", label: "Tarifas", href: "#tarifas" },
+	{ code: "01", label: "Metodología", href: "#proceso" },
+	{ code: "02", label: "Servicios", href: "#servicio" },
+	{ code: "03", label: "Tarifas", href: "#tarifas" },
+	{ code: "04", label: "Estudio", href: "#sobre-mi" },
 	{ code: "05", label: "Proyectos", href: "#projects" },
 	{ code: "06", label: "FAQs", href: "#preguntas" },
 	{ code: "07", label: "Contacto", href: "#contacto" },
@@ -39,6 +39,15 @@ export function Navbar() {
 		globalThis.addEventListener("scroll", handleScroll, { passive: true });
 		return () => globalThis.removeEventListener("scroll", handleScroll);
 	}, []);
+
+	useEffect(() => {
+		if (!isMenuOpen) return;
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setIsMenuOpen(false);
+		};
+		globalThis.addEventListener("keydown", onKeyDown);
+		return () => globalThis.removeEventListener("keydown", onKeyDown);
+	}, [isMenuOpen]);
 
 	const handleNavClick = (href: string) => {
 		setIsMenuOpen(false);
@@ -72,14 +81,14 @@ export function Navbar() {
 			className={cn(
 				"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
 				isScrolled
-					? "border-white/15 bg-[#09090B]/95 backdrop-blur-md"
-					: "border-white/10 bg-[#09090B]/90 backdrop-blur-sm",
+					? "border-[#FFC629]/25 bg-[#07182D]/95 backdrop-blur-md"
+					: "border-white/10 bg-[#07182D]/90 backdrop-blur-sm",
 			)}
 		>
 			{!prefersReducedMotion && (
 				<motion.div
 					style={{ scaleX }}
-					className="fixed left-0 right-0 top-0 z-50 h-0.5 origin-left bg-[#0077CC]"
+					className="fixed left-0 right-0 top-0 z-50 h-0.5 origin-left bg-linear-to-r from-[#E50924] via-[#FFC629] to-[#E50924]"
 					aria-hidden="true"
 				/>
 			)}
@@ -111,13 +120,13 @@ export function Navbar() {
 							<a
 								key={link.href}
 								href={link.href}
-								className="group inline-flex items-baseline gap-1.5 rounded-sm py-1.5 text-sm font-medium text-[#F7F6F3]/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077CC]"
+								className="group inline-flex items-baseline gap-1.5 rounded-sm py-1.5 text-sm font-medium text-[#F7F2E9]/85 transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629]"
 								onClick={(event) => {
 									event.preventDefault();
 									handleNavClick(link.href);
 								}}
 							>
-								<span className="font-tech text-[10px] text-[#0077CC]">
+								<span className="font-tech text-[10px] text-[#FFC629]">
 									{link.code}
 								</span>
 								<span>{link.label}</span>
@@ -129,12 +138,12 @@ export function Navbar() {
 						<Magnetic>
 							<button
 								type="button"
-								className="group hidden min-h-11 items-center gap-2.5 rounded-full bg-[#F7F6F3] px-5 text-xs font-medium uppercase tracking-widest text-[#111111] transition-colors duration-300 hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] active:scale-[0.98] sm:inline-flex"
+								className="group hidden min-h-11 items-center gap-2.5 rounded-full bg-[#E50924] px-5 text-xs font-medium uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] active:scale-[0.98] sm:inline-flex"
 								onClick={() => handleNavClick("#contacto")}
 							>
-								<span>Solicitar propuesta</span>
+								<span>Pedir presupuesto</span>
 								<span
-									className="h-1.5 w-1.5 rounded-full bg-[#0077CC] transition-colors group-hover:bg-white"
+									className="h-1.5 w-1.5 rounded-full bg-[#FFC629] transition-colors group-hover:bg-[#07182D]"
 									aria-hidden="true"
 								/>
 							</button>
@@ -142,15 +151,15 @@ export function Navbar() {
 
 						<button
 							type="button"
-							className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/25 bg-[#141418] px-4 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC] active:scale-[0.98] xl:hidden"
+							className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/25 bg-[#0B2340] px-4 text-xs font-medium uppercase tracking-widest text-[#F7F2E9] transition-colors hover:border-[#FFC629] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] active:scale-[0.98] xl:hidden"
 							onClick={() => setIsMenuOpen(!isMenuOpen)}
 							aria-expanded={isMenuOpen}
 							aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
 						>
 							<span>{isMenuOpen ? "Cerrar" : "Menú"}</span>
 							<span className="flex items-center gap-1" aria-hidden="true">
-								<span className="h-1 w-1 rounded-full bg-[#F7F6F3]" />
-								<span className="h-1 w-1 rounded-full bg-[#0077CC]" />
+								<span className="h-1 w-1 rounded-full bg-[#F7F2E9]" />
+								<span className="h-1 w-1 rounded-full bg-[#FFC629]" />
 							</span>
 						</button>
 					</div>
@@ -182,14 +191,14 @@ export function Navbar() {
 									<a
 										key={link.href}
 										href={link.href}
-										className="group flex min-h-14 items-center justify-between border-b border-[#E2DFD7] text-lg font-medium text-[#111111] transition-colors hover:text-[#0077CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+										className="group flex min-h-14 items-center justify-between border-b border-[#E2DFD7] text-lg font-medium text-[#07182D] transition-colors hover:text-[#E50924] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 										onClick={(event) => {
 											event.preventDefault();
 											handleNavClick(link.href);
 										}}
 									>
 										<span>{link.label}</span>
-										<span className="font-tech text-xs text-[#5C5B57] transition-colors group-hover:text-[#0077CC]">
+										<span className="font-tech text-xs text-[#5C5B57] transition-colors group-hover:text-[#E50924]">
 											<span>{link.code}</span> <span>/</span>
 										</span>
 									</a>

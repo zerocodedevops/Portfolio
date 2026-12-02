@@ -22,7 +22,7 @@
   },
   "scripts": {
     "dev": "turbo run dev",
-    "dev:portfolio": "turbo run dev --filter=portfolio-app",
+    "dev:portfolio": "npm run dev --workspace=portfolio-app",
     "build": "npm run build:all && npm run copy:all && node scripts/sync-csp-inline-script-hashes.mjs firebase.json dist && node scripts/sync-csp-inline-script-hashes.mjs apps/zero-chaos/firebase.json apps/zero-chaos/build/client",
     "build:portfolio": "npm --prefix apps/portfolio run build && npm run copy:all && node scripts/sync-csp-inline-script-hashes.mjs firebase.json dist",
     "deploy": "npm run build:portfolio && firebase deploy --only hosting",

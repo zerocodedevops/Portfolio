@@ -2,10 +2,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout/Layout";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { Hero } from "@/components/sections/Hero";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ScrollJourneyOverlay } from "@/components/ui/ScrollJourneyOverlay";
 import {
+	HomeCapabilitiesSection,
 	HomeFaqSection,
 	HomeOfferSections,
 	HomePricingSection,
@@ -108,6 +110,8 @@ export default function Home() {
 				<HomeProcessSections />
 				<HomeOfferSections />
 				<HomePricingSection />
+				<HomeCapabilitiesSection />
+				<AboutSection />
 				<HomeProjectGallery />
 				<HomeFaqSection />
 				<Suspense fallback={null}>

@@ -163,22 +163,26 @@ export function Contact() {
 	};
 
 	const inputClass =
-		"w-full rounded-xl border border-[#E2DFD7] bg-[#F7F6F3] px-4 py-3.5 text-[#111111] placeholder:text-[#5C5B57]/70 transition-colors focus:border-[#0077CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0077CC]/20";
+		"w-full rounded-xl border border-white/15 bg-[#07182D] px-4 py-3.5 text-white placeholder:text-white/45 transition-colors focus:border-[#FFC629] focus:bg-[#0B2340] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/25";
 
 	return (
 		<section
 			id="contacto"
-			className="relative isolate overflow-hidden border-b border-[#E2DFD7] bg-[#F7F6F3] py-20 text-[#111111] sm:py-28"
+			className="relative isolate overflow-hidden border-b border-white/10 bg-[#07182D] py-20 text-[#F7F2E9] sm:py-24"
 		>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_30%,rgba(229,9,36,0.18),transparent_48%),radial-gradient(circle_at_85%_75%,rgba(255,198,41,0.12),transparent_45%)]"
+			/>
 			<div className="container-custom relative z-10">
-				<div className="mb-12 border-b border-[#E2DFD7] pb-6">
-					<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#0077CC]">
+				<div className="mb-12 border-b border-white/15 pb-6">
+					<p className="font-tech mb-3 text-xs font-medium uppercase tracking-widest text-[#FFC629]">
 						07 / CONTACTO
 					</p>
-					<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111111]">
-						Hablemos de tu proyecto.
+					<h2 className="text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-white">
+						Cuéntame <span className="text-[#FFC629]">qué necesitas</span>
 					</h2>
-					<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#5C5B57]">
+					<p className="mt-4 max-w-[58ch] text-base leading-relaxed text-white/80">
 						Tanto si necesitas lanzar la web de tu negocio como si buscas
 						desarrollar una aplicación a medida, cuéntame qué necesitas.
 					</p>
@@ -187,23 +191,21 @@ export function Contact() {
 				<div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
 					<motion.div
 						variants={slideInLeft}
-						initial="hidden"
-						whileInView="visible"
-						viewport={{ once: true }}
+						initial={false}
 						className="h-full"
 					>
 						<form
 							onSubmit={handleSubmit(onSubmit)}
-							className="h-full rounded-2xl border border-[#E2DFD7] bg-white p-6 sm:p-8"
+							className="h-full rounded-2xl border border-white/15 bg-[#0B2340] p-6 sm:p-8"
 						>
-							<div className="mb-6 border-b border-[#E2DFD7] pb-5">
-								<p className="font-tech mb-2 text-[11px] font-medium uppercase tracking-widest text-[#0077CC]">
+							<div className="mb-6 border-b border-white/15 pb-5">
+								<p className="font-tech mb-2 text-[11px] font-medium uppercase tracking-widest text-[#FFC629]">
 									SOLICITAR PROPUESTA
 								</p>
-								<h3 className="text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+								<h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
 									Cuéntame qué tienes en mente
 								</h3>
-								<p className="mt-2 text-sm leading-6 text-[#5C5B57]">
+								<p className="mt-2 text-sm leading-6 text-white/75">
 									Respuesta directa sin compromiso. Tus datos se utilizan
 									únicamente para atender tu solicitud.
 								</p>
@@ -349,11 +351,31 @@ export function Contact() {
 									/>
 								) : !captchaSiteKey ? (
 									<div
-										className="space-y-1 rounded-xl border border-[#0077CC]/30 bg-[#EFECE6] p-3 text-sm text-[#111111]"
+										className="space-y-3 rounded-xl border border-[#FFC629]/45 bg-[#07182D] p-4 text-sm text-[#F7F2E9]"
 										role="status"
 									>
-										<p>La protección antispam aún no está configurada.</p>
-										<p>Puedes contactar por correo o WhatsApp.</p>
+										<p className="font-semibold text-[#FFC629]">
+											El envío del formulario está pendiente de configurar la protección antispam.
+										</p>
+										<p className="text-white/80">
+											Mientras tanto, puedes escribirme directamente:
+										</p>
+										<div className="flex flex-wrap gap-3">
+											<a
+												href="mailto:admin@zerocode-devops.com"
+												className="font-semibold text-white underline decoration-[#FFC629] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+											>
+												Correo electrónico
+											</a>
+											<a
+												href="https://wa.me/34912622712"
+												target="_blank"
+												rel="noopener noreferrer"
+												className="font-semibold text-white underline decoration-[#E50924] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+											>
+												WhatsApp
+											</a>
+										</div>
 									</div>
 								) : (
 									<p className="text-xs text-[#5C5B57]">
@@ -371,7 +393,9 @@ export function Contact() {
 										<span>
 											{status === "loading"
 												? t("contact.form.sending")
-												: "Enviar consulta"}
+												: captchaSiteKey
+													? "Enviar consulta"
+													: "Formulario no disponible"}
 										</span>
 										<Send className="h-4 w-4" aria-hidden="true" />
 									</button>
@@ -437,9 +461,7 @@ export function Contact() {
 
 					<motion.div
 						variants={slideInRight}
-						initial="hidden"
-						whileInView="visible"
-						viewport={{ once: true }}
+						initial={false}
 						className="self-start lg:sticky lg:top-24"
 					>
 						<div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 text-[#F7F6F3] sm:p-8">
