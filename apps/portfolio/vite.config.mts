@@ -66,6 +66,7 @@ export default defineConfig({
     },
   },
   resolve: {
+    dedupe: ['react-router', 'react-router-dom'],
     alias: {
       '@': path.resolve(dirname, './src'),
       '@zerovanity': path.resolve(dirname, '../zerovanity/src'),
