@@ -25,6 +25,7 @@ const LusionFluidCanvas = lazy(() =>
 );
 
 export default function Home() {
+	const classicAppearance = import.meta.env.VITE_ZERO_APPEARANCE === "classic";
 	const { hash } = useLocation();
 
 	useEffect(() => {
@@ -100,11 +101,13 @@ export default function Home() {
 					],
 				}}
 			/>
-			<CustomCursor />
+			{!classicAppearance && <CustomCursor />}
 			<ScrollJourneyOverlay />
-			<Suspense fallback={null}>
-				<LusionFluidCanvas />
-			</Suspense>
+			{!classicAppearance && (
+				<Suspense fallback={null}>
+					<LusionFluidCanvas />
+				</Suspense>
+			)}
 			<main>
 				<Hero />
 				<HomeProcessSections />

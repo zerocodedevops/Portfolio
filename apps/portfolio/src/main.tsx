@@ -10,6 +10,10 @@ import { CookieConsent } from './components/CookieConsent';
 import './i18n/config';
 import { z } from 'zod';
 
+// Appearance is a build option; routing and service configuration are shared.
+document.documentElement.dataset.zeroAppearance =
+  import.meta.env.VITE_ZERO_APPEARANCE === 'classic' ? 'classic' : 'patriota';
+
 // Keep Zod validation compatible with the site's strict CSP, which forbids eval.
 z.config({ jitless: true });
 
