@@ -515,3 +515,27 @@
     background-position: 0% center;
   }
 }
+
+
+/* main's classic accents; no changes to apps, forms, or routes. */
+@layer base {
+  html[data-zero-appearance="classic"] {
+    scrollbar-color: auto;
+  }
+
+  html[data-zero-appearance="classic"] ::-webkit-scrollbar-thumb,
+  html[data-zero-appearance="classic"].light ::-webkit-scrollbar-thumb {
+    @apply bg-primary-600;
+    background-image: none;
+  }
+
+  html[data-zero-appearance="classic"] ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500;
+  }
+}
+
+html[data-zero-appearance="classic"] [data-cube-face="1"] { --zero-cube-face: #07182D; }
+html[data-zero-appearance="classic"] [data-cube-face="2"],
+html[data-zero-appearance="classic"] [data-cube-face="4"] { --zero-cube-face: #FFC629; }
+html[data-zero-appearance="classic"] [data-cube-face="3"] { --zero-cube-face: #E50924; }
+html[data-zero-appearance="classic"] [data-cube-face="5"] { --zero-cube-face: #9E0B17; }

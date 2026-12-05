@@ -83,27 +83,33 @@ export function ScrollJourneyOverlay() {
 					>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-white/55 shadow-[0_0_18px_rgba(229,9,36,0.68)]"
-							style={{ transform: "translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="0"
+							style={{ transform: "translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-white/25"
-							style={{ transform: "rotateY(180deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="1"
+							style={{ transform: "rotateY(180deg) translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-white/20"
-							style={{ transform: "rotateY(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="2"
+							style={{ transform: "rotateY(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-black/20"
-							style={{ transform: "rotateY(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="3"
+							style={{ transform: "rotateY(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-white/45"
-							style={{ transform: "rotateX(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="4"
+							style={{ transform: "rotateX(90deg) translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 						<span
 							className="absolute inset-0 rounded-[3px] border border-black/30"
-							style={{ transform: "rotateX(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", backgroundImage: spanishFlagBackground }}
+							data-cube-face="5"
+							style={{ transform: "rotateX(-90deg) translateZ(8.5px)", backfaceVisibility: "hidden", background: `var(--zero-cube-face, ${spanishFlagBackground})` }}
 						/>
 					</motion.span>
 				</motion.div>

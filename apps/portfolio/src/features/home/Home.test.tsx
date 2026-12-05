@@ -37,6 +37,7 @@ describe("Home", () => {
 	afterEach(() => {
 		cleanup();
 		vi.restoreAllMocks();
+		vi.unstubAllEnvs();
 		vi.useRealTimers();
 	});
 
@@ -50,6 +51,16 @@ describe("Home", () => {
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-business", "ZeroCode DevOps - Diseño Web Autónomos y Pymes");
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-phone", "+34912622712");
 		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+	});
+
+	it("changes appearance without removing the current gallery or contact form", async () => {
+		vi.stubEnv("VITE_ZERO_APPEARANCE", "classic");
+		render(<Home />);
+		expect(await screen.findByTestId("projects")).toBeInTheDocument();
+		expect(await screen.findByTestId("contact")).toBeInTheDocument();
+		expect(screen.getByTestId("journey-overlay")).toBeInTheDocument();
+		expect(screen.queryByTestId("custom-cursor")).not.toBeInTheDocument();
+		expect(screen.queryByTestId("fluid-canvas")).not.toBeInTheDocument();
 	});
 
 	it("scrolls to a target after a hash navigation delay", () => {
