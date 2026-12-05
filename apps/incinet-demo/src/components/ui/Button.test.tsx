@@ -11,7 +11,7 @@ describe("Button", () => {
   it("aplica variante primary por defecto", () => {
     render(<Button>Texto</Button>);
     const btn = screen.getByRole("button");
-    expect(btn.className).toContain("bg-[#3B82C4]");
+    expect(btn.className).toContain("bg-[#2563A8]");
   });
 
   it("aplica variante danger correctamente", () => {

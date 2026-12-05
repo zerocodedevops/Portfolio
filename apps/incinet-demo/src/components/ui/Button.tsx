@@ -8,7 +8,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const variantStyles = {
-  primary: 'bg-[#3B82C4] hover:bg-[#4A95D8] text-white',
+  primary: 'bg-[#2563A8] hover:bg-[#1D4ED8] text-white',
   secondary: 'bg-[#252830] hover:bg-[#2A2D35] text-[#E4E6EB]',
   danger: 'bg-[#DC4C3E]/20 hover:bg-[#DC4C3E]/30 text-[#DC4C3E]',
   ghost: 'bg-transparent hover:bg-[#252830] text-[#8B8FA8] hover:text-[#E4E6EB]',

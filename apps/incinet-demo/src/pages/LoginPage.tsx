@@ -96,7 +96,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-gray-400 hover:text-white focus:outline-none transition-colors cursor-pointer p-0.5"
+                  className="min-h-6 min-w-6 p-1 text-gray-400 hover:text-white focus:outline-none transition-colors cursor-pointer"
                   title={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
                   aria-label={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
                 >

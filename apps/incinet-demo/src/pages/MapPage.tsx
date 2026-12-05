@@ -59,14 +59,11 @@ export function MapPage() {
       center: [40.4168, -3.7038], // Madrid por defecto
       zoom: 11,
       zoomControl: false,
+      attributionControl: false,
     });
 
-    L.control.zoom({ position: 'topright' }).addTo(map);
-
-    map.attributionControl.setPrefix(false);
     const tiles = L.tileLayer('https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg', {
       maxZoom: 19,
-      attribution: 'Mapa Base de España · <a href="https://www.ign.es/">IGN</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
     });
     tiles.on('load', () => {
       setTileError(!tiles.getContainer()?.querySelector('.leaflet-tile-loaded'));
@@ -111,28 +108,14 @@ export function MapPage() {
 
       const color = hasCritical ? '#DC4C3E' : hasWarning ? '#E5A83B' : '#4C9A6A';
 
+      const pin = document.createElement('span');
+      pin.className = 'flex size-7 items-center justify-center rounded-full border-[3px] border-[#1E2126] text-[11px] font-bold text-white';
+      pin.style.backgroundColor = color;
+      pin.style.boxShadow = `0 4px 14px ${color}80`;
+      pin.textContent = incs.length > 0 ? String(incs.length) : '✓';
       const customIcon = L.divIcon({
         className: 'custom-map-pin',
-        html: `
-          <div style="
-            background-color: ${color};
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 3px solid #1E2126;
-            box-shadow: 0 4px 14px ${color}80;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-          ">
-            ${incs.length > 0 ? incs.length : '✓'}
-          </div>
-        `,
+        html: pin,
         iconSize: [28, 28],
         iconAnchor: [14, 14],
       });
@@ -191,6 +174,14 @@ export function MapPage() {
         {/* Mapa GPS Interactivo */}
         <div className="lg:col-span-2 bg-[#1E2126] border border-[#2A2D35] rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
           <div ref={mapContainerRef} role="region" aria-label="Mapa de inmuebles" className="w-full h-full min-h-[500px] z-10 !bg-[#232936] [background-image:linear-gradient(to_right,#343c4a_1px,transparent_1px),linear-gradient(to_bottom,#343c4a_1px,transparent_1px)] [background-size:36px_36px]" />
+
+          <div className="absolute right-3 top-3 z-20 flex flex-col divide-y divide-slate-300 rounded border border-slate-300 bg-white text-black shadow">
+            <button type="button" aria-label="Acercar mapa" onClick={() => mapInstanceRef.current?.zoomIn()} className="size-8 text-lg font-bold">+</button>
+            <button type="button" aria-label="Alejar mapa" onClick={() => mapInstanceRef.current?.zoomOut()} className="size-8 text-lg font-bold">−</button>
+          </div>
+          <p className="absolute bottom-0 right-0 z-20 bg-white/90 px-1.5 text-[10px] text-slate-800">
+            Mapa Base de España · © <a href="https://www.scne.es/" className="underline">CC BY 4.0 scne.es</a>
+          </p>
 
           {tileError && (
             <p role="status" className="absolute left-4 right-16 top-4 z-20 rounded-lg bg-[#14161A]/95 p-2 text-xs text-[#E4E6EB]">

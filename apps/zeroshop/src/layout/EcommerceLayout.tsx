@@ -10,23 +10,16 @@ import { logout } from "../store/authSlice";
 import { toggleCart } from "../store/cartSlice";
 import type { RootState } from "../store/store";
 
-function Navbar() {
+function Navbar({ isDark, setIsDark }: { isDark: boolean; setIsDark: (isDark: boolean) => void }) {
   const dispatch = useDispatch();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
   const cartItems = useSelector((state: RootState) => state.cart.items);
 
   const toggleTheme = () => {
     const newDark = !isDark;
     setIsDark(newDark);
-    if (newDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    setIsDark(newDark);
   };
   const { user, isAuthenticated } = useSelector(
     (state: RootState) => state.auth,
@@ -50,7 +43,7 @@ function Navbar() {
             <div className="flex items-center gap-4">
               <Link
                 to="/"
-                className="text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors hidden md:block"
+                className="text-sm font-medium text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors hidden md:block"
               >
                 ← Volver a ZeroCode
               </Link>
@@ -111,6 +104,7 @@ function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsAuthOpen(true)}
+                  aria-label={t("nav.login")}
                   className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all"
                 >
                   <User className="w-5 h-5" />
@@ -142,6 +136,8 @@ function Navbar() {
 }
 
 export default function EcommerceLayout() {
+  const [isDark, setIsDark] = useState(true);
+
   useEffect(() => {
     document.title = "Zero Shop | Tu Tienda Online";
   }, []);
@@ -149,8 +145,8 @@ export default function EcommerceLayout() {
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 transition-colors">
-        <Navbar />
+      <div id="zeroshop-layout" className={`${isDark ? "dark " : ""}min-h-screen bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 transition-colors`}>
+        <Navbar isDark={isDark} setIsDark={setIsDark} />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Outlet />
         </main>

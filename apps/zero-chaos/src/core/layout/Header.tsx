@@ -33,7 +33,7 @@ export const Header = ({ clientName }: HeaderProps) => {
   return (
     <header className={`zc-header ${isScrolled ? "is-scrolled" : ""}`}>
       <div className="zc-header__inner">
-        <Link to={zcPath("/")} className="zc-header__brand" aria-label={`${clientName}, inicio`}>
+        <Link to={zcPath("/")} className="zc-header__brand" aria-label="ZERO CHAOS, inicio">
           <img className="zc-header__monogram" src={logo} alt="" />
           <span className="zc-header__wordmark">ZERO <span>CHAOS</span></span>
         </Link>

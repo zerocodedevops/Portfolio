@@ -109,22 +109,25 @@ export default function CatalogPage() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder={
-                isListening ? t("catalog.voiceSearch") : t("catalog.search")
-              }
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={`pl-10 pr-10 py-2 bg-slate-50 dark:bg-slate-800 border ${isListening ? "border-indigo-500 ring-2 ring-indigo-500/20" : "border-slate-200 dark:border-slate-700"} rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-64 transition-all dark:text-white dark:placeholder-slate-500`}
-            />
+          <div className="flex items-center gap-2">
+            <div className="relative min-w-0">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder={
+                  isListening ? t("catalog.voiceSearch") : t("catalog.search")
+                }
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className={`pl-10 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border ${isListening ? "border-indigo-500 ring-2 ring-indigo-500/20" : "border-slate-200 dark:border-slate-700"} rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-64 transition-all dark:text-white dark:placeholder-slate-500`}
+              />
+            </div>
             <button
               type="button"
               onClick={handleVoiceSearch}
-              className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-200 transition-colors ${isListening ? "text-red-500 animate-pulse" : "text-slate-400"}`}
+              className={`shrink-0 p-2 rounded-full hover:bg-slate-200 transition-colors ${isListening ? "text-red-500 animate-pulse" : "text-slate-400"}`}
               title="Buscar por voz"
+              aria-label="Buscar por voz"
             >
               <Mic className="w-4 h-4" />
             </button>
@@ -133,6 +136,7 @@ export default function CatalogPage() {
           <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <select
+              aria-label={t("catalog.category.all")}
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="pl-10 pr-8 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none cursor-pointer capitalize w-full sm:w-48 dark:text-white"

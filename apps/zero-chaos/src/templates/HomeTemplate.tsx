@@ -118,7 +118,7 @@ export const HomeTemplate = () => {
           </div>
         </Reveal>
       </div>
-      <div className="zc-marquee" aria-label="Diseño, materia, oficio">
+      <div className="zc-marquee">
         <div className="zc-marquee__track" aria-hidden="true">
           {[0, 1].map((copy) => (
             <span key={copy}>DISEÑO <i>✳</i> MATERIA <i>✳</i> OFICIO <i>✳</i> CALMA <i>✳</i> </span>

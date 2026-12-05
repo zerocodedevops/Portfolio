@@ -3280,7 +3280,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
   }, [busy, createIncident, darkMode, datosVecino, directorioCargando, directorioVecinos, directorioViviendas, firebaseUser, frameVersion, handleLogin, incidenciasComunidad, incidenciasLoadState, isAdmin, loginError, navigate, openWorkflow, pageId, routeFor, workflows]);
 
   return (
-    <div className={`stitch-page${pageId === 'login' ? ' stitch-page-login' : ''}`}>
+    <main className={`stitch-page${pageId === 'login' ? ' stitch-page-login' : ''}`}>
       <iframe ref={frameRef} className="stitch-frame" title={`NeighNetZ · ${pageTitle}`} onLoad={() => setFrameVersion((version) => version + 1)} />
       {workflow && (
         <div className="stitch-workflow-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setWorkflow(null); }}>
@@ -3295,7 +3295,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
       )}
       
       {pageId === 'tablón' && dashboardNoticeTarget && createPortal(<ComunidadBoard embedded />, dashboardNoticeTarget)}
-    </div>
+    </main>
   );
 }
 

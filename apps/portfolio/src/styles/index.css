@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @source "../../../zerodelay/src/pages/ZeroDelayMarkup.ts";
 @source "../../../zerovanity/src";
+@source "../../../zeroshop/src";
 
 :root {
   --zc-bg: #F7F2E9;

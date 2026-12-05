@@ -72,6 +72,18 @@ describe("ZeroShop integrated shopping flow", () => {
     vi.restoreAllMocks();
   });
 
+  it("keeps the dark theme scoped to the shop and lets visitors switch themes", async () => {
+    renderShop();
+    await screen.findByRole("heading", { name: "Catálogo" });
+
+    const shop = document.getElementById("zeroshop-layout");
+    expect(shop).toHaveClass("dark");
+    fireEvent.click(screen.getByTitle("Modo Claro"));
+    expect(shop).not.toHaveClass("dark");
+    fireEvent.click(screen.getByTitle("Modo Oscuro"));
+    expect(shop).toHaveClass("dark");
+  });
+
   it("filters the local catalog, adds a product, updates the cart, and reaches the isolated checkout", async () => {
     renderShop();
 
@@ -82,7 +94,7 @@ describe("ZeroShop integrated shopping flow", () => {
     const category = screen.getByRole("combobox");
     fireEvent.change(category, { target: { value: product.category } });
     await waitFor(() => {
-      expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(
+      expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(
         mockProducts.filter((item) => item.category === product.category).length,
       );
     });

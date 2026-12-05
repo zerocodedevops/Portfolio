@@ -38,12 +38,12 @@ export default function ProductCard({ product }: ProductCardProps) {
           {product.category}
         </p>
         <Link to={`producto/${product.id}`}>
-          <h3
+          <h2
             className="font-bold text-slate-800 dark:text-slate-100 mb-2 line-clamp-2 flex-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             title={product.title}
           >
             {product.title}
-          </h3>
+          </h2>
         </Link>
 
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-50 dark:border-slate-800">

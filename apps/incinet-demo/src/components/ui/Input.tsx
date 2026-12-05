@@ -22,17 +22,17 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <div className="relative w-full flex items-center">
+        <div className={endAdornment ? "flex w-full items-center gap-2" : "relative w-full"}>
           <input
             ref={ref}
             id={inputId}
-            className={`w-full px-3 py-2 ${endAdornment ? "pr-10" : ""} bg-[#14161A] border ${
+            className={`${endAdornment ? "min-w-0 flex-1" : "w-full"} px-3 py-2 bg-[#14161A] border ${
               error ? "border-[#DC4C3E]" : "border-[#2A2D35]"
             } rounded text-sm text-[#E4E6EB] placeholder-[#55596B] focus:outline-none focus:border-[#3B82C4] focus:ring-1 focus:ring-[#3B82C4] transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
             {...props}
           />
           {endAdornment && (
-            <div className="absolute right-3 flex items-center justify-center">
+            <div className="flex shrink-0 items-center justify-center">
               {endAdornment}
             </div>
           )}

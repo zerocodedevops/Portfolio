@@ -2,7 +2,7 @@
 
 **Rama local:** `Patriota` (upstream remoto aún llamado `redesign/zero-code-devops-v2`)
 **Fecha:** 2026-12-05
-**Alcance:** artefacto publicado de redesign y sus 12 unidades activas. No se heredan aprobaciones de `main`; cada celda necesita evidencia propia de esta rama.
+**Alcance:** artefacto publicado de redesign y sus 13 unidades activas. No se heredan aprobaciones de `main`; cada celda necesita evidencia propia de esta rama.
 
 Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MANUAL_VALIDATION`.
 
@@ -18,8 +18,8 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 | 08 | E2E Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 09 | Acceptance Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 10 | Performance Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| 11 | Security Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | PASS |
-| 12 | Accessibility Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
+| 11 | Security Testing | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | PASS |
+| 12 | Accessibility Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 13 | Compatibility Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
 | 14 | Visual Regression | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
 | 15 | Usability / UX | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
@@ -29,13 +29,13 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 | 19 | Regression Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
 | 20 | Exploratory / Manual | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
 
-**Progreso estricto actual:** 131/260 celdas verificadas (50,4%); 10/20 sectores aprobados en las 13 unidades. Se amplió el alcance de 12 a 13 unidades al confirmar que InciNet también se copia al artefacto publicado en `/proyectos/incinet/`. El 100% exige `PASS` en las 13 unidades de los 20 sectores.
+**Progreso estricto actual:** 144/260 celdas verificadas (55,4%); 11/20 sectores aprobados en las 13 unidades completas. Security Testing sigue aprobado solo para InciNet dentro del sector 11. Se amplió el alcance al confirmar que InciNet también se copia al artefacto publicado en `/proyectos/incinet/`. El 100% exige `PASS` en las 13 unidades de los 20 sectores.
 
 ## Evidencia registrada — 2026-12-05
 
 - Build completo del monorepo: PASS (7/7 tareas Turbo; artefactos copiados y hashes CSP sincronizados en 36 HTML y 14 HTML de Zero Chaos).
-- Unit Testing: PASS en 12/12 unidades, 710/710 pruebas en ejecuciones frescas por suite, sin cache de Turbo.
-  - Portfolio 152; J.Barranco 85; NeighNetZ 255; ZeroDelay 15; Analytics 25; Crypto 40; ZeroVanity 28; Zero Chaos 28; ZeroShop 11; ZeroPlague 52; ZeroAtelier 15; ZeroRisk 4.
+- Unit Testing: PASS en 13/13 unidades, 763/763 pruebas con las suites actualizadas de Zero Chaos, ZeroShop e InciNet; las suites se ejecutan sin cache de Turbo cuando aplica.
+  - Portfolio 152; J.Barranco 85; NeighNetZ 255; ZeroDelay 15; Analytics 25; Crypto 40; ZeroVanity 28; Zero Chaos 30; ZeroShop 12; ZeroPlague 52; ZeroAtelier 15; ZeroRisk 4; InciNet 50.
 - Para ejecutar Analytics, ZeroVanity, ZeroAtelier y ZeroRisk se usaron sus runners/configuraciones directos, ya que no están conectados a `turbo run test`.
 - Se repararon expectativas obsoletas de consentimiento/contacto y nombres/rutas de galería en pruebas de Portfolio. Se aplicó la preferencia de movimiento reducido en las animaciones de las tarjetas de proceso y servicio.
 - Type-check de Portfolio y `npm run lint` terminaron correctamente. El análisis estático global aún no se cierra: hay unidades sin un lint configurado y se verificará su fuente/artefacto individualmente.
@@ -65,3 +65,11 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 - Hallazgo corregido en ZeroDelay: su entrada Hosting publicaba CSS propio sin importar Tailwind, mostrando el contenido sin estilos y CLS de hasta 0,429. Se añadió la importación Tailwind; CSS generado pasó de 4,8 KB a 30,9 KB, la vista publicada se verificó visualmente y los trazos bajaron a CLS 0,00–0,003, LCP 282–440 ms desktop y 419 ms móvil. Su suite de aceptación se repitió: 4/4.
 - Porcentaje estricto actualizado a 10/20 (50%): Performance Testing queda PASS en las doce unidades.
 - InciNet se incorporó al alcance tras verificar que `copy-all.mjs` lo publica en `/proyectos/incinet/`. Sus 49/49 pruebas, comprobaciones estáticas/build y E2E de acceso, sesión temporal y encabezados pasan; en rendimiento LCP <2,5 s y CLS <0,1 en escritorio y móvil. Sectores 01–10: PASS; Security Testing: PASS. Cobertura recalculada: 131/260 (50,4%).
+- Accessibility Testing — PASS en las 13 unidades publicadas. Lighthouse Accessibility = 100 en escritorio y móvil en el Preview `qa-patriota` (versión `4a83bda9274ed8f3`). Se corrigieron los landmarks de NeighNetZ, contraste y nombres accesibles de Zero Chaos, tema/contraste, niveles de título, controles y área táctil de ZeroShop, contraste de ZeroPlague y ZeroAtelier, jerarquía de títulos de ZeroRisk y contraste/tamaño táctil en InciNet. Portfolio, J.Barranco, ZeroDelay, Analytics, Crypto y ZeroVanity también pasaron ambos tamaños.
+- Cobertura estricta actualizada: 144/260 (55,4%); 11/20 sectores completos en las 13 unidades. El sector 11 sigue parcial (Security Testing: InciNet PASS y las otras 12 unidades pendientes). Siguiente sector: Security Testing.
+
+## Continuación de Security Testing — 2026-12-05
+- `npm audit --audit-level=low`: 0 vulnerabilidades en el árbol completo, incluidas dependencias de desarrollo. Se conservó ExcelJS 4.4.0 y se elevó su Archiver transitivo a 7.0.1; UUID queda en 11.1.1 y los glob usados por las cadenas afectadas quedan en 14.0.6.
+- InciNet: suite completa 50/50; el nuevo test crea un XLSX y lo vuelve a abrir para verificar cabeceras y datos. `typecheck` y build de producción de la unidad pasan.
+- Se detectaron y corrigieron separadores vacíos en las CSP de Hosting raíz y Zero Chaos; ambas políticas ahora se parsean sin directivas vacías. Los ficheros `.env` versionados son plantillas `.env.example`; no hay ficheros `.env` reales rastreados.
+- Revisión estática de sinks de HTML y secretos iniciada en las 12 unidades restantes. Esta evidencia no cierra Seguridad: quedan por verificar individualmente los flujos de autenticación, permisos, datos y comportamiento de las superficies publicadas. El progreso estricto continúa en 144/260 (55,4%). Sin deploy ni push.
