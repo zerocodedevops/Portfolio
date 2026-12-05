@@ -4,14 +4,6 @@ on:
   push:
     branches: [Patriota]
   workflow_dispatch:
-    inputs:
-      appearance:
-        description: 'Diseño de la portada'
-        type: choice
-        options:
-          - patriota
-          - classic
-        default: patriota
 
 permissions:
   contents: read
@@ -51,7 +43,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_ZERO_APPEARANCE: ${{ inputs.appearance || 'patriota' }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
