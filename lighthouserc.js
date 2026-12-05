@@ -1,9 +1,8 @@
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: "./dist",
       numberOfRuns: 3,
-      url: ["http://localhost/"],
+      url: ["https://zerocode-devops.com/"],
     },
     assert: {
       preset: "lighthouse:recommended",
@@ -15,7 +14,8 @@ module.exports = {
       },
     },
     upload: {
-      target: "temporary-public-storage",
+      target: "filesystem",
+      outputDir: "./reports/lhci",
     },
   },
 };
