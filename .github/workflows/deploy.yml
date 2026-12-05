@@ -2,11 +2,21 @@ name: Deploy to Firebase Hosting
 
 on:
   push:
-    branches: [main]
+    branches: [Patriota]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publicar en zerocode-devops.com'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   build_and_deploy:
+    if: github.ref == 'refs/heads/Patriota'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,6 +31,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify portfolio credentials are configured
+        shell: bash
+        run: |
+          for key in VITE_EMAILJS_SERVICE_ID VITE_EMAILJS_TEMPLATE_ID VITE_EMAILJS_PUBLIC_KEY VITE_RECAPTCHA_SITE_KEY; do
+            if [[ -z "${!key}" ]]; then
+              echo "::error::Missing GitHub Actions secret: ${key}"
+              exit 1
+            fi
+          done
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
+
       - name: Build
         run: npm run build
         env:
@@ -29,11 +54,34 @@ jobs:
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
 
+      - name: Preserve build for review
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-release
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            dist/
+            firebase.json
+
+  deploy:
+    needs: build_and_deploy
+    if: github.ref == 'refs/heads/Patriota' && github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    environment: firebase-production
+    concurrency:
+      group: firebase-zerocode-production
+      cancel-in-progress: false
+    steps:
+      - name: Download the checked build
+        uses: actions/download-artifact@v4
+        with:
+          name: firebase-release
+
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_ZEROCODE_DEVOPS }}'
+          firebaseServiceAccount: ${{ secrets.FIREBASE_PRODUCTION_DEPLOY_CREDENTIAL }}
           channelId: live
           projectId: zerocode-devops
-
