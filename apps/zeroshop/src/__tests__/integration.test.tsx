@@ -73,10 +73,17 @@ describe("ZeroShop integrated shopping flow", () => {
   });
 
   it("filters the local catalog, adds a product, updates the cart, and reaches the isolated checkout", async () => {
-    renderShop();
+    // Drive the demo's artificial network delay without racing the assertion timeout.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      renderShop();
+      await act(() => vi.advanceTimersByTimeAsync(1_000));
+    } finally {
+      vi.useRealTimers();
+    }
 
     const product = mockProducts[0];
-    expect(await screen.findByRole("heading", { name: product.title })).toBeVisible();
+    expect(screen.getByRole("heading", { name: product.title })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Catálogo" })).toBeVisible();
 
     const category = screen.getByRole("combobox");
@@ -88,8 +95,14 @@ describe("ZeroShop integrated shopping flow", () => {
     });
 
     const productLinks = screen.getAllByRole("link", { name: product.title });
-    fireEvent.click(productLinks[productLinks.length - 1]);
-    expect(await screen.findByRole("heading", { level: 1, name: product.title })).toBeVisible();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      fireEvent.click(productLinks[productLinks.length - 1]);
+      await act(() => vi.advanceTimersByTimeAsync(1_000));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(screen.getByRole("heading", { level: 1, name: product.title })).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Añadir a la Cesta" }));
     fireEvent.click(screen.getByRole("button", { name: "Abrir cesta (1)" }));
