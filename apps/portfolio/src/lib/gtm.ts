@@ -1,3 +1,5 @@
+import { trustedScriptUrl } from '@/lib/trustedScriptUrl';
+
 const GTM_CONTAINER_ID = 'GTM-P8CDP9X6';
 
 declare global {
@@ -16,6 +18,6 @@ export function loadGoogleTagManager() {
   const script = document.createElement('script');
   script.async = true;
   script.dataset.zerocodeGtm = 'true';
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`;
+  script.src = trustedScriptUrl(`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`);
   document.head.appendChild(script);
 }

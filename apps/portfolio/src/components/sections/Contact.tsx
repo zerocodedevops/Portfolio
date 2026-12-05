@@ -162,12 +162,12 @@ export function Contact() {
 	};
 
 	const inputClass =
-		"w-full min-w-0 rounded-md border border-white/10 bg-[#1C3A64] px-4 py-3 text-base leading-6 text-white placeholder:text-white/75 transition-colors focus:border-[#FFC629] focus:bg-[#234673] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/30 sm:text-lg";
+		"w-full min-w-0 rounded-md border border-white/10 bg-[#1C3A64] px-4 py-3 text-base leading-6 text-white placeholder:text-white/75 transition-colors focus:border-[#FFC629] focus:bg-[#234673] focus:outline-none focus:ring-2 focus:ring-[#FFC629]/30 sm:text-[calc(1.125rem_-_1pt)]";
 
 	return (
 		<section
 			id="contacto"
-			className="relative isolate scroll-mt-16 overflow-hidden border-b border-white/10 bg-[#061B35] py-8 text-[#F7F2E9] sm:py-10"
+			className="relative isolate scroll-mt-16 overflow-hidden border-b border-white/10 bg-[#061B35] py-8 text-[calc(1rem_-_1pt)] text-[#F7F2E9] sm:py-10"
 		>
 			<img
 				src="/assets/redesign/contact-background.webp"
@@ -188,10 +188,10 @@ export function Contact() {
 						initial={false}
 						className="flex h-full flex-col justify-center py-1 lg:-translate-y-6 lg:border-r-2 lg:border-[#FFC629] lg:pr-10"
 					>
-						<h2 className="text-[clamp(2rem,3vw,3rem)] font-bold leading-[1.05] tracking-tight text-white lg:whitespace-nowrap">
+						<h2 className="text-[clamp(calc(2rem_-_1pt),calc(3vw_-_1pt),calc(3rem_-_1pt))] font-bold leading-[1.05] tracking-tight text-white lg:whitespace-nowrap">
 							Cuéntame <span className="text-[#FFC629]">qué necesitas</span>
 						</h2>
-						<p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-white/85 sm:text-xl">
+						<p className="mt-4 max-w-[40ch] text-[calc(1.125rem_-_1pt)] leading-relaxed text-white/85 sm:text-[calc(1.25rem_-_1pt)]">
 							Estoy aquí para ayudarte. Escríbeme y hablemos sobre tu proyecto.
 						</p>
 						<div className="mt-6 flex flex-col gap-4">
@@ -199,13 +199,13 @@ export function Contact() {
 								href="https://wa.me/34912622712"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-3 text-xl font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl"
+								className="inline-flex items-center gap-3 text-[calc(1.25rem_-_1pt)] font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-[calc(1.5rem_-_1pt)]"
 							>
 								<WhatsAppIcon className="h-10 w-10 shrink-0" /> WhatsApp
 							</a>
 							<a
 								href="mailto:admin@zerocode-devops.com"
-								className="inline-flex min-w-0 items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-2xl"
+								className="inline-flex min-w-0 items-center gap-3 text-[calc(1.125rem_-_1pt)] font-semibold text-white transition-colors hover:text-[#FFC629] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC629] sm:text-[calc(1.5rem_-_1pt)]"
 							>
 								<Mail className="h-10 w-10 shrink-0" aria-hidden="true" />{" "}
 								<span className="break-all">admin@zerocode-devops.com</span>
@@ -236,6 +236,7 @@ export function Contact() {
 											type="text"
 											className={inputClass}
 											placeholder="Nombre *"
+											autoComplete="name"
 											maxLength={120}
 											{...register("name")}
 											aria-invalid={errors.name ? "true" : "false"}
@@ -245,7 +246,7 @@ export function Contact() {
 										{errors.name && (
 											<p
 												id="name-error"
-												className="mt-2 text-sm font-medium text-red-700"
+												className="mt-2 text-[calc(0.875rem_-_1pt)] font-medium text-red-700"
 												role="alert"
 											>
 												{errors.name.message}
@@ -262,6 +263,7 @@ export function Contact() {
 											type="email"
 											className={inputClass}
 											placeholder="Email *"
+											autoComplete="email"
 											maxLength={254}
 											{...register("email")}
 											aria-invalid={errors.email ? "true" : "false"}
@@ -273,7 +275,7 @@ export function Contact() {
 										{errors.email && (
 											<p
 												id="email-error"
-												className="mt-2 text-sm font-medium text-red-700"
+												className="mt-2 text-[calc(0.875rem_-_1pt)] font-medium text-red-700"
 												role="alert"
 											>
 												{errors.email.message}
@@ -292,6 +294,7 @@ export function Contact() {
 											type="text"
 											className={inputClass}
 											placeholder="Asunto *"
+											autoComplete="off"
 											maxLength={120}
 											{...register("subject")}
 											aria-invalid={errors.subject ? "true" : "false"}
@@ -303,7 +306,7 @@ export function Contact() {
 										{errors.subject && (
 											<p
 												id="subject-error"
-												className="mt-2 text-sm font-medium text-red-700"
+												className="mt-2 text-[calc(0.875rem_-_1pt)] font-medium text-red-700"
 												role="alert"
 											>
 												{errors.subject.message}
@@ -319,6 +322,7 @@ export function Contact() {
 											type="text"
 											className={inputClass}
 											placeholder="Presupuesto (opcional)"
+											autoComplete="off"
 											maxLength={80}
 											{...register("budget")}
 										/>
@@ -333,6 +337,7 @@ export function Contact() {
 										id="message"
 										className={`${inputClass} h-[88px] resize-y`}
 										placeholder="Mensaje *"
+										autoComplete="off"
 										rows={3}
 										maxLength={5000}
 										{...register("message")}
@@ -345,14 +350,14 @@ export function Contact() {
 									{errors.message && (
 										<p
 											id="message-error"
-											className="mt-2 text-sm font-medium text-red-700"
+											className="mt-2 text-[calc(0.875rem_-_1pt)] font-medium text-red-700"
 											role="alert"
 										>
 											{errors.message.message}
 										</p>
 									)}
 								</div>
-								<label className="flex items-start gap-2 text-sm text-white/90">
+								<label className="flex items-start gap-2 text-[calc(0.875rem_-_1pt)] text-white/90">
 									<input
 										type="checkbox"
 										className="mt-1 h-4 w-4 shrink-0 accent-[#E50924] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
@@ -376,7 +381,7 @@ export function Contact() {
 								{errors.privacyAccepted && (
 									<p
 										id="privacy-error"
-										className="text-sm font-medium text-[#FFC629]"
+									className="text-[calc(0.875rem_-_1pt)] font-medium text-[#FFC629]"
 										role="alert"
 									>
 										{errors.privacyAccepted.message}
@@ -392,7 +397,7 @@ export function Contact() {
 									/>
 								) : !captchaSiteKey ? (
 									<div
-										className="space-y-3 rounded-xl border border-[#FFC629]/45 bg-[#07182D] p-4 text-sm text-[#F7F2E9]"
+										className="space-y-3 rounded-xl border border-[#FFC629]/45 bg-[#07182D] p-4 text-[calc(0.875rem_-_1pt)] text-[#F7F2E9]"
 										role="status"
 									>
 										<p className="font-semibold text-[#FFC629]">
@@ -425,7 +430,7 @@ export function Contact() {
 									<button
 										type="submit"
 										disabled={!captchaSiteKey || status === "loading"}
-										className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] px-6 text-base font-semibold text-white transition-colors hover:bg-[#C90820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
+										className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] px-6 text-[calc(1rem_-_1pt)] font-semibold text-white transition-colors hover:bg-[#C90820] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629] disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										<span>
 											{status === "loading"
@@ -448,7 +453,7 @@ export function Contact() {
 											className="mt-4 flex items-center gap-2 rounded-lg border border-green-300/30 bg-green-500/10 p-4 text-white"
 										>
 											<CheckCircle className="h-5 w-5 shrink-0" />
-											<p className="text-sm font-medium">
+										<p className="text-[calc(0.875rem_-_1pt)] font-medium">
 												{t("contact.form.success")}
 											</p>
 										</motion.div>
@@ -463,7 +468,7 @@ export function Contact() {
 											className="mt-4 flex items-center gap-2 rounded-lg border border-red-300/30 bg-red-500/10 p-4 text-white"
 										>
 											<AlertCircle className="h-5 w-5 shrink-0" />
-											<div className="text-sm font-medium">
+										<div className="text-[calc(0.875rem_-_1pt)] font-medium">
 												<div className="space-y-1">
 													{errorMessage.split(/(?<=\.)\s+/).map((sentence) => (
 														<p key={sentence}>{sentence}</p>

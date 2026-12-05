@@ -52,6 +52,7 @@ const fillValidForm = () => {
 	fireEvent.change(screen.getByLabelText("contact.form.email"), { target: { value: "ana@example.com" } });
 	fireEvent.change(screen.getByLabelText("contact.form.subject"), { target: { value: "Consulta web" } });
 	fireEvent.change(screen.getByLabelText("contact.form.message"), { target: { value: "Quiero una web para mi negocio." } });
+	fireEvent.click(screen.getByRole("checkbox"));
 };
 
 const submit = () => fireEvent.submit(document.querySelector<HTMLFormElement>("#contacto form")!);
@@ -77,12 +78,13 @@ describe("Contact form", () => {
 		render(<Contact />);
 		submit();
 
-		await waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(4));
+		await waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(5));
 		expect(screen.getByLabelText("contact.form.name")).toHaveAttribute("aria-invalid", "true");
 		expect(screen.getByLabelText("contact.form.name")).toHaveAttribute("aria-describedby", "name-error");
 		expect(screen.getByLabelText("contact.form.email")).toHaveAttribute("aria-describedby", "email-error");
 		expect(screen.getByLabelText("contact.form.subject")).toHaveAttribute("aria-describedby", "subject-error");
 		expect(screen.getByLabelText("contact.form.message")).toHaveAttribute("aria-describedby", "message-error");
+		expect(screen.getByRole("checkbox")).toHaveAttribute("aria-describedby", "privacy-error");
 		expect(send).not.toHaveBeenCalled();
 	});
 
@@ -183,14 +185,14 @@ describe("Contact form", () => {
 		expect(screen.getByRole("alert")).toHaveTextContent("No se pudo cargar la protección antispam.");
 		fireEvent.click(screen.getByRole("button", { name: "Resolver captcha" }));
 		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Enviar consulta" })).toBeEnabled();
+		expect(screen.getByRole("button", { name: "Enviar mensaje" })).toBeEnabled();
 	});
 
 	it("provides direct contact and disables submissions while CAPTCHA is unconfigured", async () => {
 		vi.stubEnv("VITE_RECAPTCHA_SITE_KEY", "");
 		render(<Contact />);
-		expect(screen.getByRole("status")).toHaveTextContent("La protección antispam aún no está configurada.");
+		expect(screen.getByRole("status")).toHaveTextContent("pendiente de configurar la protección antispam.");
 		expect(document.querySelector('a[href="https://wa.me/34912622712"]')).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Enviar consulta" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Formulario no disponible" })).toBeDisabled();
 	});
 });

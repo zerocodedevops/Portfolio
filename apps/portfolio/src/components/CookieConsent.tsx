@@ -23,7 +23,7 @@ export function CookieConsent() {
   const [showSettings, setShowSettings] = useState(false);
   const [allowAnalytics, setAllowAnalytics] = useState(() => readCookieConsent()?.analytics ?? false);
   const previousAnalytics = useRef(readCookieConsent()?.analytics ?? false);
-  const dialogRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: consent transition must restore focus when the dialog closes
   useEffect(() => {
@@ -96,7 +96,7 @@ export function CookieConsent() {
   if (consent && !showSettings) return null;
 
   return (
-    <aside
+    <div
       ref={dialogRef}
       aria-label="Preferencias de privacidad"
       aria-labelledby="cookie-consent-title"
@@ -141,7 +141,7 @@ export function CookieConsent() {
           </>
         )}
       </div>
-    </aside>
+    </div>
   );
 }
 

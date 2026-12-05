@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const productionProjects = [
 	{
@@ -96,7 +96,7 @@ export function HomeProjectGallery() {
 			<div className="container-custom">
 				<div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#07182D]/15 pb-6 md:mb-12">
 					<div>
-						<p className="font-tech mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6A00]">
+						<p className="font-tech mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#805800]">
 							05 / TRABAJO REAL Y DEMOSTRACIONES
 						</p>
 						<h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#07182D]">
@@ -168,7 +168,7 @@ export function HomeProjectGallery() {
 							<div className="flex min-h-28 items-start justify-between gap-3 p-4">
 								<div>
 									<h4 className="text-lg font-bold text-[#07182D]">{project.name}</h4>
-									<p className="mt-0.5 font-tech text-[10px] font-semibold uppercase tracking-wider text-[#9A6A00]">{project.sector}</p>
+									<p className="mt-0.5 font-tech text-[10px] font-semibold uppercase tracking-wider text-[#805800]">{project.sector}</p>
 									<p className="mt-2 text-sm leading-relaxed text-[#07182D]/75">{project.description}</p>
 								</div>
 								<ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#E50924] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

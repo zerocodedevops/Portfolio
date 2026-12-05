@@ -1,7 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
 	ArrowRight,
-	Building2,
 	ChevronRight,
 	Cloud,
 	Database,
@@ -111,7 +110,11 @@ export function HomeProcessSections() {
 								initial={false}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, amount: 0.2 }}
-								transition={{ duration: 0.4, delay: index * 0.08 }}
+								transition={
+									prefersReducedMotion
+										? { duration: 0 }
+										: { duration: 0.4, delay: index * 0.08 }
+								}
 								className="flex items-start gap-4"
 							>
 								<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E50924]/15 font-tech text-base font-bold text-[#E50924]">
@@ -156,7 +159,11 @@ export function HomeOfferSections() {
 							initial={false}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, amount: 0.2 }}
-							transition={{ duration: 0.45, delay: index * 0.08 }}
+							transition={
+								prefersReducedMotion
+									? { duration: 0 }
+									: { duration: 0.45, delay: index * 0.08 }
+							}
 							className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#07182D] text-[#F7F2E9] shadow-lg transition-transform duration-300 hover:-translate-y-1"
 						>
 							<div className="aspect-16/10 w-full overflow-hidden bg-[#0B2340]">
@@ -201,13 +208,10 @@ export function HomePricingSection() {
 			id="tarifas"
 			className="relative flex items-center overflow-hidden border-b border-white/10 bg-[#07182D] py-10 text-[#F7F2E9] md:py-12"
 		>
-			<img
-				src="/assets/redesign/tarifas-bg.webp"
-				alt=""
+			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 h-full w-full object-fill"
-				loading="lazy"
-				decoding="async"
+				className="pointer-events-none absolute inset-0 bg-contain bg-center bg-no-repeat"
+				style={{ backgroundImage: "url('/assets/redesign/tarifas-bg.webp')" }}
 			/>
 			<div
 				aria-hidden="true"

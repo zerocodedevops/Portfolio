@@ -1,7 +1,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { trustedScriptUrl } from '@/lib/trustedScriptUrl';
 
 const SCRIPT_ID = 'zerocode-recaptcha-enterprise';
-const SCRIPT_URL = 'https://www.google.com/recaptcha/enterprise.js?render=explicit&hl=es';
+const SCRIPT_URL = 'https://www.google.com/recaptcha/enterprise.js?render=explicit&hl=es&trustedtypes=true';
 
 interface RecaptchaApi {
   ready?: (callback: () => void) => void;
@@ -56,7 +57,7 @@ function loadRecaptchaApi(): Promise<RecaptchaApi> {
     if (!script) {
       script = document.createElement('script');
       script.id = SCRIPT_ID;
-      script.src = SCRIPT_URL;
+      script.src = trustedScriptUrl(SCRIPT_URL);
       script.async = true;
       script.defer = true;
     }

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, type FormEvent as ReactFormEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Seo } from '@/components/common/SEO';
+import { sanitizeHtml } from '@/lib/sanitizeArticleHtml';
+import { trustedScriptUrl } from '@/lib/trustedScriptUrl';
 import './zero-breakdown-reference.css';
 import principal from './reference-pages/principal.html?raw';
 import fontaneria from './reference-pages/fontaneria.html?raw';
@@ -167,7 +169,8 @@ export default function ZeroBreakdownDemo() {
     });
     const script = slug === 'fontaneria' ? null : document.createElement('script');
     if (script) {
-      script.src = `/zero-breakdown/${page.script}.js`;
+      const scriptPath = `/zero-breakdown/${page.script}.js`;
+      script.src = trustedScriptUrl(scriptPath);
       script.async = false;
       script.dataset.zeroBreakdownPage = page.script;
       document.body.append(script);
@@ -218,7 +221,7 @@ export default function ZeroBreakdownDemo() {
         onClick={handleReferenceClick}
         onSubmit={handleReferenceSubmit}
         // biome-ignore lint/security/noDangerouslySetInnerHtml: repository-owned HTML is stripped of scripts and inline handlers
-        dangerouslySetInnerHTML={{ __html: content.html }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(content.html) }}
       />
     </>
   );

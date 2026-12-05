@@ -1,4 +1,9 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+
+const jsonLdPolicy = globalThis.trustedTypes?.createPolicy('jsonld', {
+  createScript: (value) => value,
+});
 
 interface SEOProps {
   title: string;
@@ -32,6 +37,27 @@ export function Seo({
       ? title
       : `${title} | ZeroCode`;
 
+  useEffect(() => {
+    const existing = document.querySelector('script[data-zerocode-jsonld]');
+    existing?.remove();
+    if (!jsonLd) return;
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.dataset.zerocodeJsonld = 'true';
+    const serialized = JSON.stringify(jsonLd).replace(/[<>&\u2028\u2029]/g, (char) => ({
+      '<': '\\u003c',
+      '>': '\\u003e',
+      '&': '\\u0026',
+      '\u2028': '\\u2028',
+      '\u2029': '\\u2029',
+    })[char] ?? char);
+    script.textContent = (jsonLdPolicy?.createScript(serialized) ?? serialized) as string;
+    document.head.append(script);
+
+    return () => script.remove();
+  }, [jsonLd]);
+
   return (
     <Helmet>
       {/* Basic */}
@@ -59,9 +85,6 @@ export function Seo({
       <meta name="twitter:image" content={image} />
 
       <link rel="canonical" href={canonicalUrl} />
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      )}
     </Helmet>
   );
 }

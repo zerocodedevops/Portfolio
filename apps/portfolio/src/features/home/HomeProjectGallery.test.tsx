@@ -11,43 +11,44 @@ afterEach(() => {
 });
 
 describe("HomeProjectGallery", () => {
-	it("renders J.Barranco real case and NeighNet without a space", () => {
+	it("renders the J.Barranco case and NeighNet with the published names", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
 			</MemoryRouter>,
 		);
 
-		expect(screen.getByRole("heading", { name: "J.Barranco" })).toBeVisible();
+		expect(screen.getByRole("heading", { name: "J.Barranco · Web comercial" })).toBeVisible();
 		expect(screen.getByText("NeighNet")).toBeVisible();
 		expect(screen.queryByText("Neigh Net")).not.toBeInTheDocument();
 	});
 
-	it("connects J.Barranco to its live site and all eight demos to their local routes", () => {
+	it("connects the public case and all eight demos to their current routes", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
 			</MemoryRouter>,
 		);
 
-		const publicLink = screen.getByRole("link", { name: /Ver caso real/ });
+		const publicLink = screen.getByRole("link", { name: "Visitar web" });
 		expect(publicLink).toHaveAttribute("href", "https://jbarrancolimpieza.com");
 		expect(publicLink).toHaveAttribute("target", "_blank");
 		expect(publicLink).toHaveAttribute("rel", "noopener noreferrer");
 
 		const expectedDemos = [
-			["Zero Plague", "/proyectos/zero-breakdown"],
-			["Zero Atelier", "/proyectos/zero-chaos"],
-			["NeighNet", "/proyectos/zerodelay"],
-			["ZeroDelay", "/proyectos/zerodelay"],
-			["ZeroChaos", "/proyectos/zero-chaos"],
-			["ZeroShop", "/proyectos/zeroshop"],
-			["ZeroRisk", "/proyectos/zero-breakdown"],
-			["ZeroVanity", "/proyectos/zerovanity"],
+			["NeighNet", "/proyectos/neighnet"],
+			["Zero Vanity", "/proyectos/zerovanity"],
+			["Zero Chaos", "/proyectos/zero-chaos"],
+			["Zero Delay", "/proyectos/zerodelay"],
+			["Zero Risk", "/proyectos/zerorisk.html"],
+			["Zero Atelier", "/proyectos/zeroatelier.html"],
+			["Zero Plague", "/proyectos/zeroplague/index.html"],
+			["Zero Shop", "/proyectos/zeroshop"],
 		] as const;
 
 		for (const [name, href] of expectedDemos) {
-			expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+			const projectHeading = screen.getByRole("heading", { name, level: 4 });
+			expect(projectHeading.closest("a")).toHaveAttribute("href", href);
 		}
 	});
 });
