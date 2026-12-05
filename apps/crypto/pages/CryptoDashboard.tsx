@@ -62,7 +62,10 @@ export function CryptoDashboard() {
   return (
     <div
       className="min-h-screen"
-      style={{ background: cryptoTheme.colors.bg.primary }}
+      style={{
+        background: cryptoTheme.colors.bg.primary,
+        color: cryptoTheme.colors.text.primary,
+      }}
     >
       <Seo
         title="Crypto Dashboard"
@@ -77,20 +80,21 @@ export function CryptoDashboard() {
         {/* Header */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-4 w-full md:w-auto">
-            <Link to="/">
-              <button
-                className="w-10 h-10 rounded-xl flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0"
-                style={{
-                  ...cryptoTheme.effects.glass,
-                  borderColor: cryptoTheme.colors.border.primary,
-                  border: "1px solid",
-                }}
-              >
-                <ArrowLeft
-                  className="w-5 h-5"
-                  style={{ color: cryptoTheme.colors.text.primary }}
-                />
-              </button>
+            <Link
+              to="/"
+              aria-label="Back to home"
+              className="w-10 h-10 rounded-xl flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0"
+              style={{
+                ...cryptoTheme.effects.glass,
+                borderColor: cryptoTheme.colors.border.primary,
+                border: "1px solid",
+              }}
+            >
+              <ArrowLeft
+                aria-hidden="true"
+                className="w-5 h-5"
+                style={{ color: cryptoTheme.colors.text.primary }}
+              />
             </Link>
             <div className="flex-1">
               <h1

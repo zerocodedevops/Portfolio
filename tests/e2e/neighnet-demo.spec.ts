@@ -30,6 +30,35 @@ test.describe("NeighNet Demo — Forensic E2E Suite", () => {
     expect(pageErrors).toEqual([]);
   });
 
+  test("renders its sanitized demo screen when Trusted Types is enforced", async ({ page }) => {
+    await page.route("**/proyectos/neighnet/login", async (route) => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace(
+        "<head>",
+        '<head><meta http-equiv="Content-Security-Policy" content="require-trusted-types-for \'script\'; trusted-types dompurify">',
+      );
+      await route.fulfill({ response, body: html });
+    });
+
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.stack || error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") consoleErrors.push(message.text());
+    });
+    await page.goto(`${NEIGHNET_PREVIEW_URL}login`);
+
+    await page.waitForTimeout(500);
+    const pageState = await page.locator("#root").innerText();
+    expect({ pageErrors, consoleErrors }, JSON.stringify({ pageErrors, consoleErrors, pageState })).toEqual({
+      pageErrors: [],
+      consoleErrors: [],
+    });
+    const loginFrame = page.frameLocator('iframe[title="NeighNetZ · Iniciar sesión"]');
+    await expect(loginFrame.getByText("Acceso rápido Demo (sin credenciales)")).toBeVisible();
+    expect(consoleErrors).toEqual([]);
+  });
+
   test("enters as the seeded owner, reaches the member area, switches to administration and signs out", async ({ page }) => {
     const externalRequests: string[] = [];
     page.on("request", (request) => {
@@ -41,6 +70,32 @@ test.describe("NeighNet Demo — Forensic E2E Suite", () => {
     const loginFrame = page.frameLocator('iframe[title="NeighNetZ · Iniciar sesión"]');
     await expect(loginFrame.getByText("Acceso rápido Demo (sin credenciales)")).toBeVisible();
     await expect(loginFrame.locator("body")).toHaveAttribute("data-neighnetz-interactions-ready", "true");
+    const unsafeReferenceMarkup = await loginFrame.locator("html").evaluate((root) => {
+      const urlAttributes = new Set(["href", "src", "xlink:href", "action", "formaction"]);
+      const unsafeUrls = [...root.querySelectorAll("*")].flatMap((element) =>
+        [...element.attributes]
+          .filter((attribute) => urlAttributes.has(attribute.name.toLowerCase()))
+          .filter((attribute) => attribute.value.split("").filter((character) => character > " ").join("").toLowerCase().startsWith("javascript:"))
+          .map((attribute) => attribute.value),
+      );
+      return {
+        externalScripts: [...root.querySelectorAll("script[src]")].map((script) => script.getAttribute("src")),
+        unsafeUrls,
+        inlineHandlers: [...root.querySelectorAll("*")].flatMap((element) =>
+          [...element.attributes].filter((attribute) => /^on/i.test(attribute.name)).map((attribute) => attribute.name),
+        ),
+        nestedDocuments: root.querySelectorAll("[srcdoc]").length,
+        localTailwind: [...root.querySelectorAll('link[rel="stylesheet"]')]
+          .some((link) => link.getAttribute("href")?.includes("stitch-tailwind.css")),
+      };
+    });
+    expect(unsafeReferenceMarkup).toEqual({
+      externalScripts: [],
+      unsafeUrls: [],
+      inlineHandlers: [],
+      nestedDocuments: 0,
+      localTailwind: true,
+    });
     await loginFrame.getByRole("button", { name: "Entrar como Propietario" }).click();
 
     await expect(page).toHaveURL(new RegExp(`${NEIGHNET_PREVIEW_URL}dashboard$`));

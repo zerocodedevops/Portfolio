@@ -21,8 +21,6 @@ export const productsApi = createApi({
   endpoints: (builder) => ({
     getProducts: builder.query<Product[], void>({
       queryFn: async () => {
-        // Simulate network delay
-        await new Promise((resolve) => setTimeout(resolve, 800));
         return { data: mockProducts };
       },
     }),
@@ -35,7 +33,6 @@ export const productsApi = createApi({
     }),
     getCategories: builder.query<string[], void>({
       queryFn: async () => {
-        await new Promise((resolve) => setTimeout(resolve, 500));
         const categories = Array.from(
           new Set(mockProducts.map((p) => p.category)),
         );

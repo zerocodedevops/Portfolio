@@ -1,7 +1,10 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import validationModule from "./formValidation.js";
+import controllerModule from "./formsController.js";
 
 const { formValidation } = validationModule;
+const { initializeForms } = controllerModule;
 
 const field = (overrides = {}) => ({
   value: "",
@@ -41,5 +44,18 @@ describe("ZeroPlague form validation", () => {
   it("does not apply email or phone rules to optional empty fields", () => {
     expect(formValidation.validate(field({ type: "email" }))).toBe("");
     expect(formValidation.validate(field({ type: "tel" }))).toBe("");
+  });
+
+  it("renders validation messages as text instead of HTML", () => {
+    document.body.innerHTML = '<form><input id="email" name="email"><button type="submit">Enviar</button></form>';
+    const message = '<img src=x onerror="window.compromised=true">';
+    initializeForms(document, { validate: () => message });
+
+    document.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+
+    const error = document.querySelector("#email-error");
+    expect(error?.textContent).toBe("error" + message);
+    expect(error?.querySelector("img")).toBeNull();
+    expect(window.compromised).toBeUndefined();
   });
 });

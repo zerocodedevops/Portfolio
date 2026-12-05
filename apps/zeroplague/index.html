@@ -2,14 +2,31 @@
 <html class="scroll-smooth" lang="es">
 <head>
   <meta charset="utf-8">
+  <script>
+    const deployedBase = location.pathname.startsWith('/proyectos/zeroplague')
+      ? '/proyectos/zeroplague/'
+      : '/';
+    if (location.pathname.startsWith('/proyectos/zeroplague')) {
+      const base = document.createElement('base');
+      base.href = deployedBase;
+      document.head.append(base);
+    }
+    const localStyles = document.createElement('link');
+    localStyles.rel = 'stylesheet';
+    localStyles.href = `${deployedBase}assets/css/styles.css`;
+    document.head.append(localStyles);
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/svg+xml';
+    icon.href = `${deployedBase}assets/img/favicon.svg`;
+    document.head.append(icon);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zero Plague | Sanidad Ambiental, Bioseguridad y Control Integral de Plagas (Demo)</title>
   <meta name="description" content="Demo comercial de Zero Plague: sanidad ambiental, bioseguridad y control integral de plagas para hogares y empresas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="bg-obsidian text-ink-light antialiased selection:bg-bio-emerald selection:text-obsidian overflow-x-hidden">
 
@@ -151,7 +168,7 @@
           <img data-cinematic-zoom src="assets/img/img-01.jpg" alt="Equipamiento técnico de bioseguridad Zero Plague" class="w-full h-[380px] lg:h-[480px] object-cover" loading="lazy">
         </div>
         <div data-reveal class="lg:col-span-6 space-y-6">
-          <span class="font-code-technical text-xs uppercase tracking-widest text-bio-emerald font-semibold">01 · Arquitectura Biológica</span>
+          <span class="font-code-technical text-xs uppercase tracking-widest text-bio-emerald-dark font-semibold">01 · Arquitectura Biológica</span>
           <h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-ink-dark leading-tight">
             Intervenciones clínicas sin ruido ni residuos innecesarios.
           </h2>
@@ -349,7 +366,7 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-8">
         <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-10 shadow-sm border border-ink-dark/10 space-y-6">
           <div>
-            <span class="font-code-technical text-xs uppercase tracking-widest text-bio-emerald font-semibold">Simulador Demo</span>
+          <span class="font-code-technical text-xs uppercase tracking-widest text-bio-emerald-dark font-semibold">Simulador Demo</span>
             <h2 class="font-headline-lg text-ink-dark mt-1">Diagnóstico Express</h2>
             <p class="font-body-md text-ink-dark-muted mt-1">Indica tu código postal y teléfono para simular una valoración técnica inmediata.</p>
           </div>
@@ -486,9 +503,6 @@
   <!-- Scripts -->
   <script src="assets/js/segmentController.js" defer></script>
   <script src="assets/js/segmentBootstrap.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
   <script src="assets/js/navigationController.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/formValidation.js" defer></script>

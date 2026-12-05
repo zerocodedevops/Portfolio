@@ -11,6 +11,7 @@ module.exports = {
         "mineral": "#F4F5F0",
         "mineral-dim": "#E6E8E0",
         "bio-emerald": "#10B981",
+        "bio-emerald-dark": "#047857",
         "bio-emerald-light": "#34D399",
         "ink-light": "#F4F5F0",
         "ink-muted": "#9CA8A1",

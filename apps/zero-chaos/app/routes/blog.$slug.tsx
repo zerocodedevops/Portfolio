@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { BlogPostTemplate } from "../../src/templates/BlogPostTemplate";
 import { blogPosts } from "../../src/clients/madrid-zerochaos/blog";
 

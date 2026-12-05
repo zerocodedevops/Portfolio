@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ShoppingBag, Star } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
@@ -7,23 +6,24 @@ import { addToCart } from "../store/cartSlice";
 
 interface ProductCardProps {
   readonly product: Product;
+  readonly prioritizeImage?: boolean;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  prioritizeImage = false,
+}: ProductCardProps) {
   const dispatch = useDispatch();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-soft hover:shadow-lg transition-all duration-300 border border-slate-100 dark:border-slate-800 flex flex-col h-full group"
-    >
+    <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-soft hover:shadow-lg transition-shadow duration-300 border border-slate-100 dark:border-slate-800 flex flex-col h-full group">
       <Link to={`producto/${product.id}`} className="block">
         <div className="relative aspect-square mb-4 bg-slate-50 dark:bg-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden cursor-pointer">
           <img
             src={product.image}
             alt={product.title}
-            loading="lazy"
+            loading={prioritizeImage ? "eager" : "lazy"}
+            fetchPriority={prioritizeImage ? "high" : "auto"}
             className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-500"
           />
           <div className="absolute top-2 right-2 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm flex items-center gap-1 text-xs font-medium text-slate-700 dark:text-slate-200">
@@ -69,6 +69,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,27 +1,49 @@
 import type { DashboardData } from "../types";
 
+const toCsvCell = (value: string | number) => {
+  const text = String(value);
+  const safeText = typeof value === "string" && /^[=+\-@]/.test(text.trimStart())
+    ? `'${text}`
+    : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+};
+
+const toCsvRow = (...values: Array<string | number>) => values.map(toCsvCell).join(",");
+
+const escapeHtml = (value: string | number) =>
+  String(value).replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+
 export const exportToCSV = (data: DashboardData) => {
   const csvRows: string[] = [
-    "Metric,Value,Change,Trend",
+    toCsvRow("Metric", "Value", "Change", "Trend"),
     ...Object.entries(data.kpi).map(
-      ([, kpi]) => `${kpi.title},${kpi.value},${kpi.change}%,${kpi.trend}`,
+      ([, kpi]) => toCsvRow(kpi.title, kpi.value, `${kpi.change}%`, kpi.trend),
     ),
     "",
-    "Date,Sales,Revenue",
+    toCsvRow("Date", "Sales", "Revenue"),
     ...data.salesTrend.map(
-      (item) => `${item.date},${item.sales},${item.revenue}`,
+      (item) => toCsvRow(item.date, item.sales, item.revenue),
     ),
     "",
-    "Device,Percentage",
-    ...data.revenueByDevice.map((item) => `${item.device},${item.value}%`),
+    toCsvRow("Device", "Percentage"),
+    ...data.revenueByDevice.map((item) => toCsvRow(item.device, `${item.value}%`)),
     "",
-    "Step,Count,Drop-off",
+    toCsvRow("Step", "Count", "Drop-off"),
     ...data.conversionFunnel.map(
-      (item) => `${item.name},${item.count},${item.dropOff || 0}%`,
+      (item) => toCsvRow(item.name, item.count, `${item.dropOff || 0}%`),
     ),
   ];
 
-  const csvContent = csvRows.join("\n");
+  const csvContent = `\uFEFF${csvRows.join("\r\n")}`;
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const link = document.createElement("a");
   const url = URL.createObjectURL(blob);
@@ -102,10 +124,10 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               ([, kpi]) => `
             <tr>
-              <td>${kpi.title}</td>
-              <td>${kpi.value}</td>
-              <td>${kpi.change}%</td>
-              <td>${kpi.trend}</td>
+              <td>${escapeHtml(kpi.title)}</td>
+              <td>${escapeHtml(kpi.value)}</td>
+              <td>${escapeHtml(kpi.change)}%</td>
+              <td>${escapeHtml(kpi.trend)}</td>
             </tr>
           `,
             )
@@ -125,9 +147,9 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.date}</td>
-              <td>$${item.sales}</td>
-              <td>$${item.revenue}</td>
+              <td>${escapeHtml(item.date)}</td>
+              <td>$${escapeHtml(item.sales)}</td>
+              <td>$${escapeHtml(item.revenue)}</td>
             </tr>
           `,
             )
@@ -146,8 +168,8 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.device}</td>
-              <td>${item.value}%</td>
+              <td>${escapeHtml(item.device)}</td>
+              <td>${escapeHtml(item.value)}%</td>
             </tr>
           `,
             )
@@ -167,9 +189,9 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.name}</td>
-              <td>${item.count.toLocaleString()}</td>
-              <td>${item.dropOff || 0}%</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.count.toLocaleString())}</td>
+              <td>${escapeHtml(item.dropOff || 0)}%</td>
             </tr>
           `,
             )

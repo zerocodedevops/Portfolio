@@ -17,8 +17,21 @@ const STATIC_DEMO_ROUTES = [
   "/proyectos/zeroplague/empresas-y-comunidades.html",
   "/proyectos/zeroplague/contacto.html",
   "/proyectos/zeroatelier/",
+  "/proyectos/zeroatelier.html",
   "/proyectos/zerorisk/",
+  "/proyectos/zerorisk.html",
 ];
+
+async function enforceStrictScriptPolicy(route: import("@playwright/test").Route) {
+  const response = await route.fetch();
+  await route.fulfill({
+    response,
+    headers: {
+      ...response.headers(),
+      "content-security-policy": "default-src 'self' data: https:; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; require-trusted-types-for 'script'; trusted-types dompurify",
+    },
+  });
+}
 
 test.describe("Portfolio — Forensic E2E Suite", () => {
   for (const route of PORTFOLIO_ROUTES) {
@@ -58,6 +71,29 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     });
   }
 
+  test("compatibility demo assets keep their real MIME types in the root build", async ({ request }) => {
+    const assets: Array<[string, string]> = [
+      ["/proyectos/jbarranco/fonts/fonts.css", "text/css"],
+      ["/proyectos/neighnet/stitch-tailwind.css", "text/css"],
+      ["/assets/projects/ecommerce/candle.webp", "image/webp"],
+      ["/assets/projects/ecommerce/coffee.webp", "image/webp"],
+      ["/assets/projects/ecommerce/notebook.webp", "image/webp"],
+      ["/proyectos/zeroplague/assets/css/styles.css", "text/css"],
+      ["/proyectos/tailwind.generated.css", "text/css"],
+      ["/proyectos/quoteConfig.js", "javascript"],
+      ["/proyectos/zeroatelier-csp.js", "javascript"],
+      ["/proyectos/zerorisk/zero-risk-tailwind.css", "text/css"],
+      ["/proyectos/contact-demo.js", "javascript"],
+      ["/proyectos/zero-risk-shader.js", "javascript"],
+    ];
+
+    for (const [path, expectedMime] of assets) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()["content-type"], path).toContain(expectedMime);
+    }
+  });
+
   test("ZeroShop local catalog adds a product to the persistent demo cart", async ({ page }) => {
     const dataRequests: string[] = [];
     page.on("request", (request) => {
@@ -74,6 +110,18 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await page.goto("/proyectos/zeroshop/", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("dialog", { name: "Preferencias de privacidad" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Catálogo" })).toBeVisible();
+    const productImages = page.locator("img");
+    await productImages.evaluateAll((images) => {
+      images.forEach((image) => {
+        if (image instanceof HTMLImageElement) image.loading = "eager";
+      });
+    });
+    await expect.poll(
+      () => productImages.evaluateAll((images) => images.filter(
+        (image) => !(image instanceof HTMLImageElement) || !image.complete || image.naturalWidth === 0,
+      ).length),
+      { timeout: 10_000 },
+    ).toBe(0);
     await page.getByRole("button", { name: "Añadir Mochila Urbana Impermeable - Eco Canvas a la cesta" }).click({ force: true });
     await page.getByRole("button", { name: "Abrir cesta \(1\)" }).click();
     await expect(page.getByRole("heading", { name: "Tu Cesta (1)" })).toBeVisible();
@@ -135,7 +183,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await page.getByRole("link", { name: "Reformas integrales" }).first().click();
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/reformas-integrales-madrid\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.getByRole("link", { name: "ZeroChaos, inicio" }).click();
+    await page.getByRole("link", { name: /zero chaos/i }).click();
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/?$/);
 
     await page.getByRole("link", { name: "Proyectos" }).first().click();
@@ -247,6 +295,8 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
 
   test("ZeroAtelier configurator and quote form stay local and validate required fields", async ({ page }) => {
     const dataRequests: string[] = [];
+    const pageErrors: string[] = [];
+    await page.route("**/proyectos/zeroatelier.html", enforceStrictScriptPolicy);
     await page.route(/https:\/\/(lh3\.googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());
     await page.route(/https:\/\/(maps\.googleapis\.com|www\.google\.com\/maps)\//, (route) => route.abort());
     await page.route("https://cdn.tailwindcss.com/**", (route) => route.fulfill({
@@ -257,7 +307,9 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     page.on("request", (request) => {
       if (["fetch", "xhr"].includes(request.resourceType())) dataRequests.push(request.url());
     });
-    await page.goto("/proyectos/zeroatelier/", { waitUntil: "domcontentloaded" });
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.goto("/proyectos/zeroatelier.html", { waitUntil: "domcontentloaded" });
+    expect(await page.locator("*[onclick], *[onchange], *[onsubmit]").count()).toBe(0);
 
     await page.locator("#configurador").getByRole("button", { name: "Wengué Oscuro" }).click();
     await page.locator("#configurador").getByRole("button", { name: "Crema" }).click();
@@ -296,12 +348,14 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await form.locator('button[type="submit"]').click();
     await expect(page.getByRole("heading", { name: "¡Solicitud simulada con éxito!" })).toBeVisible();
     expect(dataRequests).toEqual([]);
+    expect(pageErrors).toEqual([]);
     expect(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }))).toEqual({ local: [], session: [] });
   });
 
   test("ZeroRisk contact form validates inputs and confirms a local simulation only", async ({ page }) => {
     const dataRequests: string[] = [];
     const pageErrors: string[] = [];
+    await page.route("**/proyectos/zerorisk.html", enforceStrictScriptPolicy);
     await page.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());
     await page.route("https://cdn.tailwindcss.com/**", (route) => route.fulfill({
       status: 200,
@@ -313,7 +367,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
       if (["fetch", "xhr"].includes(request.resourceType())) dataRequests.push(request.url());
     });
 
-    await page.goto("/proyectos/zerorisk/", { waitUntil: "domcontentloaded" });
+    await page.goto("/proyectos/zerorisk.html", { waitUntil: "domcontentloaded" });
     const form = page.locator("#contact-advisory-form");
     const feedback = page.locator("#form-feedback");
     await expect(feedback).toBeHidden();
@@ -421,6 +475,13 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
   test("ZeroPlague home and B2B forms share the validator and stay local", async ({ page }) => {
     const dataRequests: string[] = [];
     const pageErrors: string[] = [];
+    await page.route("**/proyectos/zeroplague/**", async (route) => {
+      if (route.request().resourceType() !== "document") {
+        await route.continue();
+        return;
+      }
+      await enforceStrictScriptPolicy(route);
+    });
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("request", (request) => {
       if (["fetch", "xhr"].includes(request.resourceType())) dataRequests.push(request.url());
@@ -454,6 +515,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("link", { name: /proyectos/i }).first().click();
     await expect(page.getByText("NeighNet", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Zero Chaos", { exact: true }).first()).toBeVisible();
     await expect(page.locator("#tarifas")).toBeAttached();
@@ -556,5 +618,16 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(page.getByRole("row", { name: /Lucía Martín/ })).toContainText("Pendiente");
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+  });
+
+  test("portfolio navigation loads the deferred contact section on demand", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("section#home")).toBeVisible();
+    await expect(page.locator("#contacto")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Pedir presupuesto" }).click();
+    await expect(page).toHaveURL(/#contacto$/);
+    await expect(page.locator("#contacto")).toBeAttached({ timeout: 15_000 });
+    await expect(page.locator("#contacto")).toBeInViewport({ timeout: 15_000 });
   });
 });

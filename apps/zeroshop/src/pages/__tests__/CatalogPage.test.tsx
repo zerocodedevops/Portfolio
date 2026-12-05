@@ -4,7 +4,6 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "../../i18n";
 import { mockProducts } from "../../data/mockProducts";
-import { productsApi } from "../../services/productsApi";
 import { store } from "../../store/store";
 import CatalogPage from "../CatalogPage";
 
@@ -39,7 +38,6 @@ function renderCatalog() {
 }
 
 beforeEach(async () => {
-  store.dispatch(productsApi.util.resetApiState());
   await i18n.changeLanguage("es");
 });
 
@@ -49,10 +47,10 @@ afterEach(() => {
 });
 
 describe("CatalogPage", () => {
-  it("shows loading placeholders then filters products by case-insensitive title and category", async () => {
+  it("renders local products immediately and filters by case-insensitive title and category", async () => {
     renderCatalog();
-    expect(document.querySelectorAll(".animate-pulse")).toHaveLength(8);
-    expect(await screen.findByRole("heading", { name: mockProducts[0].title })).toBeVisible();
+    expect(document.querySelectorAll(".animate-pulse")).toHaveLength(0);
+    expect(screen.getByRole("heading", { name: mockProducts[0].title })).toBeVisible();
 
     fireEvent.change(screen.getByPlaceholderText("Buscar productos..."), {
       target: { value: "MOCHILA" },

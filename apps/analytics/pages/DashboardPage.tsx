@@ -1,15 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Bell, LogOut, Search, User } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { DashboardFilter } from "../components/DashboardFilter";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { LoginModal } from "../components/LoginModal";
 import { NotificationDropdown } from "../components/NotificationDropdown";
-import { PremiumConversionPieChart } from "../components/PremiumConversionPieChart";
 import { PremiumKPIStats } from "../components/PremiumKPIStats";
-import { PremiumRevenueBarChart } from "../components/PremiumRevenueBarChart";
-import { PremiumSalesLineChart } from "../components/PremiumSalesLineChart";
 import { SmartInsights } from "../components/SmartInsights";
 import { useDashboardMetrics } from "../hooks/useDashboardMetrics";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -22,6 +19,65 @@ import {
 } from "../utils/premiumTheme";
 
 type TabType = "Overview" | "Analytics" | "Finance" | "Strategy";
+
+const PremiumConversionPieChart = lazy(() =>
+  import("../components/PremiumConversionPieChart").then((module) => ({
+    default: module.PremiumConversionPieChart,
+  })),
+);
+const PremiumRevenueBarChart = lazy(() =>
+  import("../components/PremiumRevenueBarChart").then((module) => ({
+    default: module.PremiumRevenueBarChart,
+  })),
+);
+const PremiumSalesLineChart = lazy(() =>
+  import("../components/PremiumSalesLineChart").then((module) => ({
+    default: module.PremiumSalesLineChart,
+  })),
+);
+
+function DeferredDashboardChart({
+  children,
+  className,
+}: {
+  readonly children: ReactNode;
+  readonly className: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setIsNearViewport(true);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -96px 0px" },
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className={className}>
+      {isNearViewport ? (
+        <Suspense fallback={<div aria-hidden="true" className="min-h-[400px] rounded-2xl bg-white/[0.03]" />}>
+          {children}
+        </Suspense>
+      ) : (
+        <div aria-hidden="true" className="min-h-[400px]" />
+      )}
+    </div>
+  );
+}
 
 export default function DashboardPage() {
   const [range, setRange] = useState<DateRange>("7d");
@@ -185,7 +241,7 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="min-h-screen pb-20 selection:bg-lavender-500/30"
+      className="min-h-screen overflow-x-clip pb-20 selection:bg-lavender-500/30"
       style={{
         backgroundColor: premiumColors.background.primary,
         fontFamily: premiumTypography.fontFamily.body,
@@ -225,7 +281,7 @@ export default function DashboardPage() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`pb-1 transition-all duration-300 relative ${activeTab === tab ? "text-white opacity-100" : "opacity-40 hover:opacity-100"}`}
+                  className={`pb-1 transition-all duration-300 relative ${activeTab === tab ? "text-white opacity-100" : "opacity-70 hover:opacity-100"}`}
                 >
                   {tab}
                   {activeTab === tab && (
@@ -245,7 +301,8 @@ export default function DashboardPage() {
               <input
                 type="text"
                 placeholder="Search metrics..."
-                className="bg-transparent border-none outline-none text-xs w-48 placeholder:opacity-40"
+                aria-label="Search metrics"
+                className="bg-transparent border-none outline-none text-xs w-48 placeholder:opacity-40 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6A1E5]"
               />
             </div>
 
@@ -253,6 +310,9 @@ export default function DashboardPage() {
               <div className="relative">
                 <button
                   onClick={() => setIsNotifOpen(!isNotifOpen)}
+                  type="button"
+                  aria-label="Notifications"
+                  aria-expanded={isNotifOpen}
                   className={`p-2 rounded-full transition-colors relative z-20 ${isNotifOpen ? "bg-white/10" : "hover:bg-white/5"}`}
                 >
                   <Bell className="w-5 h-5 opacity-60" />
@@ -274,7 +334,7 @@ export default function DashboardPage() {
                   <p className="text-xs font-bold">
                     {currentUser?.name || "Guest"}
                   </p>
-                  <p className="text-[10px] opacity-40">
+                  <p className="text-[10px] opacity-70">
                     {currentUser?.email || "initializing..."}
                   </p>
                 </div>
@@ -294,9 +354,9 @@ export default function DashboardPage() {
                     </span>
                   </button>
 
-                  <button className="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-400 to-purple-600 flex items-center justify-center border border-white/10 overflow-hidden shadow-lg transition-transform hover:scale-105 active:scale-95">
+                  <div aria-hidden="true" className="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-400 to-purple-600 flex items-center justify-center border border-white/10 overflow-hidden shadow-lg">
                     <User className="w-6 h-6" />
-                  </button>
+                  </div>
 
                   <button
                     onClick={() => {
@@ -304,7 +364,8 @@ export default function DashboardPage() {
                       setCurrentUser(null);
                       setIsLoginOpen(true);
                     }}
-                    className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-[#1A1A1A] border border-white/10 flex items-center justify-center text-red-400 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                    aria-label="Log out"
+                    className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-[#1A1A1A] border border-white/10 flex items-center justify-center text-red-400 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shadow-lg"
                     title="Log Out"
                   >
                     <LogOut className="w-3 h-3" />
@@ -323,7 +384,7 @@ export default function DashboardPage() {
             >
               {activeTab}
             </h1>
-            <p className="text-sm opacity-40 max-w-md">{t("subtitle")}</p>
+            <p className="text-sm opacity-70 max-w-md">{t("subtitle")}</p>
           </div>
 
           <div className="w-full lg:w-auto relative z-20">
@@ -361,7 +422,7 @@ export default function DashboardPage() {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 min-h-0">
               <div className="xl:col-span-8 flex flex-col gap-6 min-h-0">
                 {shouldShowChart("salesTrend") && (
-                  <div className="min-h-[400px]">
+                  <DeferredDashboardChart className="min-h-[400px]">
                     <PremiumSalesLineChart
                       data={displayData?.salesTrend || []}
                       isLoading={isLoading}
@@ -374,12 +435,12 @@ export default function DashboardPage() {
                         )
                       }
                     />
-                  </div>
+                  </DeferredDashboardChart>
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-0">
                   {shouldShowChart("deviceDist") && (
-                    <div className="min-h-[400px]">
+                    <DeferredDashboardChart className="min-h-[400px]">
                       <PremiumConversionPieChart
                         data={displayData?.revenueByDevice || []}
                         isLoading={isLoading}
@@ -387,11 +448,11 @@ export default function DashboardPage() {
                           handleDrillDown("DEVICE_ENTITY", label, `${val}%`)
                         }
                       />
-                    </div>
+                    </DeferredDashboardChart>
                   )}
 
                   {shouldShowChart("funnel") && (
-                    <div className="min-h-[400px]">
+                    <DeferredDashboardChart className="min-h-[400px]">
                       <PremiumRevenueBarChart
                         data={displayData?.conversionFunnel || []}
                         isLoading={isLoading}
@@ -403,7 +464,7 @@ export default function DashboardPage() {
                           )
                         }
                       />
-                    </div>
+                    </DeferredDashboardChart>
                   )}
                 </div>
               </div>
@@ -448,13 +509,13 @@ export default function DashboardPage() {
                               {drillDownData.label}
                             </h3>
                           </div>
-                          <p className="text-xs opacity-40 uppercase tracking-widest">
+                          <p className="text-xs opacity-70 uppercase tracking-widest">
                             {drillDownData.type}
                           </p>
                         </div>
 
                         <div className="flex-1 flex flex-col justify-center text-center">
-                          <p className="text-[10px] uppercase tracking-[0.3em] mb-4 opacity-50">
+                          <p className="text-[10px] uppercase tracking-[0.3em] mb-4 opacity-70">
                             Signal Extraction
                           </p>
                           <h4
@@ -477,7 +538,7 @@ export default function DashboardPage() {
                         </div>
 
                         <div className="mt-12 p-4 rounded-3xl bg-white/5 border border-white/5">
-                          <p className="text-xs opacity-60 leading-relaxed italic">
+                          <p className="text-xs opacity-70 leading-relaxed italic">
                             "The analyzed segment shows high-performance
                             correlation with current market trends. Priority
                             extraction complete."
@@ -498,7 +559,7 @@ export default function DashboardPage() {
                       <h3 className="text-sm font-bold opacity-70 mb-2">
                         Detailed Analysis
                       </h3>
-                      <p className="opacity-30 text-xs leading-relaxed">
+                      <p className="opacity-70 text-xs leading-relaxed">
                         Select a data point from any chart to view detailed
                         drill-down metrics here.
                       </p>

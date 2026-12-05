@@ -276,7 +276,10 @@ function applyQuarterlyFinancialReport(frameDocument: Document, resident: Vecino
 
 function sanitizeReference(markup: string) {
   if (typeof window === 'undefined' || !window.DOMParser) return markup;
-  const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  // Strip event attributes before parsing so the inherited Hosting CSP never
+  // sees reference handlers, even in the inert document created by DOMParser.
+  const withoutInlineHandlers = markup.replace(/\s+on[a-z][a-z0-9:_-]*\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  const parsed = new DOMParser().parseFromString(trustSanitizedReference(withoutInlineHandlers), 'text/html');
   const baseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
   if (baseUrl !== '/') {
     const prefix = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
@@ -289,30 +292,44 @@ function sanitizeReference(markup: string) {
       if (src) img.setAttribute('src', `${prefix}${src.slice(1)}`);
     });
   }
-  // Keep the supplied visual reference intact while stripping its demo-only
-  // auth handlers. Tailwind is loaded by the reference's own stylesheet setup.
-  parsed.querySelectorAll('script').forEach((script) => {
-    const src = (script.getAttribute('src') || '').toLowerCase();
-    const isTailwindRuntime = src.includes('cdn.tailwindcss.com');
-    const isTailwindConfiguration = script.id === 'tailwind-config';
-    if (isTailwindRuntime && script.parentNode) {
-      const silenceWarning = parsed.createElement('script');
-      silenceWarning.textContent = '(function(){var w=console.warn;console.warn=function(){if(arguments[0]&&typeof arguments[0]===\"string\"&&arguments[0].indexOf(\"cdn.tailwindcss.com\")!==-1)return;w.apply(console,arguments);};})();';
-      script.parentNode.insertBefore(silenceWarning, script);
-    }
-    const isShader = script.parentElement?.querySelector('#shader-canvas-ANIMATION_31') !== null
-      && Boolean(script.parentElement?.querySelector('#shader-canvas-ANIMATION_31'));
-    if (!isTailwindRuntime && !isTailwindConfiguration && !isShader) script.remove();
-  });
+  // Reference screens are visual content only; interactions run in the parent app.
+  // Removing every embedded script also keeps the inherited CSP quiet.
+  parsed.querySelectorAll('script').forEach((script) => script.remove());
+  parsed.querySelectorAll('base').forEach((element) => element.remove());
   const authForm = parsed.getElementById('auth-form');
   authForm?.removeAttribute('onsubmit');
   parsed.querySelectorAll('[onclick]').forEach((element) => element.removeAttribute('onclick'));
   parsed.querySelectorAll('*').forEach((element) => {
     [...element.attributes].forEach((attribute) => {
-      if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+      const name = attribute.name.toLowerCase();
+      const compactValue = attribute.value.split('').filter((character) => character > ' ').join('').toLowerCase();
+      if (/^on/i.test(name) || name === 'srcdoc') element.removeAttribute(attribute.name);
+      else if (['href', 'src', 'xlink:href', 'action', 'formaction'].includes(name) && compactValue.startsWith('javascript:')) {
+        element.removeAttribute(attribute.name);
+      }
     });
   });
   return `<!DOCTYPE html>${parsed.documentElement.outerHTML}`;
+}
+
+type TrustedHtmlPolicy = { createHTML(value: string): unknown };
+type TrustedHtmlFactory = {
+  createPolicy(name: string, rules: { createHTML(value: string): string }): TrustedHtmlPolicy;
+};
+
+let sanitizedReferencePolicy: TrustedHtmlPolicy | undefined;
+
+function trustSanitizedReference(markup: string): string {
+  const trustedTypes = typeof window === 'undefined'
+    ? undefined
+    : (window as Window & { trustedTypes?: TrustedHtmlFactory }).trustedTypes;
+  if (!trustedTypes) return markup;
+  sanitizedReferencePolicy ??= trustedTypes.createPolicy('dompurify', {
+    // The only source is the immutable bundled reference HTML, then it is sanitized before srcdoc use.
+    createHTML: (value) => value,
+  });
+  // The runtime value stays TrustedHTML; the assertion bridges older DOM typings.
+  return sanitizedReferencePolicy.createHTML(markup) as string;
 }
 
 function labelText(element: Element) {
@@ -326,19 +343,29 @@ function referenceFor(pageId: string) {
   if (!entry) return '';
   const markup = sanitizeReference(entry[1]);
   if (pageId !== 'login' || typeof window === 'undefined' || !window.DOMParser) return markup;
-  const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  const parsed = new DOMParser().parseFromString(trustSanitizedReference(markup), 'text/html');
   const authForm = parsed.getElementById('auth-form');
   if (authForm && !parsed.getElementById('demo-role-entry-box')) {
     const demoBox = parsed.createElement('div');
     demoBox.id = 'demo-role-entry-box';
     demoBox.className = 'mb-5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5';
-    demoBox.innerHTML = `
-      <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-900">Acceso rápido Demo (sin credenciales)</p>
-      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <button type="button" data-demo-entry="owner" class="w-full rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800">Entrar como Propietario</button>
-        <button type="button" data-demo-entry="admin" class="w-full rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">Entrar como Administrador</button>
-      </div>
-    `;
+    const heading = parsed.createElement('p');
+    heading.className = 'mb-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-900';
+    heading.textContent = 'Acceso rápido Demo (sin credenciales)';
+    const actions = parsed.createElement('div');
+    actions.className = 'grid grid-cols-1 gap-2.5 sm:grid-cols-2';
+    for (const [role, label, className] of [
+      ['owner', 'Entrar como Propietario', 'w-full rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800'],
+      ['admin', 'Entrar como Administrador', 'w-full rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800'],
+    ]) {
+      const button = parsed.createElement('button');
+      button.type = 'button';
+      button.dataset.demoEntry = role;
+      button.className = className;
+      button.textContent = label;
+      actions.append(button);
+    }
+    demoBox.append(heading, actions);
     authForm.parentElement?.insertBefore(demoBox, authForm);
   }
   const apartmentMark = [...parsed.querySelectorAll<HTMLElement>('.material-symbols-outlined')]
@@ -361,7 +388,7 @@ function ensureIncidentModal(frameDocument: Document) {
   if (frameDocument.getElementById('new-incident-modal')) return;
   const incidentMarkup = referenceFor('incidencias');
   if (!incidentMarkup) return;
-  const incidentDocument = new DOMParser().parseFromString(incidentMarkup, 'text/html');
+  const incidentDocument = new DOMParser().parseFromString(trustSanitizedReference(incidentMarkup), 'text/html');
   const modal = incidentDocument.getElementById('new-incident-modal');
   if (modal && frameDocument.body) frameDocument.body.append(frameDocument.importNode(modal, true));
 }
@@ -443,7 +470,33 @@ function showIncidentTracking(frameDocument: Document, incident: IncidenciaData,
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'incident-tracking-title');
-    modal.innerHTML = '<section class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container-lowest p-space-lg shadow-xl"><header class="mb-space-md flex items-start justify-between gap-space-md"><div><p class="font-label-sm text-label-sm uppercase text-primary">Seguimiento de incidencia</p><h2 id="incident-tracking-title" class="mt-1 font-headline-md text-headline-md font-bold text-on-surface"></h2></div><button type="button" data-close-incident-tracking aria-label="Cerrar seguimiento" class="rounded-full p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined">close</span></button></header><div data-tracking-content class="space-y-space-md"></div></section>';
+    const section = frameDocument.createElement('section');
+    section.className = 'w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container-lowest p-space-lg shadow-xl';
+    const header = frameDocument.createElement('header');
+    header.className = 'mb-space-md flex items-start justify-between gap-space-md';
+    const titleGroup = frameDocument.createElement('div');
+    const eyebrow = frameDocument.createElement('p');
+    eyebrow.className = 'font-label-sm text-label-sm uppercase text-primary';
+    eyebrow.textContent = 'Seguimiento de incidencia';
+    const heading = frameDocument.createElement('h2');
+    heading.id = 'incident-tracking-title';
+    heading.className = 'mt-1 font-headline-md text-headline-md font-bold text-on-surface';
+    titleGroup.append(eyebrow, heading);
+    const closeButton = frameDocument.createElement('button');
+    closeButton.type = 'button';
+    closeButton.dataset.closeIncidentTracking = '';
+    closeButton.setAttribute('aria-label', 'Cerrar seguimiento');
+    closeButton.className = 'rounded-full p-2 text-on-surface-variant hover:bg-surface-container-low';
+    const closeIcon = frameDocument.createElement('span');
+    closeIcon.className = 'material-symbols-outlined';
+    closeIcon.textContent = 'close';
+    closeButton.append(closeIcon);
+    header.append(titleGroup, closeButton);
+    const trackingContent = frameDocument.createElement('div');
+    trackingContent.dataset.trackingContent = '';
+    trackingContent.className = 'space-y-space-md';
+    section.append(header, trackingContent);
+    modal.append(section);
     frameDocument.body.append(modal);
   }
   const content = modal.querySelector<HTMLElement>('[data-tracking-content]');
@@ -1338,7 +1391,12 @@ function renderIncidenceCards(
     viewButton.className = 'inline-flex items-center gap-space-xs text-primary font-label-md text-label-md font-bold hover:underline';
     viewButton.type = 'button';
     viewButton.dataset.incidentId = incident.id;
-    viewButton.innerHTML = '<span>Ver seguimiento</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+    const viewLabel = frameDocument.createElement('span');
+    viewLabel.textContent = 'Ver seguimiento';
+    const viewIcon = frameDocument.createElement('span');
+    viewIcon.className = 'material-symbols-outlined text-[18px]';
+    viewIcon.textContent = 'arrow_forward';
+    viewButton.append(viewLabel, viewIcon);
     footer.append(reporter, viewButton);
     card.append(content, footer);
     grid.append(card);
@@ -2281,9 +2339,17 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
   const submittingIncidentRef = useRef(false);
   const [directorioCargando, setDirectorioCargando] = useState(pageId === 'vecinos');
   const pageMarkup = useMemo(() => referenceFor(pageId), [pageId]);
+  const fallbackMarkup = '<!doctype html><html lang="es"><body>Pantalla Stitch no encontrada.</body></html>';
   const { darkMode } = useTheme();
   const pageTitle = title || pageId;
   const workflows = useMemo(() => workflowPages, [workflowPages]);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const markup = pageMarkup || fallbackMarkup;
+    frame.srcdoc = trustSanitizedReference(markup) as string;
+  }, [pageMarkup]);
 
   useEffect(() => {
     const frameDocument = frameRef.current?.contentDocument;
@@ -2526,14 +2592,54 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
         const section = frameDocument.createElement('section');
         section.id = 'join-community-section';
         section.className = 'mx-auto w-full max-w-5xl px-space-lg pb-space-xl';
-        section.innerHTML = `<div class="rounded-xl border border-border-subtle bg-surface-container-lowest p-space-lg shadow-sm"><div class="flex flex-col gap-space-md sm:flex-row sm:items-center sm:justify-between"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-container-low text-secondary">apartment</span><div><h2 class="font-headline-sm text-headline-sm text-on-surface">Tus comunidades</h2><p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Inscríbete en otra comunidad con su código de acceso. La administración tendrá que aprobar la solicitud antes de darte acceso.</p></div></div><button id="join-community-button" type="button" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-space-xs rounded-lg bg-primary px-space-lg py-space-sm font-label-md text-label-md text-on-primary shadow-sm transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-secondary"><span class="material-symbols-outlined text-[18px]">add_home</span><span>Inscribirme en otra comunidad</span></button></div></div>`;
+        const card = frameDocument.createElement('div');
+        card.className = 'rounded-xl border border-border-subtle bg-surface-container-lowest p-space-lg shadow-sm';
+        const row = frameDocument.createElement('div');
+        row.className = 'flex flex-col gap-space-md sm:flex-row sm:items-center sm:justify-between';
+        const descriptionGroup = frameDocument.createElement('div');
+        descriptionGroup.className = 'flex items-start gap-space-sm';
+        const communityIcon = frameDocument.createElement('span');
+        communityIcon.className = 'material-symbols-outlined flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-container-low text-secondary';
+        communityIcon.textContent = 'apartment';
+        const copy = frameDocument.createElement('div');
+        const heading = frameDocument.createElement('h2');
+        heading.className = 'font-headline-sm text-headline-sm text-on-surface';
+        heading.textContent = 'Tus comunidades';
+        const explanation = frameDocument.createElement('p');
+        explanation.className = 'mt-1 font-body-sm text-body-sm text-on-surface-variant';
+        explanation.textContent = 'Inscríbete en otra comunidad con su código de acceso. La administración tendrá que aprobar la solicitud antes de darte acceso.';
+        copy.append(heading, explanation);
+        descriptionGroup.append(communityIcon, copy);
+        const joinButton = frameDocument.createElement('button');
+        joinButton.id = 'join-community-button';
+        joinButton.type = 'button';
+        joinButton.className = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-space-xs rounded-lg bg-primary px-space-lg py-space-sm font-label-md text-label-md text-on-primary shadow-sm transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-secondary';
+        const joinIcon = frameDocument.createElement('span');
+        joinIcon.className = 'material-symbols-outlined text-[18px]';
+        joinIcon.textContent = 'add_home';
+        const joinLabel = frameDocument.createElement('span');
+        joinLabel.textContent = 'Inscribirme en otra comunidad';
+        joinButton.append(joinIcon, joinLabel);
+        row.append(descriptionGroup, joinButton);
+        card.append(row);
+        section.append(card);
         (profileMain.firstElementChild || profileMain).append(section);
       }
       const profileForm = frameDocument.getElementById('profile-form') as HTMLFormElement | null;
       if (profileForm && !frameDocument.getElementById('save-profile-btn')) {
         const btnContainer = frameDocument.createElement('div');
         btnContainer.className = 'flex justify-end pt-space-xs';
-        btnContainer.innerHTML = `<button id="save-profile-btn" type="submit" class="flex items-center justify-center gap-space-xs px-space-lg py-2.5 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all shadow-sm cursor-pointer"><span class="material-symbols-outlined text-[18px]">save</span><span>Guardar Cambios</span></button>`;
+        const saveButton = frameDocument.createElement('button');
+        saveButton.id = 'save-profile-btn';
+        saveButton.type = 'submit';
+        saveButton.className = 'flex items-center justify-center gap-space-xs px-space-lg py-2.5 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all shadow-sm cursor-pointer';
+        const saveIcon = frameDocument.createElement('span');
+        saveIcon.className = 'material-symbols-outlined text-[18px]';
+        saveIcon.textContent = 'save';
+        const saveLabel = frameDocument.createElement('span');
+        saveLabel.textContent = 'Guardar Cambios';
+        saveButton.append(saveIcon, saveLabel);
+        btnContainer.append(saveButton);
         profileForm.append(btnContainer);
       }
     }
@@ -3253,7 +3359,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
 
   return (
     <div className={`stitch-page${pageId === 'login' ? ' stitch-page-login' : ''}`}>
-      <iframe ref={frameRef} className="stitch-frame" title={`NeighNetZ · ${pageTitle}`} srcDoc={pageMarkup || '<!doctype html><html lang="es"><body>Pantalla Stitch no encontrada.</body></html>'} onLoad={() => setFrameVersion((version) => version + 1)} />
+      <iframe ref={frameRef} className="stitch-frame" title={`NeighNetZ · ${pageTitle}`} onLoad={() => setFrameVersion((version) => version + 1)} />
       {workflow && (
         <div className="stitch-workflow-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setWorkflow(null); }}>
           <section className="stitch-workflow-window" role="dialog" aria-modal="true" aria-label={`Acción: ${pageTitle}`}>

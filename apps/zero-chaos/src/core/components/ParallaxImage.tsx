@@ -5,6 +5,12 @@ interface ParallaxImageProps {
   alt: string;
   className?: string;
   strength?: number;
+  srcSet?: string;
+  sizes?: string;
+  fetchPriority?: "high" | "low" | "auto";
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
 }
 
 export const ParallaxImage = ({
@@ -12,6 +18,12 @@ export const ParallaxImage = ({
   alt,
   className = "",
   strength = 0.1,
+  srcSet,
+  sizes,
+  fetchPriority,
+  width,
+  height,
+  loading = "lazy",
 }: ParallaxImageProps) => {
   const imageRef = useRef<HTMLImageElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -47,5 +59,18 @@ export const ParallaxImage = ({
     };
   }, [motionAllowed, strength]);
 
-  return <img ref={imageRef} src={src} alt={alt} className={className} />;
+  return (
+    <img
+      ref={imageRef}
+      src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={alt}
+      className={className}
+      fetchPriority={fetchPriority}
+      width={width}
+      height={height}
+      loading={loading}
+    />
+  );
 };

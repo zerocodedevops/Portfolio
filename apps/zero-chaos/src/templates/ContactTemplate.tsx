@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { config } from "../clients/madrid-zerochaos/config";
 import { RootLayout } from "../core/layout/RootLayout";
 import { Reveal } from "../core/components/Reveal";

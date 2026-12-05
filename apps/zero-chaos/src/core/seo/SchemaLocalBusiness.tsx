@@ -1,3 +1,5 @@
+import { serializeJsonLd } from "./jsonLd";
+
 interface SchemaLocalBusinessProps {
   name: string;
   description: string;
@@ -43,7 +45,7 @@ export const SchemaLocalBusiness = ({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
 };

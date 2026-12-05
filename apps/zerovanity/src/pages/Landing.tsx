@@ -63,7 +63,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-[#FCF6BA] font-body selection:bg-[#BF953F] selection:text-black">
+    <div className="dark min-h-screen bg-background text-[#FCF6BA] font-body selection:bg-[#BF953F] selection:text-black">
       {/* Background Effects */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-[#BF953F]/10 to-transparent opacity-50" />
@@ -134,7 +134,7 @@ export default function Landing() {
           </button>
           <Link
             to="/proyectos/zerovanity/admin"
-            className="text-xs text-neutral-500 transition-colors hover:text-[#FCF6BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCF6BA]"
+            className="text-xs text-neutral-300 transition-colors hover:text-[#FCF6BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCF6BA]"
           >
             Acceso admin de la demo
           </Link>
@@ -317,7 +317,7 @@ export default function Landing() {
                     <span className="text-[#BF953F] text-xs uppercase tracking-widest font-bold">
                       {post.category}
                     </span>
-                    <span className="text-neutral-600 text-xs flex items-center gap-1">
+                    <span className="text-neutral-300 text-xs flex items-center gap-1">
                       • <Clock size={10} /> {post.readTime}
                     </span>
                   </div>
@@ -413,7 +413,7 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="relative z-10 w-full border-t border-white/5 mt-32 py-8 text-center">
-        <p className="text-neutral-600 text-xs uppercase tracking-widest">
+        <p className="text-neutral-300 text-xs uppercase tracking-widest">
           © 2026 Zero Salon.
         </p>
       </footer>
@@ -451,7 +451,7 @@ function FeatureCard({
     >
       <div className="mb-4">{icon}</div>
       <h3 className="font-heading text-xl text-[#FCF6BA] mb-2">{title}</h3>
-      <p className="text-neutral-500 text-sm leading-relaxed">{desc}</p>
+      <p className="text-neutral-300 text-sm leading-relaxed">{desc}</p>
     </div>
   );
 }

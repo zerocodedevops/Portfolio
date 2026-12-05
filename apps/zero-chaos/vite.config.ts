@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   base: "/reformas/",
   resolve: {
-    dedupe: ["react", "react-dom"],
+    dedupe: ["react", "react-dom", "react-router"],
   },
   server: {
     port: 5176,

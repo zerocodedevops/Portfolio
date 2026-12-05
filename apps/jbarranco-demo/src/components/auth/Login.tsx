@@ -181,7 +181,7 @@ function Login() {
         <div className="mt-7 text-center">
           <a
             href="/#projects"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-brand-blue transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-brand-blue transition-colors"
           >
             ← Volver al Portfolio
           </a>

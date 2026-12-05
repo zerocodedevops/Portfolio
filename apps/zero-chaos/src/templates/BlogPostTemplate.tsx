@@ -1,6 +1,6 @@
 import { RootLayout } from "../core/layout/RootLayout";
 import { BlogPost } from "../core/types";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 interface BlogPostTemplateProps {
   post: BlogPost;

@@ -1,20 +1,24 @@
-# 📈 Analytics Dashboard
+# Analytics Dashboard
 
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![Recharts](https://img.shields.io/badge/Recharts-%2322BC66.svg?style=for-the-badge&logo=Recharts&logoColor=white)
-![Zustand](https://img.shields.io/badge/Zustand-%2320232a.svg?style=for-the-badge&logo=react&logoColor=yellow)
+Dashboard analítico integrado en el portfolio de ZeroCode. Este directorio es un módulo React, no una aplicación Vite independiente: sus rutas se montan desde el router del portfolio y `apps/analytics` no declara un `index.html`, un `main.tsx` ni un script `dev`/`build` propios.
 
-Plataforma de inteligencia de negocio (BI) e inferencia analítica, desarrollada para centralizar y emitir informes gráficos enriquecidos y precisos.
+## Desarrollo
 
-## 📊 Capacidades Clave
-
-- **Renderizado de Gráficos Nativos:** Integración a fondo con `recharts` para barras, líneas, y dispersiones interactivas en tiempo real.
-- **Exportación de Documentos:** Reportes ejecutivos descargables en PNG o convertibles a PDF (`recharts-to-png`).
-- **Estado Súper-Ligero:** Manejo de variables globales analíticas con `zustand`, evitando la sobrecarga de Redux.
-
-## 🚀 Despliegue Local
+Desde la raíz del monorepo, inicia el portfolio:
 
 ```bash
-cd apps/analytics-dashboard
-npm run dev
+npm run dev:portfolio
 ```
+
+La ruta pública `/proyectos/analytics/**` está configurada actualmente para redirigir a `/`; por ello, el dashboard se puede montar mediante el harness de pruebas, pero no se presenta como ruta pública activa.
+
+## Comprobaciones de este módulo
+
+Desde la raíz del monorepo:
+
+```bash
+npm exec -- tsc --noEmit -p apps/analytics/tsconfig.json
+npm exec -- vitest run --config apps/analytics/vitest.config.ts
+```
+
+El proyecto consume las dependencias del workspace raíz. No ofrece actualmente scripts propios de lint, build o dev.

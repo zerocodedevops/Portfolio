@@ -66,10 +66,10 @@ describe("EcommerceLayout", () => {
     expect(i18n.language).toBe("es");
   });
 
-  it("opens and dismisses the simulated sign-in dialog", () => {
+  it("opens and dismisses the simulated sign-in dialog", async () => {
     renderLayout();
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
-    expect(screen.getByRole("heading", { name: "Iniciar Sesión" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Iniciar Sesión" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "¿No tienes cuenta? Regístrate" }));
     expect(screen.getByRole("heading", { name: "Crear Cuenta" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "¿Ya tienes cuenta? Inicia sesión" }));
@@ -77,13 +77,14 @@ describe("EcommerceLayout", () => {
     expect(screen.queryByRole("heading", { name: "Iniciar Sesión" })).not.toBeInTheDocument();
   });
 
-  it("shows cart quantity, persists login, then clears login on logout", () => {
-    vi.useFakeTimers();
+  it("shows cart quantity, persists login, then clears login on logout", async () => {
     renderLayout();
     act(() => store.dispatch(addToCart({ ...mockProducts[0] })));
     expect(screen.getByRole("button", { name: "Abrir cesta (1)" })).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
+    expect(await screen.findByLabelText("Usuario")).toBeVisible();
+    vi.useFakeTimers();
     fireEvent.change(screen.getByLabelText("Usuario"), { target: { value: "qa-user" } });
     fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "demo-password" } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar ahora" }));

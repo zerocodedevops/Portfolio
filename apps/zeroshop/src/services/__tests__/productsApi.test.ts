@@ -1,7 +1,12 @@
+import { configureStore } from "@reduxjs/toolkit";
 import { afterEach, describe, expect, it } from "vitest";
 import { mockProducts } from "../../data/mockProducts";
 import { productsApi } from "../productsApi";
-import { store } from "../../store/store";
+
+const store = configureStore({
+  reducer: { [productsApi.reducerPath]: productsApi.reducer },
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(productsApi.middleware),
+});
 
 afterEach(() => {
   store.dispatch(productsApi.util.resetApiState());

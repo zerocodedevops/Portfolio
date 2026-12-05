@@ -66,6 +66,7 @@ export default defineConfig({
     },
   },
   resolve: {
+    dedupe: ['react-router', 'react-router-dom'],
     alias: {
       '@': path.resolve(dirname, './src'),
       '@zerovanity': path.resolve(dirname, '../zerovanity/src'),
@@ -86,7 +87,7 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules')) {
-            if (id.includes('react-dom') || id.includes('react-router-dom')) {
+            if (id.includes('react-dom') || id.includes('react-router')) {
               return 'vendor-react';
             }
             if (id.includes('framer-motion')) {

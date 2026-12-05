@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import logo from "../../assets/brand/zerochaos-sello.webp";
+import { Link } from "react-router";
+import logo from "../../assets/brand/zerochaos-sello-192.webp";
 import { useZeroChaosPath } from "../hooks/useZeroChaosPath";
 
 export const Footer = () => {

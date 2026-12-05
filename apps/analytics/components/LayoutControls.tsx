@@ -33,6 +33,8 @@ export function LayoutControls({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={t("customize")}
+        aria-expanded={isOpen}
         className="flex items-center gap-2 p-2 hover:bg-white/5 transition-all duration-300 rounded-full"
       >
         <Settings2

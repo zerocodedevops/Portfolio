@@ -22,6 +22,14 @@ const markup = Object.entries(images).reduce(
   zeroDelayMarkup,
 );
 
+// The production CSP requires TrustedHTML. This value is bundled static markup,
+// with only build-time asset URLs substituted above; no user input is included.
+const trustedMarkup = window.trustedTypes
+  ? window.trustedTypes.createPolicy('zerocode-script-url', {
+      createHTML: (value) => value,
+    }).createHTML(markup)
+  : markup;
+
 export default function ZeroDelaySite() {
   const siteRef = useRef<HTMLDivElement>(null);
 
@@ -66,13 +74,12 @@ export default function ZeroDelaySite() {
           name="description"
           content="Mudanzas de hogar y oficina, guardamuebles y grupajes. Cuéntanos tu ruta para preparar una consulta."
         />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" />
       </Helmet>
       <div
         ref={siteRef}
         id="zero-delay-site"
         className="min-h-screen bg-surface font-body-md text-on-surface antialiased flex flex-col"
-        dangerouslySetInnerHTML={{ __html: markup }}
+        dangerouslySetInnerHTML={{ __html: trustedMarkup }}
       />
     </>
   );

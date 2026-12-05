@@ -276,13 +276,13 @@ describe("Contact form", () => {
 		vi.stubEnv("VITE_RECAPTCHA_SITE_KEY", "");
 		render(<Contact />);
 		expect(screen.getByRole("status")).toHaveTextContent(
-			"La protección antispam aún no está configurada.",
+			"El envío del formulario está pendiente de configurar la protección antispam.",
 		);
 		expect(
 			document.querySelector('a[href="https://wa.me/34912622712"]'),
 		).toBeInTheDocument();
 		expect(
-			screen.getByRole("button", { name: "Enviar consulta" }),
+			screen.getByRole("button", { name: "Formulario no disponible" }),
 		).toBeDisabled();
 	});
 });

@@ -1,32 +1,118 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout/Layout";
-import { AboutSection } from "@/components/sections/AboutSection";
 import { Hero } from "@/components/sections/Hero";
 import { ScrollJourneyOverlay } from "@/components/ui/ScrollJourneyOverlay";
-import {
-	HomeCapabilitiesSection,
-	HomeFaqSection,
-	HomeOfferSections,
-	HomePricingSection,
-	HomeProcessSections,
-} from "./HomeOfferSections";
-import { HomeProjectGallery } from "./HomeProjectGallery";
+
+const AboutSection = lazy(() =>
+	import("@/components/sections/AboutSection").then((m) => ({
+		default: m.AboutSection,
+	})),
+);
+const HomeProcessSections = lazy(() =>
+	import("./HomeOfferSections").then((m) => ({
+		default: m.HomeProcessSections,
+	})),
+);
+const HomeOfferSections = lazy(() =>
+	import("./HomeOfferSections").then((m) => ({
+		default: m.HomeOfferSections,
+	})),
+);
+const HomePricingSection = lazy(() =>
+	import("./HomeOfferSections").then((m) => ({
+		default: m.HomePricingSection,
+	})),
+);
+const HomeCapabilitiesSection = lazy(() =>
+	import("./HomeOfferSections").then((m) => ({
+		default: m.HomeCapabilitiesSection,
+	})),
+);
+const HomeFaqSection = lazy(() =>
+	import("./HomeOfferSections").then((m) => ({
+		default: m.HomeFaqSection,
+	})),
+);
+const HomeProjectGallery = lazy(() =>
+	import("./HomeProjectGallery").then((m) => ({
+		default: m.HomeProjectGallery,
+	})),
+);
 
 const Contact = lazy(() =>
 	import("@/components/sections/Contact").then((m) => ({ default: m.Contact })),
 );
+
+function DeferredHomeSection({
+	id,
+	active,
+	className,
+	children,
+}: {
+	readonly id: string;
+	readonly active: boolean;
+	readonly className: string;
+	readonly children: ReactNode;
+}) {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const [shouldLoad, setShouldLoad] = useState(active);
+
+	useEffect(() => {
+		if (active) setShouldLoad(true);
+	}, [active]);
+
+	useEffect(() => {
+		const container = containerRef.current;
+		if (!container || shouldLoad) return;
+		if (typeof IntersectionObserver === "undefined") {
+			setShouldLoad(true);
+			return;
+		}
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry?.isIntersecting) {
+					setShouldLoad(true);
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: "300px 0px" },
+		);
+		observer.observe(container);
+		return () => observer.disconnect();
+	}, [shouldLoad]);
+
+	return (
+		<div ref={containerRef} className={className} data-deferred-section={id}>
+			{shouldLoad ? <Suspense fallback={null}>{children}</Suspense> : null}
+		</div>
+	);
+}
+
 export default function Home() {
 	const { hash } = useLocation();
 
 	useEffect(() => {
 		if (!hash) return;
-		const timeout = globalThis.setTimeout(() => {
-			globalThis.document
-				.querySelector(hash)
-				?.scrollIntoView({ behavior: "smooth" });
-		}, 150);
+		let attempts = 0;
+		let timeout: ReturnType<typeof setTimeout>;
+		const scrollToHashTarget = () => {
+			const target = globalThis.document.querySelector(hash);
+			if (target) {
+				const reduceMotion = globalThis.matchMedia?.(
+					"(prefers-reduced-motion: reduce)",
+				).matches;
+				target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+				return;
+			}
+			if (attempts < 120) {
+				attempts += 1;
+				timeout = globalThis.setTimeout(scrollToHashTarget, 50);
+			}
+		};
+		timeout = globalThis.setTimeout(scrollToHashTarget, 150);
 		return () => globalThis.clearTimeout(timeout);
 	}, [hash]);
 
@@ -93,16 +179,42 @@ export default function Home() {
 			<ScrollJourneyOverlay />
 			<main>
 				<Hero />
-				<HomeProcessSections />
-				<HomeOfferSections />
-				<HomePricingSection />
-				<HomeCapabilitiesSection />
-				<AboutSection />
-				<HomeProjectGallery />
-				<HomeFaqSection />
 				<Suspense fallback={null}>
-					<Contact />
+					<HomeProcessSections />
 				</Suspense>
+				<Suspense fallback={null}>
+					<HomeOfferSections />
+				</Suspense>
+				<Suspense fallback={null}>
+					<HomePricingSection />
+				</Suspense>
+				<Suspense fallback={null}>
+					<HomeCapabilitiesSection />
+				</Suspense>
+				<DeferredHomeSection
+					id="sobre-mi"
+					active={hash === "#sobre-mi"}
+					className="min-h-[28rem] md:min-h-[29rem]"
+				>
+					<AboutSection />
+				</DeferredHomeSection>
+				<DeferredHomeSection
+					id="projects"
+					active={hash === "#projects"}
+					className="min-h-[290rem] md:min-h-[135rem]"
+				>
+					<HomeProjectGallery />
+				</DeferredHomeSection>
+				<Suspense fallback={null}>
+					<HomeFaqSection />
+				</Suspense>
+				<DeferredHomeSection
+					id="contacto"
+					active={hash === "#contacto"}
+					className="min-h-[51rem] md:min-h-[26rem]"
+				>
+					<Contact />
+				</DeferredHomeSection>
 			</main>
 		</Layout>
 	);

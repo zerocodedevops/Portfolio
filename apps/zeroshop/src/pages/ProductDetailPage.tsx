@@ -8,31 +8,16 @@ import {
   Star,
   Truck,
 } from "lucide-react";
-import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useGetProductByIdQuery } from "../services/productsApi";
+import { mockProducts } from "../data/mockProducts";
 import { addToCart } from "../store/cartSlice";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { data: product, isLoading } = useGetProductByIdQuery(id || "");
-
-  useEffect(() => {
-    if (product) {
-      document.title = `${product.title} | Zero Shop`;
-    }
-  }, [product]);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-[50vh] flex items-center justify-center">
-        Cargando producto...
-      </div>
-    );
-  }
+  const product = mockProducts.find((item) => item.id === Number(id));
 
   if (!product) {
     return <div className="text-center py-20">Producto no encontrado</div>;

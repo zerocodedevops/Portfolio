@@ -11,43 +11,65 @@ afterEach(() => {
 });
 
 describe("HomeProjectGallery", () => {
-	it("renders J.Barranco real case and NeighNet without a space", () => {
+	it("renders the J.Barranco real case and NeighNet without a space", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
 			</MemoryRouter>,
 		);
 
-		expect(screen.getByRole("heading", { name: "J.Barranco" })).toBeVisible();
+		expect(screen.getAllByRole("heading", { name: /J\.Barranco/ })).toHaveLength(2);
+		expect(screen.getAllByRole("heading", { name: /J\.Barranco/ })[0]).toBeVisible();
 		expect(screen.getByText("NeighNet")).toBeVisible();
 		expect(screen.queryByText("Neigh Net")).not.toBeInTheDocument();
 	});
 
-	it("connects J.Barranco to its live site and all eight demos to their local routes", () => {
+	it("connects J.Barranco and all nine demos to their published routes", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
 			</MemoryRouter>,
 		);
 
-		const publicLink = screen.getByRole("link", { name: /Ver caso real/ });
+		const publicLink = screen.getByRole("link", { name: /Visitar web/ });
 		expect(publicLink).toHaveAttribute("href", "https://jbarrancolimpieza.com");
 		expect(publicLink).toHaveAttribute("target", "_blank");
 		expect(publicLink).toHaveAttribute("rel", "noopener noreferrer");
 
+		const erpLink = screen.getByRole("link", { name: /Explorar demo/ });
+		expect(erpLink).toHaveAttribute("href", "/proyectos/jbarranco");
+
 		const expectedDemos = [
-			["Zero Plague", "/proyectos/zero-breakdown"],
-			["Zero Atelier", "/proyectos/zero-chaos"],
-			["NeighNet", "/proyectos/zerodelay"],
-			["ZeroDelay", "/proyectos/zerodelay"],
-			["ZeroChaos", "/proyectos/zero-chaos"],
-			["ZeroShop", "/proyectos/zeroshop"],
-			["ZeroRisk", "/proyectos/zero-breakdown"],
-			["ZeroVanity", "/proyectos/zerovanity"],
+			["Zero Chaos", "/proyectos/zero-chaos"],
+			["Zero Delay", "/proyectos/zerodelay"],
+			["Zero Shop", "/proyectos/zeroshop"],
+			["Zero Vanity", "/proyectos/zerovanity"],
+			["Zero Breakdown", "/proyectos/zero-breakdown"],
+			["Zero Risk", "/proyectos/zerorisk.html"],
+			["Zero Atelier", "/proyectos/zeroatelier.html"],
+			["Zero Plague", "/proyectos/zeroplague/index.html"],
+			["NeighNet", "/proyectos/neighnet"],
 		] as const;
 
 		for (const [name, href] of expectedDemos) {
-			expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+			expect(screen.getByRole("link", { name: new RegExp(name) })).toHaveAttribute(
+				"href",
+				href,
+			);
+		}
+	});
+
+	it("defers all nine below-the-fold demo previews", () => {
+		render(
+			<MemoryRouter>
+				<HomeProjectGallery />
+			</MemoryRouter>,
+		);
+
+		const previews = screen.getAllByRole("img", { name: /^Vista previa de / });
+		expect(previews).toHaveLength(9);
+		for (const preview of previews) {
+			expect(preview).toHaveAttribute("loading", "lazy");
 		}
 	});
 });

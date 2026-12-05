@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import Contacto, { meta } from "../../app/routes/contacto";
 import Home, { meta as homeMeta } from "../../app/routes/_index";
 import Integrales, { meta as integralesMeta } from "../../app/routes/reformas-integrales-madrid";
@@ -86,7 +86,8 @@ describe("React Router contact route integration", () => {
 
     const mobileNavigation = screen.getByRole("navigation", { name: "Navegación móvil" });
     expect(within(mobileNavigation).getByRole("link", { name: "Servicios" })).toHaveAttribute("href", "/reformas/#servicios");
-    await user.click(within(mobileNavigation).getByRole("button", { name: "Cerrar menú" }));
+    const mobileDialog = screen.getByRole("dialog", { name: "Menú de navegación" });
+    await user.click(within(mobileDialog).getByRole("button", { name: "Cerrar menú" }));
     expect(screen.getByRole("button", { name: "Abrir menú" })).toHaveAttribute("aria-expanded", "false");
     expect(document.body.style.overflow).toBe("");
   });

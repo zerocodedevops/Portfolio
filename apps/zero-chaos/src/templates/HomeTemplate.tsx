@@ -1,10 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { RootLayout } from "../core/layout/RootLayout";
 import { servicios } from "../clients/madrid-zerochaos/servicios";
 import { Reveal } from "../core/components/Reveal";
 import { ParallaxImage } from "../core/components/ParallaxImage";
 import { useZeroChaosPath } from "../core/hooks/useZeroChaosPath";
 import atelierImage from "../assets/inspiration/atelier.webp";
+import atelierImage960 from "../assets/inspiration/atelier-960.webp";
+import atelierImage1440 from "../assets/inspiration/atelier-1440.webp";
 import kitchenImage from "../assets/inspiration/cocina.webp";
 import materialImage from "../assets/inspiration/materia.webp";
 
@@ -50,18 +52,24 @@ export const HomeTemplate = () => {
       <div className="zc-hero__image" aria-hidden="true">
         <ParallaxImage
           src={atelierImage}
+          srcSet={`${atelierImage960} 960w, ${atelierImage1440} 1440w, ${atelierImage} 2000w`}
+          sizes="100vw"
           alt=""
           className="zc-hero__photo"
           strength={0.12}
+          fetchPriority="high"
+          loading="eager"
+          width={2000}
+          height={1360}
         />
       </div>
       <div className="zc-hero__shade" aria-hidden="true" />
       <div className="zc-hero__grain" aria-hidden="true" />
       <div className="zc-shell zc-hero__content">
-        <p className="zc-eyebrow zc-eyebrow--light zc-enter zc-enter--1">
+        <p className="zc-eyebrow zc-eyebrow--light">
           Reformas integrales · Madrid
         </p>
-        <h1 className="zc-display zc-enter zc-enter--2">
+        <h1 className="zc-display">
           El espacio que imaginas.
           <br />
           <em>La obra, bajo control.</em>
@@ -118,7 +126,7 @@ export const HomeTemplate = () => {
           </div>
         </Reveal>
       </div>
-      <div className="zc-marquee" aria-label="Diseño, materia, oficio">
+      <div className="zc-marquee" aria-hidden="true">
         <div className="zc-marquee__track" aria-hidden="true">
           {[0, 1].map((copy) => (
             <span key={copy}>DISEÑO <i>✳</i> MATERIA <i>✳</i> OFICIO <i>✳</i> CALMA <i>✳</i> </span>

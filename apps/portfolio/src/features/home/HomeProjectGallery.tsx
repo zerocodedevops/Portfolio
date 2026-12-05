@@ -186,7 +186,7 @@ export function HomeProjectGallery() {
 				</div>
 
 				<div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-					{demoProjects.map((project, index) => (
+					{demoProjects.map((project) => (
 						<a
 							key={project.name}
 							href={project.href}
@@ -201,7 +201,7 @@ export function HomeProjectGallery() {
 									width={project.imageWidth}
 									height={project.imageHeight}
 									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-									loading={index < 3 ? "eager" : "lazy"}
+									loading="lazy"
 									decoding="async"
 								/>
 								<span className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#E50924] via-[#FFC629] to-[#E50924]" aria-hidden="true" />

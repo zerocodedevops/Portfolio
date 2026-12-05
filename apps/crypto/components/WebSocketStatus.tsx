@@ -19,7 +19,7 @@ export function WebSocketStatus({ isConnected }: WebSocketStatusProps) {
           : `${cryptoTheme.colors.chart.primary}20`,
         color: isConnected
           ? cryptoTheme.colors.status.bullish
-          : cryptoTheme.colors.chart.primary,
+          : cryptoTheme.colors.text.secondary,
         border: `1px solid ${isConnected ? cryptoTheme.colors.status.bullish : cryptoTheme.colors.chart.primary}`,
       }}
     >

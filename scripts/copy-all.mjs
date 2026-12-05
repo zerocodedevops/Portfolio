@@ -24,3 +24,9 @@ await cp(path.join(root, 'apps/zerorisk'), path.join(output, 'proyectos/zerorisk
 // Compatibilidad con URLs directas previas
 await cp(path.join(root, 'apps/zeroatelier/index.html'), path.join(output, 'proyectos/zeroatelier.html'));
 await cp(path.join(root, 'apps/zerorisk/index.html'), path.join(output, 'proyectos/zerorisk.html'));
+await cp(path.join(root, 'apps/zerorisk/zero-risk-shader.js'), path.join(output, 'proyectos/zero-risk-shader.js'));
+// Los HTML de compatibilidad viven directamente en /proyectos/ y cargan estos scripts relativos.
+await cp(path.join(root, 'apps/zeroatelier/tailwind.generated.css'), path.join(output, 'proyectos/tailwind.generated.css'));
+await cp(path.join(root, 'apps/zeroatelier/quoteConfig.js'), path.join(output, 'proyectos/quoteConfig.js'));
+await cp(path.join(root, 'apps/zeroatelier/zeroatelier-csp.js'), path.join(output, 'proyectos/zeroatelier-csp.js'));
+await cp(path.join(root, 'apps/zerorisk/contact-demo.js'), path.join(output, 'proyectos/contact-demo.js'));

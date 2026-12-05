@@ -205,9 +205,9 @@ export function SmartInsights({ data, isLoading = false }: SmartInsightsProps) {
                     {insight.title}
                   </h4>
                   <p
-                    className="text-xs leading-relaxed opacity-60"
+                    className="text-xs leading-relaxed opacity-70"
                     style={{
-                      color: premiumColors.accent.grey,
+                      color: premiumColors.accent.white,
                       fontFamily: premiumTypography.fontFamily.body,
                     }}
                   >

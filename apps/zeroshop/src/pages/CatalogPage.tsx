@@ -2,10 +2,7 @@ import { Filter, Mic, Search } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ProductCard from "../components/ProductCard";
-import {
-  useGetCategoriesQuery,
-  useGetProductsQuery,
-} from "../services/productsApi";
+import { mockProducts } from "../data/mockProducts";
 
 interface SpeechRecognitionEvent extends Event {
   results: {
@@ -25,21 +22,8 @@ interface SpeechRecognition extends EventTarget {
   onend: () => void;
 }
 
-const SKELETON_IDS = [
-  "skel-a",
-  "skel-b",
-  "skel-c",
-  "skel-d",
-  "skel-e",
-  "skel-f",
-  "skel-g",
-  "skel-h",
-] as const;
-
 export default function CatalogPage() {
   const { t } = useTranslation();
-  const { data: products, isLoading } = useGetProductsQuery();
-  const { data: categories } = useGetCategoriesQuery();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isListening, setIsListening] = useState(false);
@@ -80,7 +64,8 @@ export default function CatalogPage() {
     }
   };
 
-  const filteredProducts = products?.filter((product) => {
+  const categories = Array.from(new Set(mockProducts.map((product) => product.category)));
+  const filteredProducts = mockProducts.filter((product) => {
     const matchesSearch = product.title
       .toLowerCase()
       .includes(search.toLowerCase());
@@ -133,6 +118,7 @@ export default function CatalogPage() {
           <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <select
+              aria-label="Filtrar por categoría"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="pl-10 pr-8 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none cursor-pointer capitalize w-full sm:w-48 dark:text-white"
@@ -149,36 +135,21 @@ export default function CatalogPage() {
       </div>
 
       {/* Grid */}
-      {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SKELETON_IDS.map((id) => (
-            <div
-              key={id}
-              className="bg-white dark:bg-slate-900 rounded-2xl p-4 h-[400px] animate-pulse border border-slate-100 dark:border-slate-800"
-            >
-              <div className="w-full h-48 bg-slate-100 dark:bg-slate-800 rounded-xl mb-4" />
-              <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-1/4 mb-2" />
-              <div className="h-6 bg-slate-100 dark:bg-slate-800 rounded w-3/4 mb-4" />
-              <div className="mt-auto pt-4 flex justify-between">
-                <div className="h-6 bg-slate-100 dark:bg-slate-800 rounded w-1/3" />
-                <div className="h-8 bg-slate-100 dark:bg-slate-800 rounded w-8" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProducts?.map((product) => (
-            <ProductCard key={product.id} product={product} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filteredProducts.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              prioritizeImage={index === 0}
+            />
           ))}
 
-          {filteredProducts?.length === 0 && (
+          {filteredProducts.length === 0 && (
             <div className="col-span-full py-20 text-center text-slate-400">
               {t("catalog.noResults")}
             </div>
           )}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

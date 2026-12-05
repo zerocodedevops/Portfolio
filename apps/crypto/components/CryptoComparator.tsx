@@ -46,6 +46,7 @@ export function CryptoComparator() {
         {/* Selector A */}
         <div className="relative">
           <select
+            aria-label="First cryptocurrency to compare"
             value={coinA}
             onChange={(e) => setCoinA(e.target.value)}
             className="w-full p-2 pl-8 rounded-lg outline-none appearance-none cursor-pointer text-sm font-bold"
@@ -67,6 +68,7 @@ export function CryptoComparator() {
         {/* Selector B */}
         <div className="relative">
           <select
+            aria-label="Second cryptocurrency to compare"
             value={coinB}
             onChange={(e) => setCoinB(e.target.value)}
             className="w-full p-2 pl-8 rounded-lg outline-none appearance-none cursor-pointer text-sm font-bold"

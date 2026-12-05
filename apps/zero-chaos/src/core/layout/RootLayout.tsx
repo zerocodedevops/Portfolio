@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ContactFloat } from "../components/WhatsAppFloat";
@@ -24,7 +24,7 @@ export const RootLayout = ({ children }: RootLayoutProps) => {
 
   return (
     <div className="zc-page flex min-h-screen flex-col">
-      <Header clientName="ZeroChaos" />
+      <Header />
       <main className="flex-grow">{children}</main>
       <Footer />
       <ContactFloat />

@@ -35,7 +35,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
           backdropFilter: "blur(10px)",
         }}
       >
-        <p className="text-[10px] font-bold uppercase tracking-widest opacity-40">
+        <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">
           {label}
         </p>
         <div className="space-y-2">

@@ -11,17 +11,23 @@ export function Hero() {
 			className="relative overflow-hidden border-b border-white/10 bg-[#07182D] pt-24 pb-16 text-[#F7F2E9] md:pt-28 md:pb-20 lg:flex lg:min-h-[600px] lg:items-center"
 		>
 			{/* Imagen de fondo WebP con mapa luminoso de España y ondas patrióticas */}
-			<img
-				src="/assets/redesign/hero-spain-bg.webp"
-				srcSet="/assets/redesign/hero-spain-bg-w480.webp 480w, /assets/redesign/hero-spain-bg-w960.webp 960w, /assets/redesign/hero-spain-bg-w1920.webp 1920w, /assets/redesign/hero-spain-bg-w3168.webp 3168w"
-				sizes="100vw"
-				alt=""
-				aria-hidden="true"
-				width={3168}
-				height={1344}
-				className="pointer-events-none absolute inset-x-0 top-16 h-52 w-full object-contain object-center sm:h-64 lg:inset-0 lg:h-full lg:object-cover lg:object-right"
-				fetchPriority="high"
-			/>
+			<picture className="contents">
+				<source
+					media="(max-width: 640px)"
+					srcSet="/assets/redesign/hero-spain-bg-w480.webp"
+				/>
+				<img
+					src="/assets/redesign/hero-spain-bg.webp"
+					srcSet="/assets/redesign/hero-spain-bg-w480.webp 480w, /assets/redesign/hero-spain-bg-w960.webp 960w, /assets/redesign/hero-spain-bg-w1920.webp 1920w, /assets/redesign/hero-spain-bg-w3168.webp 3168w"
+					sizes="100vw"
+					alt=""
+					aria-hidden="true"
+					width={3168}
+					height={1344}
+					className="pointer-events-none absolute inset-x-0 top-16 h-52 w-full object-contain object-center sm:h-64 lg:inset-0 lg:h-full lg:object-cover lg:object-right"
+					fetchPriority="high"
+				/>
+			</picture>
 			{/* Velo de contraste: vertical en móvil para integrar el mapa arriba, horizontal en escritorio */}
 			<div
 				aria-hidden="true"

@@ -11,6 +11,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    exclude: ["**/node_modules/**", "**/coverage/**", "**/tests/e2e/**", "**/test-results/**"],
     setupFiles: ["@testing-library/jest-dom/vitest"],
     coverage: {
       provider: "v8",

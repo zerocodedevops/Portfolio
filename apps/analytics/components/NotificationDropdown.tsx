@@ -117,7 +117,7 @@ export function NotificationDropdown({
                     >
                       {notif.title}
                     </p>
-                    <p className="text-[10px] opacity-40 uppercase tracking-tighter">
+                    <p className="text-[10px] opacity-70 uppercase tracking-tighter">
                       {notif.time}
                     </p>
                   </div>

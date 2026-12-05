@@ -23,6 +23,7 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
     ({ window } = dom);
     ({ document } = window);
     window.eval(`${quoteConfigSource}\nwindow.ZeroAtelierQuoteConfig = ZeroAtelierQuoteConfig;`);
+    window.HTMLElement.prototype.scrollIntoView = () => {};
     document.getElementById('contacto').scrollIntoView = () => {};
   });
 

@@ -78,7 +78,7 @@ export function DateRangePicker({
             }}
           >
             <div className="p-2">
-              <p className="text-[10px] font-bold tracking-widest mb-3 uppercase opacity-40">
+              <p className="text-[10px] font-bold tracking-widest mb-3 uppercase opacity-70">
                 {t("quickSelect")}
               </p>
               <div className="grid grid-cols-1 gap-1">

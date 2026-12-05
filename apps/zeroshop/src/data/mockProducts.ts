@@ -8,7 +8,7 @@ export const mockProducts: Product[] = [
     description:
       "Tu compañera perfecta para el día a día. Fabricada con loneta impermeable reciclada, ofrece compartimento acolchado para portátil (hasta 15 pulgadas) y acabados en piel vegana.",
     category: "accesorios",
-    image: "/assets/projects/ecommerce/backpack.webp",
+      image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/backpack.webp`,
     rating: { rate: 4.5, count: 120 },
   },
   {
@@ -18,7 +18,7 @@ export const mockProducts: Product[] = [
     description:
       "Camiseta de algodón 100% orgánico con tacto sedoso y corte regular. Una prenda esencial para cualquier ocasión, resistente y con tintes ecológicos.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/tshirt.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/tshirt.webp`,
     rating: { rate: 4.7, count: 259 },
   },
   {
@@ -28,7 +28,7 @@ export const mockProducts: Product[] = [
     description:
       "Perfecta para entretiempo. Diseño versátil con forro transpirable y bolsillos interiores seguros.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/jacket.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/jacket.webp`,
     rating: { rate: 4.8, count: 500 },
   },
   {
@@ -38,7 +38,7 @@ export const mockProducts: Product[] = [
     description:
       "Pieza artesanal elaborada con cuentas de piedra natural y cierre ajustable de plata de ley 925.",
     category: "joyeria",
-    image: "/assets/projects/ecommerce/bracelet.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/bracelet.webp`,
     rating: { rate: 4.4, count: 430 },
   },
   {
@@ -48,7 +48,7 @@ export const mockProducts: Product[] = [
     description:
       "Diseño sobrio y elegante con acabado pulido satinado. Hecho a mano por maestros orfebres locales.",
     category: "joyeria",
-    image: "/assets/projects/ecommerce/ring.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/ring.webp`,
     rating: { rate: 4.9, count: 400 },
   },
   {
@@ -58,7 +58,7 @@ export const mockProducts: Product[] = [
     description:
       "Vela vegetal vertida a mano en cera de soja 100% natural. Mecha de algodón ecológico, combustión limpia de más de 45 horas y fragancia suave libre de tóxicos.",
     category: "hogar",
-    image: "/assets/projects/ecommerce/candle.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/candle.webp`,
     rating: { rate: 4.8, count: 160 },
   },
   {
@@ -68,7 +68,7 @@ export const mockProducts: Product[] = [
     description:
       "Tueste artesanal medio con notas florales a bergamota y jazmín. Cultivo de comercio justo y recolección manual a más de 1.900m de altitud.",
     category: "gourmet",
-    image: "/assets/projects/ecommerce/coffee.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/coffee.webp`,
     rating: { rate: 4.9, count: 250 },
   },
   {
@@ -78,7 +78,7 @@ export const mockProducts: Product[] = [
     description:
       "Corte ajustado contemporáneo con forro suave y cremalleras metálicas resistentes. Estilo atemporal.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/biker_jacket.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/biker_jacket.webp`,
     rating: { rate: 4.7, count: 340 },
   },
   {
@@ -88,7 +88,7 @@ export const mockProducts: Product[] = [
     description:
       "Aislamiento térmico ultraligero y repelente al agua. Máximo confort para los días más fríos.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/winter_jacket.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/winter_jacket.webp`,
     rating: { rate: 4.8, count: 235 },
   },
   {
@@ -98,7 +98,7 @@ export const mockProducts: Product[] = [
     description:
       "Un básico de fondo de armario con doble botonadura y cinturón ajustable.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/trench_coat.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/trench_coat.webp`,
     rating: { rate: 4.6, count: 679 },
   },
   {
@@ -108,7 +108,7 @@ export const mockProducts: Product[] = [
     description:
       "Caja de acero inoxidable cepillado con correa de cuero intercambiable y maquinaria de cuarzo de alta precisión.",
     category: "accesorios",
-    image: "/assets/projects/ecommerce/smartwatch.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/smartwatch.webp`,
     rating: { rate: 4.9, count: 120 },
   },
   {
@@ -118,7 +118,7 @@ export const mockProducts: Product[] = [
     description:
       "Encuadernación artesanal con papel de 120g libre de ácido. Perfecto para bocetos, bullet journal o anotaciones de proyectos.",
     category: "papeleria",
-    image: "/assets/projects/ecommerce/notebook.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/notebook.webp`,
     rating: { rate: 4.8, count: 180 },
   },
   {
@@ -128,7 +128,7 @@ export const mockProducts: Product[] = [
     description:
       "Sudadera minimalista de tacto ultrasuave con certificado GOTS. Corte relajado, colores neutros y acabados reforzados en cuello y puños.",
     category: "ropa",
-    image: "/assets/projects/ecommerce/hoodie_debug.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/hoodie_debug.webp`,
     rating: { rate: 4.6, count: 85 },
   },
   {
@@ -138,7 +138,7 @@ export const mockProducts: Product[] = [
     description:
       "Sonido balanceado de alta fidelidad, cancelación pasiva de ruido y hasta 24 horas de autonomía con estuche de carga.",
     category: "accesorios",
-    image: "/assets/projects/ecommerce/headphones.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/headphones.webp`,
     rating: { rate: 4.8, count: 520 },
   },
   {
@@ -148,7 +148,7 @@ export const mockProducts: Product[] = [
     description:
       "Diseño ergonómico y estilizado, cremalleras ocultas y bolsillo antirrobo en la espalda. Ideal para viajes diarios.",
     category: "accesorios",
-    image: "/assets/projects/ecommerce/backpack_tech.webp",
+    image: `${import.meta.env.BASE_URL}assets/projects/ecommerce/backpack_tech.webp`,
     rating: { rate: 4.7, count: 210 },
   },
 ];

@@ -1,19 +1,21 @@
 import { LogOut, Moon, ShoppingBag, ShoppingCart, Sun, User } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, Outlet } from "react-router-dom";
-import AuthModal from "../components/AuthModal";
-import CartSidebar from "../components/CartSidebar";
 import ScrollToTop from "../components/ScrollToTop";
 import { logout } from "../store/authSlice";
 import { toggleCart } from "../store/cartSlice";
 import type { RootState } from "../store/store";
 
+const AuthModal = lazy(() => import("../components/AuthModal"));
+const CartSidebar = lazy(() => import("../components/CartSidebar"));
+
 function Navbar() {
   const dispatch = useDispatch();
   const { i18n } = useTranslation();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [hasOpenedAuth, setHasOpenedAuth] = useState(false);
   const [isDark, setIsDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
   );
@@ -110,7 +112,11 @@ function Navbar() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => setIsAuthOpen(true)}
+                onClick={() => {
+                  setHasOpenedAuth(true);
+                  setIsAuthOpen(true);
+                }}
+                  aria-label="Entrar"
                   className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all"
                 >
                   <User className="w-5 h-5" />
@@ -136,15 +142,32 @@ function Navbar() {
         </div>
       </nav>
 
-      <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+      {hasOpenedAuth ? (
+        <Suspense
+          fallback={(
+            <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="status" aria-live="polite">
+              <span className="rounded-xl bg-white px-5 py-4 text-sm text-slate-700 shadow-xl">Cargando acceso…</span>
+            </div>
+          )}
+        >
+          <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+        </Suspense>
+      ) : null}
     </>
   );
 }
 
 export default function EcommerceLayout() {
+  const isCartOpen = useSelector((state: RootState) => state.cart.isOpen);
+  const [hasOpenedCart, setHasOpenedCart] = useState(false);
+
   useEffect(() => {
     document.title = "Catálogo | Zero Shop";
   }, []);
+
+  useEffect(() => {
+    if (isCartOpen) setHasOpenedCart(true);
+  }, [isCartOpen]);
 
   return (
     <>
@@ -154,7 +177,17 @@ export default function EcommerceLayout() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Outlet />
         </main>
-        <CartSidebar />
+        {isCartOpen || hasOpenedCart ? (
+          <Suspense
+            fallback={(
+              <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" role="status" aria-live="polite">
+                <span className="rounded-xl bg-white px-5 py-4 text-sm text-slate-700 shadow-xl">Cargando cesta…</span>
+              </div>
+            )}
+          >
+            <CartSidebar />
+          </Suspense>
+        ) : null}
       </div>
     </>
   );

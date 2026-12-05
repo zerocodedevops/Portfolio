@@ -21,9 +21,9 @@ export function LanguageToggle() {
           className="px-3 py-1.5 text-xs transition-all uppercase tracking-wider"
           style={{
             backgroundColor:
-              language === "es" ? technicalColors.electric.blue : "transparent",
+              language === "es" ? technicalColors.electric.cyan : "transparent",
             color:
-              language === "es" ? "#ffffff" : technicalColors.electric.cyan,
+              language === "es" ? "#00131a" : technicalColors.electric.cyan,
             fontFamily: technicalTypography.fontFamily.mono,
             boxShadow:
               language === "es"
@@ -43,9 +43,9 @@ export function LanguageToggle() {
           className="px-3 py-1.5 text-xs transition-all uppercase tracking-wider"
           style={{
             backgroundColor:
-              language === "en" ? technicalColors.electric.blue : "transparent",
+              language === "en" ? technicalColors.electric.cyan : "transparent",
             color:
-              language === "en" ? "#ffffff" : technicalColors.electric.cyan,
+              language === "en" ? "#00131a" : technicalColors.electric.cyan,
             fontFamily: technicalTypography.fontFamily.mono,
             boxShadow:
               language === "en"

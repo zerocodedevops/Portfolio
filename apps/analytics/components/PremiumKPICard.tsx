@@ -141,12 +141,12 @@ export function PremiumKPICard({
 
       <div
         className="mt-3 flex items-center justify-between text-[10px]"
-        style={{ color: premiumColors.accent.grey }}
+        style={{ color: premiumColors.accent.white }}
       >
-        <span className="font-medium uppercase tracking-widest opacity-50">
+        <span className="font-medium uppercase tracking-widest opacity-70">
           {t("live")}
         </span>
-        <span className="opacity-50">{t("vsPrev")}</span>
+        <span className="opacity-70">{t("vsPrev")}</span>
       </div>
     </motion.div>
   );
