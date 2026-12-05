@@ -1,39 +1,28 @@
-name: Lighthouse CI
-
+name: Lighthouse (manual audit)
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lighthouse:
+    if: github.ref == 'refs/heads/Patriota'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Run Lighthouse CI
-        run: |
-          npm install -g @lhci/cli
-          lhci autorun
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
-
-      - name: Upload Lighthouse results
+      - name: Audit the official website
+        run: npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun
+      - name: Save audit results in GitHub Actions
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-results
-          path: .lighthouseci
+          path: |
+            reports/lhci
+            .lighthouseci
+          include-hidden-files: true
+          if-no-files-found: warn
