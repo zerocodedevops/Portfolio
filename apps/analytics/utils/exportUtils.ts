@@ -1,23 +1,38 @@
 import type { DashboardData } from "../types";
 
+const escapeHtml = (value: string | number) =>
+  String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]!);
+
+const csvCell = (value: string | number) => {
+  const text = String(value);
+  const safe = /^[\s]*[=+@\-\t\r]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
+
 export const exportToCSV = (data: DashboardData) => {
   const csvRows: string[] = [
     "Metric,Value,Change,Trend",
     ...Object.entries(data.kpi).map(
-      ([, kpi]) => `${kpi.title},${kpi.value},${kpi.change}%,${kpi.trend}`,
+      ([, kpi]) => [kpi.title, kpi.value, `${kpi.change}%`, kpi.trend].map(csvCell).join(","),
     ),
     "",
     "Date,Sales,Revenue",
     ...data.salesTrend.map(
-      (item) => `${item.date},${item.sales},${item.revenue}`,
+      (item) => [item.date, item.sales, item.revenue].map(csvCell).join(","),
     ),
     "",
     "Device,Percentage",
-    ...data.revenueByDevice.map((item) => `${item.device},${item.value}%`),
+    ...data.revenueByDevice.map((item) => [item.device, `${item.value}%`].map(csvCell).join(",")),
     "",
     "Step,Count,Drop-off",
     ...data.conversionFunnel.map(
-      (item) => `${item.name},${item.count},${item.dropOff || 0}%`,
+      (item) => [item.name, item.count, `${item.dropOff || 0}%`].map(csvCell).join(","),
     ),
   ];
 
@@ -102,10 +117,10 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               ([, kpi]) => `
             <tr>
-              <td>${kpi.title}</td>
-              <td>${kpi.value}</td>
-              <td>${kpi.change}%</td>
-              <td>${kpi.trend}</td>
+              <td>${escapeHtml(kpi.title)}</td>
+              <td>${escapeHtml(kpi.value)}</td>
+              <td>${escapeHtml(kpi.change)}%</td>
+              <td>${escapeHtml(kpi.trend)}</td>
             </tr>
           `,
             )
@@ -125,9 +140,9 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.date}</td>
-              <td>$${item.sales}</td>
-              <td>$${item.revenue}</td>
+              <td>${escapeHtml(item.date)}</td>
+              <td>$${escapeHtml(item.sales)}</td>
+              <td>$${escapeHtml(item.revenue)}</td>
             </tr>
           `,
             )
@@ -146,8 +161,8 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.device}</td>
-              <td>${item.value}%</td>
+              <td>${escapeHtml(item.device)}</td>
+              <td>${escapeHtml(item.value)}%</td>
             </tr>
           `,
             )
@@ -167,9 +182,9 @@ export const exportToPDF = (data: DashboardData) => {
             .map(
               (item) => `
             <tr>
-              <td>${item.name}</td>
-              <td>${item.count.toLocaleString()}</td>
-              <td>${item.dropOff || 0}%</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.count.toLocaleString())}</td>
+              <td>${escapeHtml(item.dropOff || 0)}%</td>
             </tr>
           `,
             )

@@ -20,28 +20,28 @@ type ReferencePage = {
 const pages: Record<string, ReferencePage> = {
   'zero-breakdown': {
     company: 'ZeroBreakDown',
-    title: 'ZeroBreakDown | Electricidad, fontanería y climatización',
+    title: 'Zero Breakdown | Tu Hogar a Punto',
     description: 'Electricidad, fontanería y climatización para viviendas y negocios.',
     script: 'principal',
     html: principal,
   },
   fontaneria: {
     company: 'ZeroLeaks',
-    title: 'ZeroLeaks | Fontanería',
+    title: 'ZeroLeaks | Tu Servicio de Fontanería',
     description: 'Fontanería, instalaciones y averías de agua.',
     script: 'fontaneria',
     html: fontaneria,
   },
   electricidad: {
     company: 'ZeroBlackout',
-    title: 'ZeroBlackout | Electricidad',
+    title: 'ZeroBlackout | Tu Servicio de Electricidad',
     description: 'Instalaciones y servicios eléctricos.',
     script: 'electricidad',
     html: electricidad,
   },
   climatizacion: {
     company: 'ZeroHeat',
-    title: 'ZeroHeat | Climatización',
+    title: 'ZeroHeat | Tu Servicio de Climatización',
     description: 'Climatización, calefacción y aerotermia.',
     script: 'climatizacion',
     html: climatizacion,

@@ -14,6 +14,7 @@ await cp(path.join(root, 'apps/zero-chaos/build/client'), path.join(output, 'ref
 
 // Copiar apps estáticas de apps/ a dist/proyectos/
 await mkdir(path.join(output, 'proyectos'), { recursive: true });
+await cp(path.join(root, 'apps/incinet-demo/dist'), path.join(output, 'proyectos/incinet'), { recursive: true });
 await mkdir(path.join(output, 'proyectos/neighnet'), { recursive: true });
 await cp(path.join(root, 'apps/NeghNetZ/dist'), path.join(output, 'proyectos/neighnet'), { recursive: true });
 await mkdir(path.join(output, 'proyectos/jbarranco'), { recursive: true });

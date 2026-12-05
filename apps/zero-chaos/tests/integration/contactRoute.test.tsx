@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import Contacto, { meta } from "../../app/routes/contacto";
 import Home, { meta as homeMeta } from "../../app/routes/_index";
 import Integrales, { meta as integralesMeta } from "../../app/routes/reformas-integrales-madrid";

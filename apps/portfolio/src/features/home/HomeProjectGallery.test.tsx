@@ -23,7 +23,7 @@ describe("HomeProjectGallery", () => {
 		expect(screen.queryByText("Neigh Net")).not.toBeInTheDocument();
 	});
 
-	it("connects the public case and all eight demos to their current routes", () => {
+	it("links the public case and lists the demos in the agreed order", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
@@ -37,14 +37,19 @@ describe("HomeProjectGallery", () => {
 
 		const expectedDemos = [
 			["NeighNet", "/proyectos/neighnet"],
+			["InciNet", "/proyectos/incinet/"],
 			["Zero Vanity", "/proyectos/zerovanity"],
 			["Zero Chaos", "/proyectos/zero-chaos"],
 			["Zero Delay", "/proyectos/zerodelay"],
-			["Zero Risk", "/proyectos/zerorisk.html"],
 			["Zero Atelier", "/proyectos/zeroatelier.html"],
+			["Zero Risk", "/proyectos/zerorisk.html"],
+			["Zero Breakdown", "/proyectos/zero-breakdown"],
 			["Zero Plague", "/proyectos/zeroplague/index.html"],
 			["Zero Shop", "/proyectos/zeroshop"],
 		] as const;
+
+		expect(screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent))
+			.toEqual(expectedDemos.map(([name]) => name));
 
 		for (const [name, href] of expectedDemos) {
 			const projectHeading = screen.getByRole("heading", { name, level: 4 });

@@ -3,7 +3,11 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
-const NEIGHNET_PREVIEW_URL = "http://127.0.0.1:4174/proyectos/neighnet/";
+const EXTERNAL_PREVIEW_URL = process.env.NEIGHNET_PREVIEW_URL
+  ?? (process.env.PLAYWRIGHT_BASE_URL
+    ? new URL("/proyectos/neighnet/", process.env.PLAYWRIGHT_BASE_URL).toString()
+    : undefined);
+const NEIGHNET_PREVIEW_URL = EXTERNAL_PREVIEW_URL ?? "http://127.0.0.1:4174/proyectos/neighnet/";
 let previewProcess: ChildProcess | undefined;
 
 test.beforeAll(async () => {
@@ -12,7 +16,9 @@ test.beforeAll(async () => {
   try {
     const response = await probe.get(NEIGHNET_PREVIEW_URL);
     if (response.ok() && (await response.text()).includes("NeighNetZ Demo")) return;
+    if (EXTERNAL_PREVIEW_URL) throw new Error(`NeighNet external preview returned ${response.status()}`);
   } catch {
+    if (EXTERNAL_PREVIEW_URL) throw new Error(`NeighNet external preview is unavailable: ${NEIGHNET_PREVIEW_URL}`);
     // Start an isolated local preview below when the expected module is absent.
   } finally {
     await probe.dispose();

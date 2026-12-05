@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 /** Builds links for both the portfolio-embedded demo and the standalone app. */
 export const useZeroChaosPath = () => {

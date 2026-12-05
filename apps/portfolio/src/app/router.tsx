@@ -18,7 +18,7 @@ function VanityDemoApp() {
   return (
     <>
       <Seo
-        title="Demo de web para peluquería y estética | Zero Vanity"
+        title="Zero Vanity | Peluquería &amp; Estética"
         description="Explora Zero Vanity, una demo interactiva de una web para peluquería y estética. Recorrido de reserva simulado, sin conexión a base de datos ni almacenamiento de información."
         url="https://zerocode-devops.com/proyectos/zerovanity"
       />
@@ -73,7 +73,7 @@ const router = createBrowserRouter(
           element: (
             <Suspense fallback={<PageLoader text="Abriendo demo Zero Shop..." />}>
               <Seo
-                title="Demo de catálogo interactivo | Zero Shop"
+                title="Zero Shop | Tu Tienda Online"
                 description="Explora Zero Shop, una demo interactiva con catálogo filtrable, búsqueda por voz y flujo simulado."
                 url="https://zerocode-devops.com/proyectos/zeroshop"
               />

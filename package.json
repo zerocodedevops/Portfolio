@@ -11,7 +11,7 @@
     "undici": "7.30.1",
     "i18next": "26.7.2",
     "@stryker-mutator/core": {
-      "minimatch": "11.0.9"
+      "minimatch": "11.0.10"
     },
     "workbox-build@7.4.1": {
       "glob": "14.0.6"
@@ -24,7 +24,7 @@
     "dev": "turbo run dev",
     "dev:portfolio": "npm run dev --workspace=portfolio-app",
     "build": "npm run build:all && npm run copy:all && node scripts/sync-csp-inline-script-hashes.mjs firebase.json dist && node scripts/sync-csp-inline-script-hashes.mjs apps/zero-chaos/firebase.json apps/zero-chaos/build/client",
-    "build:portfolio": "npm --prefix apps/portfolio run build && npm run copy:all && node scripts/sync-csp-inline-script-hashes.mjs firebase.json dist",
+    "build:portfolio": "npm --prefix apps/incinet-demo run build && npm --prefix apps/portfolio run build && npm run copy:all && node scripts/sync-csp-inline-script-hashes.mjs firebase.json dist",
     "deploy": "npm run build:portfolio && firebase deploy --only hosting",
     "build:all": "turbo run build",
     "copy:all": "node scripts/copy-all.mjs",

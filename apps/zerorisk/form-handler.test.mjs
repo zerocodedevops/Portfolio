@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { runInNewContext } from 'node:vm';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { parse, serializeOuter } from 'parse5';
 import { JSDOM } from 'jsdom';
 
@@ -19,22 +18,27 @@ function findNode(node, predicate) {
 const documentTree = parse(html);
 const form = findNode(documentTree, (node) => node.tagName === 'form'
   && node.attrs?.some(({ name, value }) => name === 'id' && value === 'contact-advisory-form'));
-const submitHandler = form?.attrs?.find(({ name }) => name === 'onsubmit')?.value;
+const handlerNode = findNode(documentTree, (node) => node.tagName === 'script'
+  && node.attrs?.some(({ name, value }) => name === 'id' && value === 'contact-form-handler'));
+const contactFormHandler = handlerNode?.childNodes?.map((node) => node.value ?? '').join('') ?? '';
 
-describe('ZeroRisk inline contact form handler', () => {
+describe('ZeroRisk contact form event handler', () => {
   it('prevents navigation and reveals the local simulation notice', () => {
-    expect(submitHandler).toBeTruthy();
-    const event = { preventDefault: vi.fn() };
-    const feedback = { hidden: true, classList: { remove: vi.fn() } };
-    const getElementById = vi.fn((id) => id === 'form-feedback' ? feedback : null);
-    const submit = runInNewContext(`(event, document) => { ${submitHandler} }`);
+    expect(contactFormHandler).toContain('addEventListener("submit"');
+    expect(form?.attrs?.some(({ name }) => name === 'onsubmit')).toBe(false);
+    const component = new JSDOM(`${serializeOuter(form)}<script>${contactFormHandler}</script>`, {
+      runScripts: 'dangerously',
+    });
+    const formElement = component.window.document.querySelector('#contact-advisory-form');
+    const feedback = component.window.document.querySelector('#form-feedback');
+    const event = new component.window.Event('submit', { bubbles: true, cancelable: true });
 
-    submit(event, { getElementById });
+    formElement.dispatchEvent(event);
 
-    expect(event.preventDefault).toHaveBeenCalledOnce();
-    expect(getElementById).toHaveBeenCalledWith('form-feedback');
+    expect(event.defaultPrevented).toBe(true);
     expect(feedback.hidden).toBe(false);
-    expect(feedback.classList.remove).toHaveBeenCalledWith('hidden');
+    expect(feedback.classList.contains('hidden')).toBe(false);
+    component.window.close();
   });
 
   it('keeps the notice copy explicit that the demo sends and stores nothing', () => {
@@ -72,7 +76,10 @@ describe('ZeroRisk inline contact form handler', () => {
 
 describe('ZeroRisk contact form component', () => {
   it('blocks invalid submissions and shows the simulation result after a valid submission', () => {
-    const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+    const component = new JSDOM(`${serializeOuter(form)}<script>${contactFormHandler}</script>`, {
+      runScripts: 'dangerously',
+      url: 'https://zerorisk.test/',
+    });
     const { document } = component.window;
     const formElement = document.querySelector('#contact-advisory-form');
     const feedback = document.querySelector('#form-feedback');

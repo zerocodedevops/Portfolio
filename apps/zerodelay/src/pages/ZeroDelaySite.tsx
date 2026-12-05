@@ -22,6 +22,18 @@ const markup = Object.entries(images).reduce(
   zeroDelayMarkup,
 );
 
+type TrustedHtmlPolicy = { createHTML(value: string): unknown };
+type TrustedTypesApi = {
+  createPolicy(name: string, rules: { createHTML(value: string): string }): TrustedHtmlPolicy;
+};
+
+const trustedMarkup = (() => {
+  const trustedTypesApi = (globalThis as typeof globalThis & { trustedTypes?: TrustedTypesApi }).trustedTypes;
+  return trustedTypesApi
+    ? trustedTypesApi.createPolicy('zerodelay-markup', { createHTML: (value) => value }).createHTML(markup)
+    : markup;
+})();
+
 export default function ZeroDelaySite() {
   const siteRef = useRef<HTMLDivElement>(null);
 
@@ -72,7 +84,7 @@ export default function ZeroDelaySite() {
         ref={siteRef}
         id="zero-delay-site"
         className="min-h-screen bg-surface font-body-md text-on-surface antialiased flex flex-col"
-        dangerouslySetInnerHTML={{ __html: markup }}
+        dangerouslySetInnerHTML={{ __html: trustedMarkup as string }}
       />
     </>
   );

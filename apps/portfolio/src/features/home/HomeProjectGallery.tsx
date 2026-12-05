@@ -30,6 +30,13 @@ const demoProjects = [
 		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
 	},
 	{
+		name: "InciNet",
+		sector: "Gestión de incidencias",
+		description: "Explora la sala de control y gestiona incidencias como administrador con datos simulados.",
+		href: "/proyectos/incinet/",
+		image: "/assets/projects/thumbnails/project-incinet-gallery.webp",
+	},
+	{
 		name: "Zero Vanity",
 		sector: "Peluquería y estética",
 		description: "Demo local con recorrido de reserva y pago simulado.",
@@ -51,11 +58,11 @@ const demoProjects = [
 		image: "/assets/projects/thumbnails/project-zerodelay-gallery.webp",
 	},
 	{
-		name: "Zero Breakdown",
-		sector: "Fontanería · Electricidad · Clima",
-		description: "Concepto web para servicios de asistencia técnica.",
-		href: "/proyectos/zero-breakdown",
-		image: "/assets/projects/thumbnails/project-zero-breakdown-gallery.webp",
+		name: "Zero Atelier",
+		sector: "Enmarcación y conservación",
+		description: "Prototipo para un taller de enmarcación artesanal.",
+		href: "/proyectos/zeroatelier.html",
+		image: "/assets/projects/thumbnails/project-zeroatelier-gallery.webp",
 	},
 	{
 		name: "Zero Risk",
@@ -65,11 +72,11 @@ const demoProjects = [
 		image: "/assets/projects/thumbnails/project-zerorisk-gallery.webp",
 	},
 	{
-		name: "Zero Atelier",
-		sector: "Enmarcación y conservación",
-		description: "Prototipo para un taller de enmarcación artesanal.",
-		href: "/proyectos/zeroatelier.html",
-		image: "/assets/projects/thumbnails/project-zeroatelier-gallery.webp",
+		name: "Zero Breakdown",
+		sector: "Fontanería · Electricidad · Clima",
+		description: "Concepto web para servicios de asistencia técnica.",
+		href: "/proyectos/zero-breakdown",
+		image: "/assets/projects/thumbnails/project-zero-breakdown-gallery.webp",
 	},
 	{
 		name: "Zero Plague",

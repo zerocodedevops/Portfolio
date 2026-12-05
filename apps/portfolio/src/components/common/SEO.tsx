@@ -1,7 +1,18 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const jsonLdPolicy = globalThis.trustedTypes?.createPolicy('jsonld', {
+type JsonLdTrustedTypes = {
+  createPolicy(
+    name: string,
+    rules: { createScript(value: string): string },
+  ): { createScript(value: string): unknown };
+};
+
+const trustedTypes = (globalThis as typeof globalThis & {
+  trustedTypes?: JsonLdTrustedTypes;
+}).trustedTypes;
+
+const jsonLdPolicy = trustedTypes?.createPolicy('jsonld', {
   createScript: (value) => value,
 });
 

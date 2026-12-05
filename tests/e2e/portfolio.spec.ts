@@ -485,6 +485,16 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     page.on("console", (message) => {
       if (message.type() === "error") consoleErrors.push(message.text());
     });
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        "zerocode-cookie-consent-v1",
+        JSON.stringify({
+          necessary: true,
+          analytics: false,
+          savedAt: new Date().toISOString(),
+        }),
+      );
+    });
     await page.goto("/proyectos/zerovanity/", { waitUntil: "domcontentloaded" });
 
     const rejectOptionalMeasurement = page.getByRole("button", { name: "Rechazar", exact: true });

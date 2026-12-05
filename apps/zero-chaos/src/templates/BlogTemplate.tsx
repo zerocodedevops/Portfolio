@@ -1,6 +1,6 @@
 import { RootLayout } from "../core/layout/RootLayout";
 import { blogPosts } from "../clients/madrid-zerochaos/blog";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const BlogTemplate = () => {
   return (

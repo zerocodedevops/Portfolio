@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { RootLayout } from "../core/layout/RootLayout";
 import { Reveal } from "../core/components/Reveal";
 import type { ServiceConfig } from "../core/types";

@@ -143,7 +143,7 @@ function Navbar() {
 
 export default function EcommerceLayout() {
   useEffect(() => {
-    document.title = "Catálogo | Zero Shop";
+    document.title = "Zero Shop | Tu Tienda Online";
   }, []);
 
   return (

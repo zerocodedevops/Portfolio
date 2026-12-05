@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import logo from "../../assets/brand/zerochaos-sello.webp";
 import { useZeroChaosPath } from "../hooks/useZeroChaosPath";
 

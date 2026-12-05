@@ -1,11 +1,47 @@
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import sirv from 'sirv';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+const requireFromPortfolio = createRequire(import.meta.url);
+const requireFromRouterDom = createRequire(requireFromPortfolio.resolve('react-router-dom'));
+const portfolioRouter = requireFromRouterDom.resolve('react-router');
+
+function serveIncinetDemo(): Plugin {
+  const prefix = '/proyectos/incinet';
+  const serve = sirv(path.resolve(dirname, '../incinet-demo/dist'), { dev: true });
+
+  const configure = ({ middlewares }: Pick<ViteDevServer, 'middlewares'>) => {
+    middlewares.use((req, res, next) => {
+      const url = new URL(req.url ?? '/', 'http://localhost');
+      if (url.pathname !== prefix && !url.pathname.startsWith(prefix + '/')) {
+        return next();
+      }
+
+      if (url.pathname === prefix) {
+        res.writeHead(308, { Location: prefix + '/' + url.search });
+        return res.end();
+      }
+
+      const asset = url.pathname.slice(prefix.length);
+      req.url = (asset === '/' ? '/index.html' : asset) + url.search;
+      return serve(req, res, () => {
+        res.writeHead(asset === '/' ? 503 : 404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(asset === '/' ? 'La demo de InciNet requiere una compilación local.' : 'Archivo de InciNet no encontrado.');
+      });
+    });
+  };
+
+  return {
+    name: 'serve-incinet-demo',
+    configureServer: configure,
+    configurePreviewServer: configure,
+  };
+}
 
 function serveStaticAppsPlugin(): Plugin {
   return {
@@ -50,7 +86,10 @@ function serveStaticAppsPlugin(): Plugin {
 export default defineConfig({
   // The shared EmailJS configuration is kept in the monorepo root .env.
   envDir: path.resolve(dirname, '../..'),
-  plugins: [react(), tailwindcss(), serveStaticAppsPlugin()],
+  plugins: [react(), tailwindcss(), serveIncinetDemo(), serveStaticAppsPlugin()],
+  optimizeDeps: {
+    include: ['react-router', 'react-router-dom'],
+  },
   server: {
     port: 5173,
     strictPort: true,
@@ -66,17 +105,18 @@ export default defineConfig({
     },
   },
   resolve: {
-    alias: {
-      '@': path.resolve(dirname, './src'),
-      '@zerovanity': path.resolve(dirname, '../zerovanity/src'),
-      '@zeroshop': path.resolve(dirname, '../zeroshop/src'),
-      '@crypto': path.resolve(dirname, '../crypto'),
-      '@analytics': path.resolve(dirname, '../analytics'),
-      '@zerodelay': path.resolve(dirname, '../zerodelay/src'),
-      '@zero-chaos': path.resolve(dirname, '../zero-chaos'),
-      '@salon': path.resolve(dirname, '../zerovanity/src'),
-
-    },
+    dedupe: ['react-router-dom'],
+    alias: [
+      { find: /^react-router$/, replacement: portfolioRouter },
+      { find: '@', replacement: path.resolve(dirname, './src') },
+      { find: '@zerovanity', replacement: path.resolve(dirname, '../zerovanity/src') },
+      { find: '@zeroshop', replacement: path.resolve(dirname, '../zeroshop/src') },
+      { find: '@crypto', replacement: path.resolve(dirname, '../crypto') },
+      { find: '@analytics', replacement: path.resolve(dirname, '../analytics') },
+      { find: '@zerodelay', replacement: path.resolve(dirname, '../zerodelay/src') },
+      { find: '@zero-chaos', replacement: path.resolve(dirname, '../zero-chaos') },
+      { find: '@salon', replacement: path.resolve(dirname, '../zerovanity/src') },
+    ],
   },
   build: {
     outDir: 'dist',

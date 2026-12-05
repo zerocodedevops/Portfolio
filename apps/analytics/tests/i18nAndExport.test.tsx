@@ -81,6 +81,36 @@ describe("Analytics i18n, exportUtils, and routes", () => {
     URL.createObjectURL = origCreateObjectURL;
   });
 
+  it("escapes HTML in PDF reports and neutralizes spreadsheet formulas in CSV", async () => {
+    let csvBlob: Blob | undefined;
+    const origCreateObjectURL = URL.createObjectURL;
+    URL.createObjectURL = vi.fn((blob: Blob | MediaSource) => {
+      csvBlob = blob as Blob;
+      return "blob:security-test";
+    });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+    const maliciousData = {
+      ...sampleData,
+      kpi: { ...sampleData.kpi, revenue: { ...sampleData.kpi.revenue, title: '<img src=x onerror="alert(1)">', value: "=1+1" } },
+    };
+    exportToCSV(maliciousData);
+    expect(await csvBlob?.text()).toContain("'=1+1");
+    expect(await csvBlob?.text()).toContain('"<img src=x onerror=""alert(1)"">');
+
+    const openSpy = vi.spyOn(window, "open").mockReturnValueOnce(null);
+    exportToPDF(maliciousData);
+    const mockDoc = { open: vi.fn(), close: vi.fn(), body: { innerHTML: "" } };
+    openSpy.mockReturnValueOnce({ document: mockDoc, print: vi.fn() } as unknown as Window);
+    exportToPDF(maliciousData);
+    expect(mockDoc.body.innerHTML).toContain("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+    expect(mockDoc.body.innerHTML).not.toContain('<img src=x onerror="alert(1)">');
+
+    openSpy.mockRestore();
+    clickSpy.mockRestore();
+    URL.createObjectURL = origCreateObjectURL;
+  });
+
   it("exportToPDF handles blocked popup and writes HTML report when opened", () => {
     const openSpy = vi.spyOn(window, "open").mockReturnValueOnce(null);
     exportToPDF(sampleData);

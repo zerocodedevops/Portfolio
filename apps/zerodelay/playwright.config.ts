@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:5174/zerodelay/',
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:5174/zerodelay/',
     trace: 'on-first-retry',
   },
   projects: [
@@ -21,9 +21,11 @@ export default defineConfig({
       use: { ...devices['Pixel 5'] },
     },
   ],
-  webServer: {
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
+    : {
     command: 'npm run dev',
     url: 'http://localhost:5174/zerodelay/',
     reuseExistingServer: !process.env.CI,
-  },
+      },
 });

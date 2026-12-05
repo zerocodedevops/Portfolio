@@ -46,6 +46,7 @@ for (const htmlFile of htmlFiles) {
       inlineScriptHashes.add(`'sha256-${lfDigest}'`);
     }
   }
+
 }
 
 if (htmlDirectoryArgument === 'dist') {
@@ -89,12 +90,13 @@ for (const hostingEntry of hostingEntries) {
       const updatedPolicy = header.value.replace(/script-src\s+([^;]+)/, (_directive, sources) => {
         const stableSources = sources
           .split(/\s+/)
-          .filter((source) => source && !/^'sha256-[^']+'$/.test(source));
+          .filter((source) => source && source !== "'unsafe-hashes'" && !/^'sha256-[^']+'$/.test(source));
         return `script-src ${[...stableSources, ...inlineScriptHashes].join(' ')}`;
       });
+      const finalPolicy = `${updatedPolicy.replace(/;\s*script-src-attr\s+[^;]+/, '')}; script-src-attr 'none'`;
 
-      if (updatedPolicy !== header.value) {
-        header.value = updatedPolicy;
+      if (finalPolicy !== header.value) {
+        header.value = finalPolicy;
         changed = true;
       }
     }

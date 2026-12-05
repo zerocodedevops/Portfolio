@@ -1,4 +1,4 @@
-import { useParams, Navigate } from "react-router-dom";
+import { useParams, Navigate } from "react-router";
 import { BarrioTemplate } from "../../src/templates/BarrioTemplate";
 import { barrios } from "../../src/clients/madrid-zerochaos/barrios";
 import { useZeroChaosPath } from "../../src/core/hooks/useZeroChaosPath";

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { Route, Routes } from "react-router";
 import { PageLoader } from "@/components/ui/PageLoader";
 import "./app/app.css";
 
@@ -20,6 +21,9 @@ const BlogPost = lazy(() => import("./app/routes/blog.$slug"));
 export default function ReformsRoutes() {
   return (
     <Suspense fallback={<PageLoader text="Cargando Zero Chaos..." />}>
+      <Helmet>
+        <title>Zero Chaos | La Reforma de tus Sueños</title>
+      </Helmet>
       <Routes>
         <Route index element={<Home />} />
         <Route path="reformas-integrales-madrid" element={<Integrales />} />

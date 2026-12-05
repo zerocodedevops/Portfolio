@@ -31,6 +31,35 @@ import { isProfilePhotoReference, removeProfilePhoto, resolveProfilePhotoUrl, up
 import { useTheme } from '../context/ThemeContext';
 import JoinCommunityForm from './features/JoinCommunityForm';
 
+type TrustedHtmlPolicy = { createHTML(value: string): unknown };
+type TrustedHtmlFactory = {
+  createPolicy(name: string, rules: { createHTML(value: string): string }): TrustedHtmlPolicy;
+};
+const trustedHtmlFactory = (globalThis as typeof globalThis & { trustedTypes?: TrustedHtmlFactory }).trustedTypes;
+const neighnetzMarkupPolicy = trustedHtmlFactory?.createPolicy('neighnetz-markup', {
+  // `referenceFor` only returns bundled, project-owned HTML after its sanitizer removes demo handlers.
+  createHTML: (value) => value,
+});
+
+function setNeighNetMarkup(element: Element, markup: string) {
+  // Callers pass only static markup shipped with this demo; user/database values use textContent.
+  element.innerHTML = trustedNeighNetMarkup(markup);
+}
+
+function trustedNeighNetMarkup(markup: string) {
+  // All callers pass bundled project-owned reference markup, never user or database content.
+  return (neighnetzMarkupPolicy?.createHTML(markup) ?? markup) as string;
+}
+
+function parseNeighNetMarkup(markup: string) {
+  // Strip legacy executable HTML before DOMParser sees it; parsing the exported
+  // references first would trigger CSP reports even though the nodes are later removed.
+  const sanitizedMarkup = markup
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+    .replace(/\s+on[a-z0-9_-]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  return new DOMParser().parseFromString(trustedNeighNetMarkup(sanitizedMarkup), 'text/html');
+}
+
 const ComunidadBoard = lazy(() => import('../pages/Comunidad'));
 
 const referencePages = import.meta.glob<string>('../../NeighNetz-Stitch/stitch_neighnetz_community_manager/*/code.html', { eager: true, query: '?raw', import: 'default' });
@@ -276,7 +305,7 @@ function applyQuarterlyFinancialReport(frameDocument: Document, resident: Vecino
 
 function sanitizeReference(markup: string) {
   if (typeof window === 'undefined' || !window.DOMParser) return markup;
-  const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  const parsed = parseNeighNetMarkup(markup);
   const baseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
   if (baseUrl !== '/') {
     const prefix = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
@@ -293,16 +322,7 @@ function sanitizeReference(markup: string) {
   // auth handlers. Tailwind is loaded by the reference's own stylesheet setup.
   parsed.querySelectorAll('script').forEach((script) => {
     const src = (script.getAttribute('src') || '').toLowerCase();
-    const isTailwindRuntime = src.includes('cdn.tailwindcss.com');
-    const isTailwindConfiguration = script.id === 'tailwind-config';
-    if (isTailwindRuntime && script.parentNode) {
-      const silenceWarning = parsed.createElement('script');
-      silenceWarning.textContent = '(function(){var w=console.warn;console.warn=function(){if(arguments[0]&&typeof arguments[0]===\"string\"&&arguments[0].indexOf(\"cdn.tailwindcss.com\")!==-1)return;w.apply(console,arguments);};})();';
-      script.parentNode.insertBefore(silenceWarning, script);
-    }
-    const isShader = script.parentElement?.querySelector('#shader-canvas-ANIMATION_31') !== null
-      && Boolean(script.parentElement?.querySelector('#shader-canvas-ANIMATION_31'));
-    if (!isTailwindRuntime && !isTailwindConfiguration && !isShader) script.remove();
+    if (!src.includes('cdn.tailwindcss.com')) script.remove();
   });
   const authForm = parsed.getElementById('auth-form');
   authForm?.removeAttribute('onsubmit');
@@ -326,19 +346,19 @@ function referenceFor(pageId: string) {
   if (!entry) return '';
   const markup = sanitizeReference(entry[1]);
   if (pageId !== 'login' || typeof window === 'undefined' || !window.DOMParser) return markup;
-  const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  const parsed = parseNeighNetMarkup(markup);
   const authForm = parsed.getElementById('auth-form');
   if (authForm && !parsed.getElementById('demo-role-entry-box')) {
     const demoBox = parsed.createElement('div');
     demoBox.id = 'demo-role-entry-box';
     demoBox.className = 'mb-5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5';
-    demoBox.innerHTML = `
+    setNeighNetMarkup(demoBox, `
       <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-900">Acceso rápido Demo (sin credenciales)</p>
       <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <button type="button" data-demo-entry="owner" class="w-full rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800">Entrar como Propietario</button>
         <button type="button" data-demo-entry="admin" class="w-full rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">Entrar como Administrador</button>
       </div>
-    `;
+    `);
     authForm.parentElement?.insertBefore(demoBox, authForm);
   }
   const apartmentMark = [...parsed.querySelectorAll<HTMLElement>('.material-symbols-outlined')]
@@ -361,7 +381,7 @@ function ensureIncidentModal(frameDocument: Document) {
   if (frameDocument.getElementById('new-incident-modal')) return;
   const incidentMarkup = referenceFor('incidencias');
   if (!incidentMarkup) return;
-  const incidentDocument = new DOMParser().parseFromString(incidentMarkup, 'text/html');
+  const incidentDocument = parseNeighNetMarkup(incidentMarkup);
   const modal = incidentDocument.getElementById('new-incident-modal');
   if (modal && frameDocument.body) frameDocument.body.append(frameDocument.importNode(modal, true));
 }
@@ -443,7 +463,7 @@ function showIncidentTracking(frameDocument: Document, incident: IncidenciaData,
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'incident-tracking-title');
-    modal.innerHTML = '<section class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container-lowest p-space-lg shadow-xl"><header class="mb-space-md flex items-start justify-between gap-space-md"><div><p class="font-label-sm text-label-sm uppercase text-primary">Seguimiento de incidencia</p><h2 id="incident-tracking-title" class="mt-1 font-headline-md text-headline-md font-bold text-on-surface"></h2></div><button type="button" data-close-incident-tracking aria-label="Cerrar seguimiento" class="rounded-full p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined">close</span></button></header><div data-tracking-content class="space-y-space-md"></div></section>';
+    setNeighNetMarkup(modal, '<section class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container-lowest p-space-lg shadow-xl"><header class="mb-space-md flex items-start justify-between gap-space-md"><div><p class="font-label-sm text-label-sm uppercase text-primary">Seguimiento de incidencia</p><h2 id="incident-tracking-title" class="mt-1 font-headline-md text-headline-md font-bold text-on-surface"></h2></div><button type="button" data-close-incident-tracking aria-label="Cerrar seguimiento" class="rounded-full p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined">close</span></button></header><div data-tracking-content class="space-y-space-md"></div></section>');
     frameDocument.body.append(modal);
   }
   const content = modal.querySelector<HTMLElement>('[data-tracking-content]');
@@ -1338,7 +1358,7 @@ function renderIncidenceCards(
     viewButton.className = 'inline-flex items-center gap-space-xs text-primary font-label-md text-label-md font-bold hover:underline';
     viewButton.type = 'button';
     viewButton.dataset.incidentId = incident.id;
-    viewButton.innerHTML = '<span>Ver seguimiento</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+    setNeighNetMarkup(viewButton, '<span>Ver seguimiento</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>');
     footer.append(reporter, viewButton);
     card.append(content, footer);
     grid.append(card);
@@ -2280,10 +2300,18 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
   const incidentHistoryCacheRef = useRef(new Map<string, IncidentHistoryEntry[]>());
   const submittingIncidentRef = useRef(false);
   const [directorioCargando, setDirectorioCargando] = useState(pageId === 'vecinos');
-  const pageMarkup = useMemo(() => referenceFor(pageId), [pageId]);
+  const pageMarkup = useMemo(() => {
+    const markup = referenceFor(pageId) || '<!doctype html><html lang="es"><body>Pantalla Stitch no encontrada.</body></html>';
+    return neighnetzMarkupPolicy?.createHTML(markup) ?? markup;
+  }, [pageId]);
   const { darkMode } = useTheme();
   const pageTitle = title || pageId;
   const workflows = useMemo(() => workflowPages, [workflowPages]);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (frame) frame.srcdoc = pageMarkup as string;
+  }, [pageMarkup]);
 
   useEffect(() => {
     const frameDocument = frameRef.current?.contentDocument;
@@ -2526,14 +2554,14 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
         const section = frameDocument.createElement('section');
         section.id = 'join-community-section';
         section.className = 'mx-auto w-full max-w-5xl px-space-lg pb-space-xl';
-        section.innerHTML = `<div class="rounded-xl border border-border-subtle bg-surface-container-lowest p-space-lg shadow-sm"><div class="flex flex-col gap-space-md sm:flex-row sm:items-center sm:justify-between"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-container-low text-secondary">apartment</span><div><h2 class="font-headline-sm text-headline-sm text-on-surface">Tus comunidades</h2><p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Inscríbete en otra comunidad con su código de acceso. La administración tendrá que aprobar la solicitud antes de darte acceso.</p></div></div><button id="join-community-button" type="button" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-space-xs rounded-lg bg-primary px-space-lg py-space-sm font-label-md text-label-md text-on-primary shadow-sm transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-secondary"><span class="material-symbols-outlined text-[18px]">add_home</span><span>Inscribirme en otra comunidad</span></button></div></div>`;
+        setNeighNetMarkup(section, `<div class="rounded-xl border border-border-subtle bg-surface-container-lowest p-space-lg shadow-sm"><div class="flex flex-col gap-space-md sm:flex-row sm:items-center sm:justify-between"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-container-low text-secondary">apartment</span><div><h2 class="font-headline-sm text-headline-sm text-on-surface">Tus comunidades</h2><p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Inscríbete en otra comunidad con su código de acceso. La administración tendrá que aprobar la solicitud antes de darte acceso.</p></div></div><button id="join-community-button" type="button" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-space-xs rounded-lg bg-primary px-space-lg py-space-sm font-label-md text-label-md text-on-primary shadow-sm transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-secondary"><span class="material-symbols-outlined text-[18px]">add_home</span><span>Inscribirme en otra comunidad</span></button></div></div>`);
         (profileMain.firstElementChild || profileMain).append(section);
       }
       const profileForm = frameDocument.getElementById('profile-form') as HTMLFormElement | null;
       if (profileForm && !frameDocument.getElementById('save-profile-btn')) {
         const btnContainer = frameDocument.createElement('div');
         btnContainer.className = 'flex justify-end pt-space-xs';
-        btnContainer.innerHTML = `<button id="save-profile-btn" type="submit" class="flex items-center justify-center gap-space-xs px-space-lg py-2.5 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all shadow-sm cursor-pointer"><span class="material-symbols-outlined text-[18px]">save</span><span>Guardar Cambios</span></button>`;
+        setNeighNetMarkup(btnContainer, `<button id="save-profile-btn" type="submit" class="flex items-center justify-center gap-space-xs px-space-lg py-2.5 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all shadow-sm cursor-pointer"><span class="material-symbols-outlined text-[18px]">save</span><span>Guardar Cambios</span></button>`);
         profileForm.append(btnContainer);
       }
     }
@@ -3253,7 +3281,7 @@ function StitchPage({ pageId, workflowPages = {}, title }: { pageId: string; wor
 
   return (
     <div className={`stitch-page${pageId === 'login' ? ' stitch-page-login' : ''}`}>
-      <iframe ref={frameRef} className="stitch-frame" title={`NeighNetZ · ${pageTitle}`} srcDoc={pageMarkup || '<!doctype html><html lang="es"><body>Pantalla Stitch no encontrada.</body></html>'} onLoad={() => setFrameVersion((version) => version + 1)} />
+      <iframe ref={frameRef} className="stitch-frame" title={`NeighNetZ · ${pageTitle}`} onLoad={() => setFrameVersion((version) => version + 1)} />
       {workflow && (
         <div className="stitch-workflow-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setWorkflow(null); }}>
           <section className="stitch-workflow-window" role="dialog" aria-modal="true" aria-label={`Acción: ${pageTitle}`}>

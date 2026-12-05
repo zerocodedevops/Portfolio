@@ -24,7 +24,13 @@ const initializeForms = (doc, validation) => {
     errEl.id = errId;
     errEl.setAttribute("role", "alert");
     errEl.className = "mt-1.5 text-body-sm text-error font-medium flex items-center gap-1";
-    errEl.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span><span>${message}</span>`;
+    const errorIcon = doc.createElement("span");
+    errorIcon.className = "material-symbols-outlined text-[16px]";
+    errorIcon.setAttribute("aria-hidden", "true");
+    errorIcon.textContent = "error";
+    const errorText = doc.createElement("span");
+    errorText.textContent = message;
+    errEl.append(errorIcon, errorText);
 
     const anchor = field.type === "checkbox" && field.closest("div") ? field.closest("div") : field;
     anchor.insertAdjacentElement("afterend", errEl);
@@ -65,7 +71,19 @@ const initializeForms = (doc, validation) => {
     banner.setAttribute("role", "status");
     banner.className =
       "col-span-full mt-4 p-4 rounded-xl bg-secondary-container/40 border border-secondary text-on-secondary-fixed flex items-start gap-3";
-    banner.innerHTML = `<span class="material-symbols-outlined text-secondary text-[22px] shrink-0" aria-hidden="true">check_circle</span><div><p class="font-label-md font-bold">Solicitud de demostración validada</p><p class="text-body-sm mt-0.5">${demoNotice}</p></div>`;
+    const successIcon = doc.createElement("span");
+    successIcon.className = "material-symbols-outlined text-secondary text-[22px] shrink-0";
+    successIcon.setAttribute("aria-hidden", "true");
+    successIcon.textContent = "check_circle";
+    const copy = doc.createElement("div");
+    const title = doc.createElement("p");
+    title.className = "font-label-md font-bold";
+    title.textContent = "Solicitud de demostración validada";
+    const notice = doc.createElement("p");
+    notice.className = "text-body-sm mt-0.5";
+    notice.textContent = demoNotice;
+    copy.append(title, notice);
+    banner.append(successIcon, copy);
     form.appendChild(banner);
     banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
@@ -101,21 +119,29 @@ const initializeForms = (doc, validation) => {
         return;
       }
 
-      const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
-      const originalHtml = submitBtn ? submitBtn.innerHTML : "";
+      const submitBtn = form.querySelector("button[type='submit']");
+      const originalChildren = submitBtn
+        ? Array.from(submitBtn.childNodes, (node) => node.cloneNode(true))
+        : [];
       isSubmitting = true;
 
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.classList.add("opacity-75", "cursor-not-allowed");
-        submitBtn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span><span>Procesando demostración...</span>`;
+        const progressIcon = doc.createElement("span");
+        progressIcon.className = "material-symbols-outlined text-[18px] animate-spin";
+        progressIcon.setAttribute("aria-hidden", "true");
+        progressIcon.textContent = "progress_activity";
+        const progressText = doc.createElement("span");
+        progressText.textContent = "Procesando demostración...";
+        submitBtn.replaceChildren(progressIcon, progressText);
       }
 
       doc.defaultView.setTimeout(() => {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.classList.remove("opacity-75", "cursor-not-allowed");
-          submitBtn.innerHTML = originalHtml;
+          submitBtn.replaceChildren(...originalChildren);
         }
         isSubmitting = false;
         showDemoConfirmation(form);
