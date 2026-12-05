@@ -1,9 +1,9 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [Patriota]
   pull_request:
-    branches: [main]
+    branches: [Patriota]
 jobs:
   build:
     runs-on: ubuntu-latest
