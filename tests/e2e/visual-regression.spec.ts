@@ -60,6 +60,10 @@ test.describe("Level 14 — Visual Regression (Playwright Screenshots)", () => {
     for (const route of ["/proyectos/zeroatelier", "/proyectos/zerorisk"]) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
 
+      if (route === "/proyectos/zerorisk") {
+        await expect(page.locator('[data-brand-mark="vanguard-crest"]')).toHaveCount(2);
+      }
+
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await expect(page.locator("main")).toBeVisible();

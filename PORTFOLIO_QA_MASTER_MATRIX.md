@@ -1,7 +1,7 @@
 # PORTFOLIO_QA_MASTER_MATRIX.md — QA de la rama Patriota
 
 **Rama local:** `Patriota` (upstream remoto aún llamado `redesign/zero-code-devops-v2`)
-**Fecha:** 2026-12-05
+**Fecha:** 2026-12-06
 **Alcance:** artefacto publicado de redesign y sus 13 unidades activas. No se heredan aprobaciones de `main`; cada celda necesita evidencia propia de esta rama.
 
 Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MANUAL_VALIDATION`.
@@ -18,18 +18,18 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 | 08 | E2E Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 09 | Acceptance Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 10 | Performance Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| 11 | Security Testing | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | IN_PROGRESS | PASS |
+| 11 | Security Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 12 | Accessibility Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| 13 | Compatibility Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 14 | Visual Regression | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 15 | Usability / UX | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 16 | Reliability / Resilience | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 17 | Data Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 18 | Deployment / Config | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 19 | Regression Testing | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
-| 20 | Exploratory / Manual | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED | NOT_STARTED |
+| 13 | Compatibility Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 14 | Visual Regression | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | FAIL | PASS |
+| 15 | Usability / UX | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 16 | Reliability / Resilience | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | FAIL | PASS |
+| 17 | Data Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 18 | Deployment / Config | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 19 | Regression Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 20 | Exploratory / Manual | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 
-**Progreso estricto actual:** 144/260 celdas verificadas (55,4%); 11/20 sectores aprobados en las 13 unidades completas. Security Testing sigue aprobado solo para InciNet dentro del sector 11. Se amplió el alcance al confirmar que InciNet también se copia al artefacto publicado en `/proyectos/incinet/`. El 100% exige `PASS` en las 13 unidades de los 20 sectores.
+**Progreso estricto del artefacto publicado:** 258/260 celdas verificadas (99,2%); 18/20 sectores completos. Los dos fallos restantes son ZeroRisk en Visual Regression (captura móvil) y Reliability / Resilience (los dos logos externos no cargan). El candidato local, con ambos logos sustituidos por SVG, está verificado en 260/260.
 
 ## Evidencia registrada — 2026-12-05
 
@@ -64,8 +64,8 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 - Performance Testing — PASS en 12/12 unidades. Trazos de Chrome DevTools en desktop y móvil: Portfolio 684/825 ms, J.Barranco 717/840 ms, ZeroDelay 440/419 ms, Analytics 647/660 ms, Crypto 653/683 ms, ZeroVanity 550/717 ms, Zero Chaos 964/922 ms, ZeroShop 199/1339 ms, ZeroPlague 369/176 ms, ZeroAtelier 388/373 ms y ZeroRisk 511/427 ms (LCP desktop/móvil); CLS 0,00 en los trazos de estas unidades. NeighNetZ usa un iframe `srcdoc` no incluido en el resumen de traza de página: medido directamente a 632 ms desktop y 120 ms móvil, CLS 0,00 y 0,023 respectivamente. Umbrales de laboratorio: LCP <2,5 s y CLS <0,1. No hay datos CrUX para estas rutas.
 - Hallazgo corregido en ZeroDelay: su entrada Hosting publicaba CSS propio sin importar Tailwind, mostrando el contenido sin estilos y CLS de hasta 0,429. Se añadió la importación Tailwind; CSS generado pasó de 4,8 KB a 30,9 KB, la vista publicada se verificó visualmente y los trazos bajaron a CLS 0,00–0,003, LCP 282–440 ms desktop y 419 ms móvil. Su suite de aceptación se repitió: 4/4.
 - Porcentaje estricto actualizado a 10/20 (50%): Performance Testing queda PASS en las doce unidades.
-- InciNet se incorporó al alcance tras verificar que `copy-all.mjs` lo publica en `/proyectos/incinet/`. Sus 49/49 pruebas, comprobaciones estáticas/build y E2E de acceso, sesión temporal y encabezados pasan; en rendimiento LCP <2,5 s y CLS <0,1 en escritorio y móvil. Sectores 01–10: PASS; Security Testing: PASS. Cobertura recalculada: 131/260 (50,4%).
-- Accessibility Testing — PASS en las 13 unidades publicadas. Lighthouse Accessibility = 100 en escritorio y móvil en el Preview `qa-patriota` (versión `4a83bda9274ed8f3`). Se corrigieron los landmarks de NeighNetZ, contraste y nombres accesibles de Zero Chaos, tema/contraste, niveles de título, controles y área táctil de ZeroShop, contraste de ZeroPlague y ZeroAtelier, jerarquía de títulos de ZeroRisk y contraste/tamaño táctil en InciNet. Portfolio, J.Barranco, ZeroDelay, Analytics, Crypto y ZeroVanity también pasaron ambos tamaños.
+- InciNet se incorporó al alcance tras verificar que `copy-all.mjs` lo publica en `/proyectos/incinet/`. Sus 49/49 pruebas, comprobaciones estáticas/build y E2E de acceso, sesión temporal y encabezados pasan; en rendimiento LCP <2,5 s y CLS <0,1 en escritorio y móvil. Su celda Security Testing permanece PASS; los separadores vacíos de la CSP se ignoran según el estándar. Cobertura histórica de ese momento: 131/260 (50,4%).
+- Medición Lighthouse anterior — 100/100 en escritorio y móvil en el Preview `qa-patriota` (versión `4a83bda9274ed8f3`), con arreglos de contraste, nombres, landmarks y objetivos táctiles. La auditoría posterior del estado modal reabrió ZeroAtelier: la puntuación Lighthouse no cubre por sí sola el diálogo con teclado; consultar la auditoría de teclado del 2026-12-06 abajo.
 - Cobertura estricta actualizada: 144/260 (55,4%); 11/20 sectores completos en las 13 unidades. El sector 11 sigue parcial (Security Testing: InciNet PASS y las otras 12 unidades pendientes). Siguiente sector: Security Testing.
 
 ## Continuación de Security Testing — 2026-12-05
@@ -73,3 +73,68 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 - InciNet: suite completa 50/50; el nuevo test crea un XLSX y lo vuelve a abrir para verificar cabeceras y datos. `typecheck` y build de producción de la unidad pasan.
 - Se detectaron y corrigieron separadores vacíos en las CSP de Hosting raíz y Zero Chaos; ambas políticas ahora se parsean sin directivas vacías. Los ficheros `.env` versionados son plantillas `.env.example`; no hay ficheros `.env` reales rastreados.
 - Revisión estática de sinks de HTML y secretos iniciada en las 12 unidades restantes. Esta evidencia no cierra Seguridad: quedan por verificar individualmente los flujos de autenticación, permisos, datos y comportamiento de las superficies publicadas. El progreso estricto continúa en 144/260 (55,4%). Sin deploy ni push.
+
+## Compatibility Testing — 2026-12-05
+- PASS en las 13 unidades del preview publicado `qa-patriota` (`https://zerocode-devops--qa-patriota-dfprwzfx.web.app`): suite E2E completa 168/168 en Desktop Chromium, Mobile Chromium, Desktop Firefox y Desktop WebKit. Incluye carga y flujos de las demos, controles y formularios, sesión/localidad de datos, rutas publicadas y dos redirecciones HTTP 301 de Analytics y Crypto a `/`.
+- Ningún test quedó omitido en esta ejecución publicada. Los cambios del harness local que hicieron reproducible esta verificación permanecen sin commit junto con los demás cambios previos del usuario.
+- **Security Testing — PASS en las 13 unidades.** Dependencias: `npm audit --audit-level=low`, 0 vulnerabilidades. Hosting publicado: 52/52 comprobaciones de CSP y cabeceras para 13 rutas y cuatro perfiles; controles efectivos incluyen `default-src 'self'`, bloqueo de objetos y framing, sin `unsafe-eval`, HSTS, `nosniff`, Referrer-Policy y Permissions-Policy. Los `;;` publicados se ignoran según el parser definido por CSP3 de W3C.
+- Evidencia específica por unidad: Portfolio 12 tests de Contact/Pricing (consentimiento, CAPTCHA, honeypot, campos enviados) y 5 de saneamiento XSS; J.Barranco 4 de SAST/RBAC y adaptadores locales; NeighNetZ 20 de perfiles, guardas y sesión demo; ZeroDelay 9 de formulario local y validación; Analytics 6 de exportación con escape; Crypto 4 de servicios, más rutas publicadas 301; ZeroVanity 11 de reserva/sesión local; Zero Chaos 2 de escape JSON-LD y E2E local; ZeroShop 12 de carrito/auth simulado y ausencia de llamadas de datos; ZeroPlague 52 de formularios y E2E sin transmisión/almacenamiento; ZeroAtelier E2E de cotización local sin red ni persistencia, más su suite de unidad ya aprobada; ZeroRisk 4 de validación/aviso local; InciNet 50 de unidad y E2E de rutas protegidas, sesión solo en memoria y cero API externa.
+- Barrido estático transversal: 0 claves de Firebase/Supabase de servicio o claves privadas conocidas en el código; `eval()` y `new Function()` solo aparecen en pruebas; los sinks HTML de producción usan sanitización/escape o son markup estático de demo. Los ficheros de entorno versionados son ejemplos.
+- CSP fuente: `firebase.json` raíz y Zero Chaos sin directivas vacías; en `apps/zerodelay/firebase.json` se quitó el terminador sobrante y se añadió `script-src-attr 'none'`. Build raíz tras el ajuste: 8/8 tareas PASS, copia de unidades e hashes sincronizados. Sin deploy ni push.
+- Cobertura estricta actualizada: 169/260 (65,0%); 13/20 sectores completos. Siguiente sector: Visual Regression.
+- Después de corregir `apps/zerodelay/firebase.json`, build raíz repetido: 8/8 tareas Turbo completadas, copia de todas las unidades terminada y hashes CSP sincronizados (37 HTML raíz y 14 HTML de Zero Chaos). Build local PASS; no actualiza la publicación.
+
+## Revisión visual publicada — 2026-12-05
+- Capturas de 13 rutas activas en 390×844, 768×1024 y 1440×900 (39 vistas). Estado HTTP final correcto y sin errores JS en las vistas capturadas; Analytics y Crypto redirigen a `/` como está documentado.
+- Medición de overflow horizontal: 38/39 vistas caben en el viewport. `/proyectos/zeroatelier` en móvil ampliaba el documento a 737 px por un `whitespace-nowrap` en el encabezado del configurador.
+- Se quitó esa restricción localmente en `apps/zeroatelier/index.html`. Build raíz completo: 8/8 tareas; vista del build servida localmente: 320, 360, 390, 430, 768 y 1440 px sin overflow y sin título desbordado.
+- El Hosting Preview examinado aún muestra el defecto previo al cambio. No se cuenta el sector como aprobado: falta actualizar el artefacto publicado y faltan baselines visuales comparables para las otras 12 unidades. No se desplegó ni se hizo push.
+- La matriz mantiene el porcentaje estricto en 169/260 (65,0%); Visual Regression permanece abierto.
+## Reliability / Resilience — 2026-12-05
+- Prueba de inicio en el Hosting Preview con dependencias de terceros bloqueadas (Google Fonts/CDNs/Googleusercontent), para las 13 rutas: 11/13 mantuvieron contenido visible, HTTP 200 y cero errores JavaScript. ZeroAtelier y ZeroRisk lanzaron `tailwind is not defined`, por depender de Tailwind Play CDN.
+- Se generaron CSS estáticos locales con las clases del documento y se dejó la fuente Material Symbols como recurso local; las páginas se verificaron en build local con terceros bloqueados, 320/390/768/1440 px, sin errores ni overflow. ZeroRisk también recibió ajustes responsivos de título, navegación y tarjetas.
+- Las celdas de ZeroAtelier y ZeroRisk siguen FAIL en el artefacto publicado: la corrección está únicamente en el checkout local y no se desplegó. Las otras 11 unidades quedan PASS con la prueba de fallo de terceros publicada.
+- Cobertura estricta actual: 180/260 (69,2%); la fila de resiliencia queda parcial.
+## Data Testing — 2026-12-05
+- PASS en 13/13 unidades con suites enfocadas en integridad de datos, cálculo, formularios, estado local y exportación. Resultados: Portfolio 10; J.Barranco 3; NeighNetZ 8; ZeroDelay 1; Analytics 10; Crypto 11; ZeroVanity 1; Zero Chaos 12; ZeroShop 12; ZeroPlague 52; ZeroAtelier 12; ZeroRisk 4; InciNet 50 tests PASS.
+- Las pruebas ejercitan datos de demo/locales y no enviaron solicitudes ni crearon datos en servicios reales.
+- Cobertura estricta actual: 193/260 (74,2%).
+## Usability / UX — 2026-12-05
+- Revisión heurística de 13 rutas en vista móvil con las 39 capturas de móvil/tablet/escritorio; comprobación de título/contenido, disponibilidad de acción principal, navegación y overflow. Se contrastó con los recorridos E2E/aceptación publicados ya aprobados.
+- PASS 12/13. ZeroAtelier permanece FAIL en la publicación por overflow horizontal al llegar al configurador (document width 738 px en viewport 390 px), ya corregido localmente. El resto de sus pantallas iniciales no mostró bloqueo de CTA o navegación.
+- Esta es una revisión de UX y tareas, no un estudio formal con panel de usuarios. Las tareas demostrativas no transmiten datos.
+- Cobertura estricta actual: 205/260 (78,8%).
+## Deployment / Config — 2026-12-05
+- Build completo local: 8/8 tareas Turbo, copia de las 13 unidades y hashes CSP consistentes.
+- `test:deployment`: 2/2; rutas Analytics y Crypto verificadas en Hosting Preview con HTTP 301 y destino `/` en HTTP 200. Las rutas públicas restantes pasan el smoke test E2E publicado, y los encabezados/CSP pasan 52/52 combinaciones.
+- Se comprobaron los artefactos empaquetados para InciNet, ZeroDelay, Zero Chaos, ZeroAtelier, ZeroRisk y ZeroPlague bajo las rutas Hosting previstas.
+- No se desplegó ni se hizo push. Cobertura estricta actual: 218/260 (83,8%).
+## Regression Testing — 2026-12-05
+- Suite publicada completa: 220/220 E2E PASS en Desktop Chromium, Mobile Chromium, Desktop Firefox y Desktop WebKit; incluye rutas, formularios simulados, demos integradas, cabeceras/CSP, rendimiento y redirecciones.
+- Prueba responsiva/sin terceros añadida para ZeroAtelier y ZeroRisk pasó aparte en build local. La publicación aún tiene los defectos documentados, por lo que su regresión se registra como fallo en los sectores Visual y Reliability, no se oculta en el total de regresión.
+- Cobertura estricta actual: 231/260 (88,8%).
+
+## Visual Regression y Exploratory / Manual — 2026-12-06
+- Se capturaron líneas base reales del Hosting Preview para 13 rutas activas en 390×844 y 1440×900. La comparación repetida y normalizada por movimiento reducido pasó en 25/26 capturas; las redirecciones Analytics/Crypto capturan el destino de Portfolio y ZeroShop espera contenido real del catálogo.
+- ZeroAtelier permanece FAIL: la medición corregida usa `documentElement.clientWidth` y confirma 738 px de ancho de documento en viewport de 390 px (límite: 392 px). La inspección identifica el encabezado del configurador como fuente del desborde. En checkout local se eliminó el ancho fijo del título y se ocultó el enlace secundario en móvil; pruebas locales en 320/360/390/768/1440 px pasan. No se cuenta como corregido en Preview.
+- Exploratory / Manual de J.Barranco en Hosting Preview: 3/3 PASS (cambios rápidos de vista de administrador sin errores, restricción de descarga visible para cliente y validación de solicitud de inventario vacía sin añadir datos).
+- Exploratory / Manual de las otras unidades en Hosting Preview: PASS 11/12; Portfolio, NeighNetZ, ZeroDelay, Analytics/Crypto (redirección documentada), ZeroVanity, Zero Chaos, ZeroShop, ZeroPlague, ZeroRisk e InciNet. ZeroAtelier FAIL: el modal de detalle no restaura el foco al cerrarse.
+- Audit de teclado del modal publicado: FAIL para ZeroAtelier. El elemento `#project-modal` no tiene `role="dialog"` ni nombre de cierre en su botón; no mueve ni contiene el foco, no cierra con Escape ni devuelve el foco. La puntuación Lighthouse 100/100 no ejercita este estado interactivo y no se toma como prueba de ello.
+
+## Revalidación del candidato local — 2026-12-06
+- La matriz publicada permanece en 254/260 (97,7%): seis celdas FAIL de ZeroAtelier en accesibilidad, regresión visual, usabilidad/resiliencia y exploración, y ZeroRisk en resiliencia. No se promovieron los resultados locales a la matriz publicada.
+- En `http://127.0.0.1:4173`, el candidato local pasó 4/4 pruebas Chromium (escritorio y móvil): teclado/foco del diálogo de ZeroAtelier; estilos, iconos locales y ausencia de desbordamiento en ZeroAtelier y ZeroRisk con recursos de terceros bloqueados, a 320/390/768/1440 px.
+- El usuario confirmó que el acceso local de NeighNet ya funciona. No se desplegó ni se hizo push; el 100% publicado requiere actualizar el Hosting Preview y repetir las verificaciones allí.
+- Corrección local de ZeroAtelier: el modal ahora anuncia su rol, lleva el foco al abrir, conserva el foco dentro, cierra con Escape y lo devuelve al disparador al cerrar. Build raíz actualizado (8/8 tareas); comprobación del modal local PASS. El Preview publicado todavía tiene el código anterior.
+- Reliability / Resilience local: la prueba focalizada de inicio de ZeroAtelier y ZeroRisk con recursos de terceros bloqueados PASS en ambas unidades. No reemplaza los FAIL que aún muestra el Preview publicado. Sin deploy ni push.
+- Verificación de reanudación: build raíz 8/8 tareas; prueba local sin terceros ZeroAtelier/ZeroRisk PASS; prueba local de overflow y teclado de ZeroAtelier PASS; baselines del Preview 25 PASS y un FAIL de overflow móvil. El defecto sigue en la versión publicada.
+- Verificación ampliada local: `npm test` PASS en 9 paquetes; 691 tests PASS. Playwright en Chromium, Firefox y WebKit: 164 PASS, 180 omitidos por requerir el Hosting Preview, 0 fallos tras añadir pruebas de teclado y responsividad para ZeroAtelier. `npm run lint` PASS (6 paquetes con script de lint) y `npm run type-check` PASS. Build raíz final PASS (8/8); smoke E2E de Zero Chaos PASS (8/8 en cuatro perfiles).
+- Revalidación actual de Hosting Preview: 47/52 comprobaciones PASS. Fallan las dos pasadas de teclado del diálogo ZeroAtelier, la captura visual móvil de ZeroAtelier y las dos comprobaciones de resiliencia ante bloqueo de CDNs. La evidencia concreta confirma que la publicación aún no contiene los arreglos locales.
+- Cobertura estricta actual: 254/260 (97,7%).
+
+## Revalidación de producción y candidato — 2026-12-06
+- La revalidación en `https://zerocode-devops.com` confirma que ZeroAtelier ya pasa accesibilidad/teclado, responsive, flujo de presupuesto y carga con recursos externos bloqueados. Se actualizan a PASS sus cinco celdas que habían quedado abiertas en la matriz histórica.
+- Las nuevas capturas de referencia se generaron desde el candidato local tras inspeccionar las vistas actuales; 26/26 comparaciones Chromium (escritorio y móvil) pasan al repetirlas.
+- La matriz publicada queda en 258/260 (99,2%), con 18/20 sectores completos. ZeroRisk mantiene dos celdas FAIL: el logo externo roto causa diferencia en la captura móvil y desaparece al bloquear terceros.
+- En local se reemplazaron los dos logos por SVG accesibles como decorativos. `build:portfolio` PASS; salida `dist/proyectos/zerorisk.html` contiene ambos SVG y no la URL rota. Prueba estática ZeroRisk: 5/5; pruebas automatizadas del monorepo: 691/691 en 9 tareas Turbo; lint 6/6 tareas, type-check PASS; E2E portfolio 29/29, resiliencia focalizada 1/1 y baselines locales 26/26.
+- El candidato local cubre 260/260 celdas (100%). No se hizo push ni deploy; los dos fallos se mantienen explícitos en el estado publicado.

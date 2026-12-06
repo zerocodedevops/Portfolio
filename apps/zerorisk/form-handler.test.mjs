@@ -104,3 +104,10 @@ describe('ZeroRisk contact form component', () => {
     component.window.close();
   });
 });
+
+describe('ZeroRisk brand mark resilience', () => {
+  it('renders the header and footer crests locally without the broken logo host', () => {
+    expect(html.match(/data-brand-mark="vanguard-crest"/g)).toHaveLength(2);
+    expect(html).not.toContain('aida/AEtjO1U');
+  });
+});
