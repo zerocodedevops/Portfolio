@@ -20,15 +20,15 @@ Estados permitidos: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` 
 | 11 | Security Testing | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 12 | Accessibility Testing | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 13 | Compatibility Testing | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
-| 14 | Visual Regression | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `FAIL` |
+| 14 | Visual Regression | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 15 | Usability / UX | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
-| 16 | Reliability / Resilience | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `FAIL` |
+| 16 | Reliability / Resilience | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 17 | Data Testing | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 18 | Deployment / Config | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 | 19 | Regression Testing | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
-| 20 | Exploratory / Manual | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `FAIL` |
+| 20 | Exploratory / Manual | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 
-**Alcance de la tabla:** refleja el artefacto actualmente publicado, no el candidato local. A 2026-12-06 sigue en 17/20 sectores (85%) y 237/240 celdas; las tres celdas pendientes pertenecen a ZeroRisk. Las correcciones locales se registran aparte y no se cuentan como publicadas.
+**Alcance de la tabla:** refleja el artefacto publicado de `main`. Tras el despliegue del 2026-12-06, la matriz de esta rama queda en 20/20 sectores (100%) y 240/240 celdas `PASS`. La publicación posterior de otra rama en el mismo Hosting debe evaluarse con su propia matriz y evidencia.
 
 La presencia de pruebas o builds se registra como evidencia del tipo correspondiente; no equivale por sí sola a `PASS` del sector. No se considera cerrada ninguna fila mientras haya unidades `NOT_STARTED`, `IN_PROGRESS`, `FAIL`, `BLOCKED` o `NEEDS_MANUAL_VALIDATION`.
 
