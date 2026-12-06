@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+const rootPreviewBase = new URL(
+  process.env.PORTFOLIO_PREVIEW_BASE_URL ?? "http://127.0.0.1:4173",
+);
+
 const activeUnitPages = [
   { unit: "Portfolio", path: "http://127.0.0.1:4180/" },
   { unit: "J.Barranco Demo", path: "http://127.0.0.1:4182/proyectos/jbarranco/" },
@@ -12,7 +16,7 @@ const activeUnitPages = [
   { unit: "Zero Chaos", path: "http://127.0.0.1:4185/reformas/" },
   { unit: "ZeroPlague", path: "http://127.0.0.1:4183/" },
   { unit: "ZeroAtelier", path: "http://127.0.0.1:4181/" },
-  { unit: "ZeroRisk", path: "http://127.0.0.1:4173/proyectos/zerorisk.html" },
+  { unit: "ZeroRisk", path: new URL("/proyectos/zerorisk.html", rootPreviewBase).toString() },
 ];
 
 test.describe("Level 14 — rendered screenshot baselines", () => {

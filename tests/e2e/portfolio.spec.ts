@@ -269,6 +269,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
   test("ZeroAtelier gallery filters and project details transfer to the quote", async ({ page }) => {
     const requests: string[] = [];
     await page.route(/https:\/\/(lh3\.googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());
+    await page.route(/https:\/\/(maps\.googleapis\.com|www\.google\.com\/maps)\//, (route) => route.abort());
     await page.route("https://cdn.tailwindcss.com/**", (route) => route.fulfill({
       status: 200,
       contentType: "application/javascript",
@@ -369,11 +370,15 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     const dataRequests: string[] = [];
     const externalRequests: string[] = [];
     const pageErrors: string[] = [];
+    const appOrigin = new URL(process.env.PORTFOLIO_PREVIEW_BASE_URL ?? "http://127.0.0.1:4173").origin;
     await page.route("**/proyectos/zerorisk.html", enforceStrictScriptPolicy);
-    await page.route(/^https:\/\//, (route) => {
-      externalRequests.push(route.request().url());
-      return route.abort();
-    });
+    await page.route(
+      (url) => url.protocol === "https:" && url.origin !== appOrigin,
+      (route) => {
+        externalRequests.push(route.request().url());
+        return route.abort();
+      },
+    );
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("request", (request) => {
       if (["fetch", "xhr"].includes(request.resourceType())) dataRequests.push(request.url());
@@ -440,6 +445,11 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(particulares).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator("#segment-panel-empresas")).toBeVisible();
     await expect(page.locator("#segment-panel-particulares")).toBeHidden();
+    const businessImage = page.getByRole("img", { name: "Entorno empresarial y hostelería" });
+    await businessImage.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => businessImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
     if (await page.evaluate(() => window.innerWidth < 1280)) {
       await page.getByRole("button", { name: "Abrir menú de navegación" }).click();
       await page.locator('#mobile-menu a[data-segment="particulares"]').click();
@@ -528,8 +538,25 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.getByRole("link", { name: /proyectos/i }).first().click();
-    await expect(page.getByText("NeighNet", { exact: true }).first()).toBeVisible();
+    const privacyDialog = page.getByRole("dialog", { name: "Privacidad y medición de visitas" });
+    await expect(privacyDialog).toBeVisible();
+    await privacyDialog.getByRole("button", { name: "Rechazar", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Tecnología digital hecha con criterio." })).toBeVisible();
+
+    const mobileMenuToggle = page.getByRole("button", { name: "Abrir menú" });
+    const desktopProjectsLink = page
+      .locator('nav[aria-label="Navegación principal"]')
+      .getByRole("link", { name: /Proyectos/ });
+    await expect
+      .poll(async () => (await mobileMenuToggle.isVisible()) || (await desktopProjectsLink.isVisible()))
+      .toBe(true);
+    if (await mobileMenuToggle.isVisible()) {
+      await mobileMenuToggle.click();
+      await page.locator("header").getByRole("link", { name: /Proyectos/ }).click();
+    } else {
+      await desktopProjectsLink.click();
+    }
+    await expect(page.getByText("NeighNet", { exact: true }).first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText("Zero Chaos", { exact: true }).first()).toBeVisible();
     await expect(page.locator("#tarifas")).toBeAttached();
   });
@@ -635,10 +662,24 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
 
   test("portfolio navigation loads the deferred contact section on demand", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    const privacyDialog = page.getByRole("dialog", { name: "Privacidad y medición de visitas" });
+    await expect(privacyDialog).toBeVisible();
+    await privacyDialog.getByRole("button", { name: "Rechazar", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Tecnología digital hecha con criterio." })).toBeVisible();
     await expect(page.locator("section#home")).toBeVisible();
     await expect(page.locator("#contacto")).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Pedir presupuesto" }).click();
+    const desktopRequestButton = page.getByRole("button", { name: "Pedir presupuesto" });
+    const mobileMenuToggle = page.getByRole("button", { name: "Abrir menú" });
+    await expect
+      .poll(async () => (await desktopRequestButton.isVisible()) || (await mobileMenuToggle.isVisible()))
+      .toBe(true);
+    if (await desktopRequestButton.isVisible()) {
+      await desktopRequestButton.click();
+    } else {
+      await mobileMenuToggle.click();
+      await page.getByRole("button", { name: "Solicitar propuesta" }).click();
+    }
     await expect(page).toHaveURL(/#contacto$/);
     await expect(page.locator("#contacto")).toBeAttached({ timeout: 15_000 });
     await expect(page.locator("#contacto")).toBeInViewport({ timeout: 15_000 });

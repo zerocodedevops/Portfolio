@@ -23,7 +23,15 @@ function revealSection(target: Element) {
 }
 
 function revealAllSections() {
-	for (const section of [...observedSections]) revealSection(section.target);
+	for (let index = 0; index < observedSections.length; index += 1) {
+		const section = observedSections[index];
+		act(() => {
+			section.callback(
+				[{ target: section.target, isIntersecting: true } as IntersectionObserverEntry],
+				{} as IntersectionObserver,
+			);
+		});
+	}
 }
 
 vi.mock("react-router-dom", () => ({

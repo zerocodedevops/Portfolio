@@ -12,6 +12,7 @@ const htmlWithLocalTailwindStub = html.replace(
   '<script>window.tailwind = { config: {} };</script>',
 );
 const quoteConfigSource = readFileSync(resolve(workspaceRoot, 'quoteConfig.js'), 'utf8');
+const cspSource = readFileSync(resolve(workspaceRoot, 'zeroatelier-csp.js'), 'utf8');
 
 describe('ZeroAtelier integrated gallery and quote component', () => {
   let dom;
@@ -23,6 +24,7 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
     ({ window } = dom);
     ({ document } = window);
     window.eval(`${quoteConfigSource}\nwindow.ZeroAtelierQuoteConfig = ZeroAtelierQuoteConfig;`);
+    window.eval(cspSource);
     window.HTMLElement.prototype.scrollIntoView = () => {};
     document.getElementById('contacto').scrollIntoView = () => {};
   });
@@ -31,7 +33,8 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
 
   it('filters gallery cards and restores all cards with the Todo filter', () => {
     const items = [...document.querySelectorAll('#gallery-grid .gallery-item')];
-    const sportButton = document.querySelector('#gallery-filter-buttons button[onclick*="deporte"]');
+    const sportButton = [...document.querySelectorAll('#gallery-filter-buttons .gallery-btn')]
+      .find((button) => button.textContent.trim() === 'Deporte');
 
     window.filterGallery('deporte', sportButton);
 
@@ -40,7 +43,9 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
     expect(visibleSports.every((item) => item.dataset.category.split(/\s+/).includes('deporte'))).toBe(true);
     expect(sportButton.classList.contains('bg-primary')).toBe(true);
 
-    window.filterGallery('todo', document.querySelector('#gallery-filter-buttons button[onclick*="todo"]'));
+    const allButton = [...document.querySelectorAll('#gallery-filter-buttons .gallery-btn')]
+      .find((button) => button.textContent.trim() === 'Todo');
+    window.filterGallery('todo', allButton);
     expect(items.filter((item) => item.style.display !== 'none')).toHaveLength(items.length);
   });
 
@@ -62,14 +67,12 @@ describe('ZeroAtelier integrated gallery and quote component', () => {
 
   it('transfers actual moulding, passe-partout, and glass choices into the request', () => {
     const moulding = [...document.querySelectorAll('.moulding-opt')]
-      .find((button) => button.getAttribute('onclick')?.includes('Madera Oscura Wengué'));
+      .find((button) => button.textContent.includes('Wengué Oscuro'));
     const passepartout = [...document.querySelectorAll('.pp-opt')]
       .find((button) => button.textContent.includes('Crema'));
 
-    window.event = { currentTarget: moulding };
-    window.setMoulding('wengue', '#2d221e', '24px solid #2d221e', 'Madera Oscura Wengué');
-    window.event = { currentTarget: passepartout };
-    window.setPassepartout('#ece3d4', 'Crema Cálido');
+    moulding.click();
+    passepartout.click();
     document.querySelector('#configurador input[value="anti-reflejo"]').click();
 
     expect(document.querySelector('#preview-caption').textContent).toContain('Madera Oscura Wengué');
