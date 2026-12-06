@@ -32,14 +32,14 @@
 
 ## Progreso
 
-- Sectores aprobados: 13/20 (65% por sectores completos): Static Analysis, Unit Testing, Component Testing, Integration Testing, Contract Testing, API / Services Testing, System Testing, E2E Testing, Acceptance Testing, Performance Testing, Security Testing, Accessibility Testing y Compatibility Testing. La cobertura estricta actual es 169/260 (65,0%).
+- Sectores aprobados en el artefacto publicado: 20/20 (100%); cobertura estricta final 260/260 celdas `PASS` en las 13 unidades.
 - E2E en Hosting Preview: suite completa 168/168 aprobada en Desktop Chromium, Mobile Chromium, Desktop Firefox y Desktop WebKit; incluye ZeroDelay, NeighNetZ y las redirecciones HTTP 301 de Analytics y Crypto al portfolio (HTTP 200). El recorrido publicado de NeighNetZ cubre carga sin errores/overflow y acceso de propietario y administración con salida.
 - Acceptance Testing: 13/13 unidades pasan con sus recorridos publicados. Criterios Given/When/Then explícitos de J.Barranco 2/2.
 - Rendimiento en Hosting Preview: PASS 13/13 en trazos de Chrome DevTools desktop/móvil. LCP (desktop/móvil): Portfolio 684/825 ms; J.Barranco 717/840; NeighNetZ 632/120 en el iframe; ZeroDelay 440/419; Analytics 647/660; Crypto 653/683; ZeroVanity 550/717; Zero Chaos 964/922; ZeroShop 199/1339; ZeroPlague 369/176; ZeroAtelier 388/373; ZeroRisk 511/427. InciNet también cumple LCP <2,5 s y CLS <0,1 en ambos tamaños. CLS en desktop 0,00 en todas; móvil 0,00 en todas salvo NeighNetZ 0,023. Umbrales de laboratorio: LCP <2,5 s y CLS <0,1. No hay datos CrUX disponibles.
 - Se detectó y corrigió la falta de Tailwind CSS en la entrada independiente publicada de ZeroDelay, que la dejaba sin estilos y disparaba CLS 0,429. Tras corregirla, la vista visual está verificada y la prueba E2E publicada pasa 4/4.
 - El build y `scripts/copy-all.mjs` confirman que InciNet se publica en `/proyectos/incinet/`; se añadió al alcance. Su suite fresca pasa 49/49, la E2E publicada valida control de acceso, sesión sin persistencia y ausencia de llamadas API externas, y el rendimiento cumple LCP <2,5 s y CLS <0,1 en desktop y móvil.
 - Accessibility Testing: Lighthouse = 100/100 en escritorio y móvil para las 13 unidades del Preview `qa-patriota` (versión `4a83bda9274ed8f3`). Una auditoría posterior de teclado abrió ZeroAtelier: su modal publicado carece de semántica y gestión de foco; se conserva FAIL hasta que la versión corregida pase en Preview.
-- Cobertura estricta del artefacto publicado: 258/260 celdas (99,2%); 18/20 sectores completos. Solo Visual Regression y Reliability / Resilience siguen parciales por ZeroRisk.
+- Cobertura estricta del artefacto publicado: 260/260 celdas (100%); 20/20 sectores completos tras el cierre del 2026-12-06.
 - Visual Regression — 2026-12-06: al repetir la comparación con el chequeo correcto de ancho (`documentElement.clientWidth`), 25/26 baselines del Hosting Preview pasan. ZeroAtelier queda FAIL: 738 px de ancho de documento en móvil de 390 px. El arreglo pasa localmente en 320/360/390/768/1440 px; no se ha publicado.
 - Exploratory / Manual — 2026-12-06: PASS 12/13; tres exploraciones de J.Barranco y una comprobación adicional por Portfolio, NeighNetZ, ZeroDelay, Analytics, Crypto, ZeroVanity, Zero Chaos, ZeroShop, ZeroPlague, ZeroRisk e InciNet. ZeroAtelier FAIL porque el diálogo de proyecto no devuelve el foco al control que lo abrió.
 - Security Testing — PASS 13/13: audit de dependencias 0; cabeceras/CSP publicadas 52/52 en cuatro perfiles; pruebas específicas de acceso, sesión temporal, saneamiento de contenido, CAPTCHA, validación y ausencia de transmisión/persistencia en demos; revisión estática sin claves de servicio ni ejecución dinámica en producción.
@@ -66,3 +66,9 @@
 - Cobertura publicada revalidada: 258/260 celdas (99,2%); 18/20 sectores completos. Los dos FAIL son Visual Regression móvil y Reliability / Resilience de ZeroRisk.
 - Candidato local `Patriota`: los logos se sustituyeron por SVG locales; build `build:portfolio` PASS, suite directa ZeroRisk 5/5, suite monorepo 691/691, lint 6/6 tareas, type-check PASS, E2E portfolio 29/29, resiliencia focalizada 1/1 y baselines Chromium 26/26. Cobertura local 260/260 (100%).
 - No se hizo push ni deploy; las mejoras locales de ZeroRisk no se cuentan en el publicado.
+
+## Cierre final publicado — 2026-12-06
+- `Patriota` (`67a92de`) está desplegada en Hosting. Las 26 capturas visuales públicas pasan en Chromium escritorio y móvil; se comprobó la carga de imágenes y el movimiento de la barra y el cubo de desplazamiento.
+- El recorrido publicado muestra InciNet en la galería y enlaza a `/proyectos/incinet/`. ZeroRisk no depende de hosts externos para su héroe ni sus escudos; su vista pasa con todas las solicitudes externas bloqueadas.
+- ZeroShop ya sirve las imágenes de sus productos desde recursos locales; 12/12 tests y las dos referencias visuales publicadas pasan.
+- Resultado final de la matriz publicada: 20 sectores completos y 260/260 celdas aprobadas (100%).

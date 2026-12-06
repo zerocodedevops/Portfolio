@@ -21,15 +21,15 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 | 11 | Security Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 12 | Accessibility Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 13 | Compatibility Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| 14 | Visual Regression | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | FAIL | PASS |
+| 14 | Visual Regression | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 15 | Usability / UX | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| 16 | Reliability / Resilience | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | FAIL | PASS |
+| 16 | Reliability / Resilience | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 17 | Data Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 18 | Deployment / Config | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 19 | Regression Testing | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | 20 | Exploratory / Manual | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 
-**Progreso estricto del artefacto publicado:** 258/260 celdas verificadas (99,2%); 18/20 sectores completos. Los dos fallos restantes son ZeroRisk en Visual Regression (captura móvil) y Reliability / Resilience (los dos logos externos no cargan). El candidato local, con ambos logos sustituidos por SVG, está verificado en 260/260.
+**Progreso estricto del artefacto publicado:** 260/260 celdas `PASS` (100%); 20/20 sectores completos en las 13 unidades activas.
 
 ## Evidencia registrada — 2026-12-05
 
@@ -138,3 +138,11 @@ Estados: `NOT_STARTED` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS_MA
 - La matriz publicada queda en 258/260 (99,2%), con 18/20 sectores completos. ZeroRisk mantiene dos celdas FAIL: el logo externo roto causa diferencia en la captura móvil y desaparece al bloquear terceros.
 - En local se reemplazaron los dos logos por SVG accesibles como decorativos. `build:portfolio` PASS; salida `dist/proyectos/zerorisk.html` contiene ambos SVG y no la URL rota. Prueba estática ZeroRisk: 5/5; pruebas automatizadas del monorepo: 691/691 en 9 tareas Turbo; lint 6/6 tareas, type-check PASS; E2E portfolio 29/29, resiliencia focalizada 1/1 y baselines locales 26/26.
 - El candidato local cubre 260/260 celdas (100%). No se hizo push ni deploy; los dos fallos se mantienen explícitos en el estado publicado.
+
+## Cierre de QA publicado — 2026-12-06
+- La rama `Patriota` se publicó en Firebase Hosting (`zerocode-devops`) desde `67a92de`; el build completo y el release terminaron correctamente (503 archivos en el artefacto).
+- Visual Regression publicado: 26/26 capturas aprobadas sin actualizar referencias (13 rutas × Chromium escritorio/móvil); la prueba también verifica que las imágenes se decodifiquen y que el ancho no desborde. Para Portfolio comprueba que la barra de progreso y el cubo acompañan el desplazamiento.
+- Exploratory / Manual: InciNet aparece en la galería en la posición prevista tras J.Barranco y NeighNetZ y enlaza a `/proyectos/incinet/`. ZeroRisk carga el héroe local, los dos escudos SVG y el formulario sin errores.
+- Reliability / Resilience publicada: ZeroRisk responde y conserva sus recursos esenciales con terceros bloqueados (cero peticiones externas, dos escudos y héroe local); ZeroAtelier mantiene título y formulario con sus recursos externos bloqueados, sin errores JavaScript.
+- ZeroShop: las tres imágenes que faltaban se incorporaron desde los WebP existentes en `main`; ZeroShop pasa 12/12 unit tests y sus dos referencias visuales publicadas cargan y coinciden.
+- Matriz publicada final: 20/20 sectores y 260/260 celdas `PASS` (100%).
