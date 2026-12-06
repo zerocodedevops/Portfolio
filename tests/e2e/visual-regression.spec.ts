@@ -40,4 +40,44 @@ test.describe("Level 14 — Visual Regression (Playwright Screenshots)", () => {
     const clientShot = await page.screenshot({ fullPage: true });
     expect(clientShot.byteLength).toBeGreaterThan(5000);
   });
+
+  test("static demo styles survive third-party outages on narrow screens", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    const siteOrigin = new URL(test.info().project.use.baseURL as string).origin;
+
+    await page.route("**/*", async (route) => {
+      const requestOrigin = new URL(route.request().url()).origin;
+      if (requestOrigin !== siteOrigin) {
+        await route.abort();
+        return;
+      }
+      await route.continue();
+    });
+
+    for (const route of ["/proyectos/zeroatelier", "/proyectos/zerorisk"]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(page.locator("main")).toBeVisible();
+        const layout = await page.evaluate(() => ({
+          documentWidth: document.documentElement.scrollWidth,
+          viewportWidth: document.documentElement.clientWidth,
+          bodyBackground: getComputedStyle(document.body).backgroundColor,
+          iconsFontLoaded: document.fonts.check(
+            '16px "Material Symbols Outlined"',
+          ),
+        }));
+
+        expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+        expect(layout.bodyBackground).not.toBe("rgba(0, 0, 0, 0)");
+        expect(layout.iconsFontLoaded).toBe(true);
+      }
+    }
+
+    expect(pageErrors).toEqual([]);
+  });
 });

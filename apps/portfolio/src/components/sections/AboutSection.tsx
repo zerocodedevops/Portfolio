@@ -7,36 +7,51 @@ export function AboutSection() {
 	return (
 		<section
 			id="sobre-mi"
-			className="relative flex min-h-[380px] items-center overflow-hidden border-b border-white/10 bg-[#07182D] py-14 text-[#F7F2E9] md:min-h-[440px] md:py-20"
+			className="relative w-full overflow-hidden border-b border-white/10 bg-[#07182D] py-14 text-[#F7F2E9] md:min-h-[520px] md:py-16 xl:flex xl:aspect-[3.27] xl:items-center xl:py-20"
 		>
-			<img
-				src="/assets/redesign/sobre-mi-bg.webp"
-				alt=""
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 h-full w-full object-contain object-left"
-				loading="lazy"
-				decoding="async"
-			/>
+			<div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 md:block">
+				<img
+					src="/assets/redesign/sobre-mi-bg.webp"
+					alt="David G. en su espacio de trabajo de ZeroCode DevOps"
+					width={1855}
+					height={567}
+					className="h-full w-full object-cover object-left"
+					loading="lazy"
+					decoding="async"
+				/>
+				<div className="absolute inset-y-0 right-0 w-[40%] bg-gradient-to-r from-transparent to-[#07182D]" aria-hidden="true" />
+			</div>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#07182D]/45 via-55% to-[#07182D]/85"
+				className="pointer-events-none absolute inset-y-[8%] left-[48.5%] z-10 hidden w-[3px] bg-[#FFC629] md:block"
 			/>
-
-			<div className="container-custom relative z-10">
-				<div className="grid items-center lg:grid-cols-12">
-					<div className="hidden lg:col-span-7 lg:block" aria-hidden="true" />
-					<div className="space-y-4 lg:col-span-5">
+			<div className="relative z-20 mx-auto w-full px-5 md:px-10 xl:px-0">
+				<div className="relative z-10 grid items-center gap-8 md:grid-cols-12 md:gap-0">
+					<div className="relative left-1/2 aspect-[1.3] w-screen -translate-x-1/2 overflow-hidden md:hidden">
+						<img
+							src="/assets/redesign/sobre-mi-bg.webp"
+							alt="David G. en el espacio de trabajo de ZeroCode DevOps"
+							width={1855}
+							height={567}
+							className="absolute inset-0 h-full w-full object-cover object-left"
+							loading="lazy"
+							decoding="async"
+						/>
+						<div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-r from-transparent to-[#07182D]" aria-hidden="true" />
+					</div>
+					<div className="hidden md:block md:col-span-6 xl:col-span-6" aria-hidden="true" />
+					<div className="space-y-4 md:col-span-6 md:pl-[clamp(3.5rem,7.2vw,8.5rem)] xl:col-span-6 xl:col-start-7 xl:pr-[10vw]">
 						<p className="font-tech text-xs font-medium uppercase tracking-widest text-white/80">
 							Sobre mí
 						</p>
-						<h2 className="text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-tight text-[#FFC629]">
+						<h2 className="text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-tight text-[#FFC629] xl:text-[3.75rem]">
 							David G.
 						</h2>
-						<p className="max-w-[54ch] text-base leading-relaxed text-white/90 md:text-lg">
+						<p className="max-w-[54ch] text-base leading-relaxed text-white/90 md:text-lg xl:max-w-[60ch] xl:text-xl">
 							Desarrollo soluciones tecnológicas con pasión, combinando
 							experiencia y compromiso para ayudarte a hacer crecer tu proyecto.
 						</p>
-						<p className="max-w-[54ch] text-base leading-relaxed text-white/80">
+						<p className="max-w-[54ch] text-base leading-relaxed text-white/80 md:text-lg xl:max-w-[60ch] xl:text-xl">
 							Colaboración directa, de forma remota y online en toda España.
 						</p>
 						<div className="pt-2">
@@ -44,7 +59,7 @@ export function AboutSection() {
 								href="#contacto"
 								whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
 								whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-								className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#E50924] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+								className="inline-flex min-h-14 items-center gap-2 rounded-md bg-[#E50924] px-10 py-3 text-base font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 							>
 								<span>Conoce más sobre mí</span>
 								<ArrowRight className="h-4 w-4" aria-hidden="true" />

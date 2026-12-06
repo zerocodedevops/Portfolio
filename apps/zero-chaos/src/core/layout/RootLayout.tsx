@@ -24,7 +24,7 @@ export const RootLayout = ({ children }: RootLayoutProps) => {
 
   return (
     <div className="zc-page flex min-h-screen flex-col">
-      <Header clientName="ZeroChaos" />
+      <Header />
       <main className="flex-grow">{children}</main>
       <Footer />
       <ContactFloat />

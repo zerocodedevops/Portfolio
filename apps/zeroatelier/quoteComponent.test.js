@@ -7,10 +7,7 @@ const workspaceRoot = process.cwd().includes(`apps${process.platform === 'win32'
   ? resolve(process.cwd(), '..', 'zeroatelier')
   : resolve(process.cwd(), 'apps/zeroatelier');
 const html = readFileSync(resolve(workspaceRoot, 'index.html'), 'utf8');
-const htmlWithLocalTailwindStub = html.replace(
-  '<script src="https://cdn.tailwindcss.com"></script>',
-  '<script>window.tailwind = { config: {} };</script>',
-);
+const htmlWithLocalTailwindStub = html;
 const quoteConfigSource = readFileSync(resolve(workspaceRoot, 'quoteConfig.js'), 'utf8');
 
 describe('ZeroAtelier integrated gallery and quote component', () => {

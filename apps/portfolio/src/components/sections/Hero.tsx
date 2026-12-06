@@ -15,13 +15,13 @@ export function Hero() {
 				src="/assets/redesign/hero-spain-bg.webp"
 				alt=""
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-x-0 top-16 h-52 w-full object-contain object-center sm:h-64 lg:inset-0 lg:h-full lg:object-cover lg:object-right"
+			className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center]"
 				fetchPriority="high"
 			/>
-			{/* Velo de contraste: vertical en móvil para integrar el mapa arriba, horizontal en escritorio */}
+			{/* Velo de contraste para mantener el texto legible sobre el fondo */}
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#07182D]/70 via-45% to-[#07182D] lg:bg-gradient-to-r lg:from-[#07182D]/90 lg:via-[#07182D]/55 lg:to-transparent"
+				className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07182D]/30 via-[#07182D]/65 via-45% to-[#07182D]/90 lg:bg-gradient-to-r lg:from-[#07182D]/90 lg:via-[#07182D]/55 lg:to-transparent"
 			/>
 
 			<div className="container-custom relative z-10 pt-44 sm:pt-56 lg:pt-0">

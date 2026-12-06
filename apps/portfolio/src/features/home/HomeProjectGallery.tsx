@@ -14,7 +14,7 @@ const productionProjects = [
 		name: "J.Barranco · ERP de gestión",
 		description: "Entorno de demostración con datos simulados y acceso por perfiles.",
 		status: "CASO REAL · DEMO AISLADA",
-		href: "/proyectos/jbarranco",
+		href: "/proyectos/jbarranco/",
 		image: "/assets/projects/thumbnails/project-jbarranco-erp-gallery.webp",
 		alt: "Vista del ERP de gestión de J.Barranco",
 		external: false,
@@ -26,7 +26,7 @@ const demoProjects = [
 		name: "NeighNet",
 		sector: "Comunidades de propietarios",
 		description: "Plataforma demostrativa para gestión de comunidades.",
-		href: "/proyectos/neighnet",
+		href: "/proyectos/neighnet/",
 		image: "/assets/projects/thumbnails/project-neighnet-gallery.webp",
 	},
 	{
@@ -137,7 +137,8 @@ export function HomeProjectGallery() {
 								<p className="text-sm leading-relaxed text-white/75">{project.description}</p>
 								<a
 									href={project.href}
-									{...(project.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+									target="_blank"
+									rel="noopener noreferrer"
 									className="inline-flex min-h-11 w-36 items-center justify-center gap-2 rounded-md bg-[#E50924] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
 									<span>{project.external ? "Visitar web" : "Explorar demo"}</span>
@@ -160,6 +161,8 @@ export function HomeProjectGallery() {
 						<a
 							key={project.name}
 							href={project.href}
+							target="_blank"
+							rel="noopener noreferrer"
 							className="group overflow-hidden rounded-xl border border-[#07182D]/15 bg-white shadow-md shadow-[#07182D]/8 transition-transform duration-300 hover:-translate-y-1 hover:border-[#E50924]/45 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E50924]"
 						>
 							<div className="relative aspect-[16/10] overflow-hidden bg-[#07182D]">

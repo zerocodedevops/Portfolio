@@ -3,8 +3,6 @@ import { Link } from "react-router";
 import logo from "../../assets/brand/zerochaos-sello.webp";
 import { useZeroChaosPath } from "../hooks/useZeroChaosPath";
 
-interface HeaderProps { clientName: string }
-
 const navLinks = [
   { name: "Filosofía", href: "#filosofia" },
   { name: "Servicios", href: "#servicios" },
@@ -13,7 +11,7 @@ const navLinks = [
   { name: "Preguntas", href: "#preguntas" },
 ];
 
-export const Header = ({ clientName }: HeaderProps) => {
+export const Header = () => {
   const zcPath = useZeroChaosPath();
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

@@ -39,10 +39,15 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
       expect(response?.status()).toBeLessThan(400);
 
       await expect(page.locator("body")).toBeVisible();
-      const hasOverflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth + 2,
-      );
-      expect(hasOverflow).toBe(false);
+      await expect
+        .poll(
+          () =>
+            page.evaluate(
+              () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2,
+            ),
+          { timeout: 5000 },
+        )
+        .toBe(true);
       expect(consoleErrors).toEqual([]);
       expect(pageErrors).toEqual([]);
     });
@@ -108,7 +113,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(page.getByRole("heading", { name: /tu idea merece un buen comienzo/i })).toBeVisible();
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(3);
     await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute("href", /^mailto:/);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2)).toBe(true);
 
     await page.getByRole("link", { name: /volver a zerochaos/i }).click();
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/?$/);
@@ -135,7 +140,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await page.getByRole("link", { name: "Reformas integrales" }).first().click();
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/reformas-integrales-madrid\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.getByRole("link", { name: "ZeroChaos, inicio" }).click();
+    await page.getByRole("link", { name: /zero\s*chaos, inicio/i }).click();
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/?$/);
 
     await page.getByRole("link", { name: "Proyectos" }).first().click();
@@ -153,13 +158,14 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(page).toHaveURL(/\/proyectos\/zero-chaos\/contacto\/?$/);
     await expect(page.getByRole("heading", { name: /tu idea merece un buen comienzo/i })).toBeVisible();
 
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2)).toBe(true);
     expect(pageErrors).toEqual([]);
   });
 
   test("ZeroAtelier gallery filters and project details transfer to the quote", async ({ page }) => {
     const requests: string[] = [];
     await page.route(/https:\/\/(lh3\.googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());
+    await page.route(/https:\/\/(maps\.googleapis\.com|www\.google\.com\/maps)\//, (route) => route.abort());
     await page.route("https://cdn.tailwindcss.com/**", (route) => route.fulfill({
       status: 200,
       contentType: "application/javascript",
@@ -195,6 +201,46 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(page.locator("#project-modal")).toBeHidden();
     await expect(page.locator("#form-notas")).toHaveValue(new RegExp(projectTitle));
     expect(requests).toEqual([]);
+  });
+
+  test("ZeroAtelier detail dialog exposes keyboard semantics and restores focus", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/proyectos/zeroatelier/", { waitUntil: "domcontentloaded" });
+    const card = page.locator("#gallery-grid .gallery-item").first();
+    await card.scrollIntoViewIfNeeded();
+    const trigger = card.getByRole("button", { name: "Ver detalle" });
+    await trigger.click();
+
+    const dialog = page.getByRole("dialog", { name: /.+/ });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    const close = dialog.getByRole("button", { name: "Cerrar detalle del proyecto" });
+    const footerClose = dialog.getByRole("button", { name: "Cerrar", exact: true });
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(footerClose).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("ZeroAtelier fits common mobile, tablet, and desktop viewport widths", async ({ page }) => {
+    await page.goto("/proyectos/zeroatelier/", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect
+        .poll(
+          () =>
+            page.evaluate(
+              () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2,
+            ),
+          { timeout: 5000 },
+        )
+        .toBe(true);
+    }
   });
 
   test("ZeroAtelier configurator and quote form stay local and validate required fields", async ({ page }) => {

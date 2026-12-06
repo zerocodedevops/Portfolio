@@ -1,21 +1,28 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('InciNet published demo', () => {
-  test('serves the demo with its security headers and simulation notice', async ({ page }) => {
+  test('serves the demo and its simulation notice', async ({ page }) => {
+    const response = await page.goto('/proyectos/incinet/');
+
+    expect(response?.status()).toBe(200);
+    await expect(page.getByText('Demostración con datos ficticios.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Acceder como administrador' })).toBeVisible();
+  });
+
+  test('publishes the required Hosting security headers', async ({ page }) => {
+    test.skip(!process.env.PLAYWRIGHT_BASE_URL, 'Hosting response headers require a published Preview URL');
     const response = await page.goto('/proyectos/incinet/');
 
     expect(response?.status()).toBe(200);
     expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
     expect(response?.headers()['x-content-type-options']).toBe('nosniff');
     expect(response?.headers()['x-frame-options']).toBe('DENY');
-    await expect(page.getByText('Demostración con datos ficticios.')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Acceder como administrador' })).toBeVisible();
   });
 
   test('guards dashboard routes and keeps its demo session in memory only', async ({ page }) => {
     const externalDataRequests: string[] = [];
     const pageErrors: string[] = [];
-    const baseOrigin = new URL(process.env.PLAYWRIGHT_BASE_URL!).origin;
+    const baseOrigin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:4173').origin;
     page.on('request', (request) => {
       if (
         new URL(request.url()).origin !== baseOrigin &&
@@ -44,6 +51,8 @@ test.describe('InciNet published demo', () => {
   });
 
   test('keeps published LCP and CLS within the lab thresholds', async ({ page }) => {
+    test.skip(!process.env.PLAYWRIGHT_BASE_URL, 'Published Core Web Vitals require a Hosting Preview URL');
+
     await page.addInitScript(() => {
       const metrics = { lcp: 0, cls: 0 };
       (window as typeof window & { __qaMetrics: typeof metrics }).__qaMetrics = metrics;
