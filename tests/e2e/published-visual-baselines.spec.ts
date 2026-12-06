@@ -61,14 +61,47 @@ for (const [name, route] of routes) {
         window.scrollTo(0, y);
         await new Promise((resolve) => setTimeout(resolve, 150));
       }
-      await Promise.race([
-        Promise.all(Array.from(document.images, (image) => image.decode().catch(() => undefined))),
-        new Promise((resolve) => setTimeout(resolve, 5000)),
-      ]);
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     });
+    const brokenImages = await page.evaluate(async () => {
+      const images = [...document.images];
+      images.forEach((image) => {
+        image.loading = "eager";
+      });
+      await Promise.race([
+        Promise.all(images.map((image) => image.decode().catch(() => undefined))),
+        new Promise((resolve) => setTimeout(resolve, 20_000)),
+      ]);
+      return images
+        .filter((image) => !image.complete || image.naturalWidth === 0)
+        .map((image) => image.currentSrc || image.src);
+    });
+    expect(brokenImages).toEqual([]);
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
     await page.waitForFunction(() => window.scrollY === 0);
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(600);
+
+    if (name === "portfolio") {
+      const scrollIndicator = await page.evaluate(async () => {
+        const rail = [...document.querySelectorAll<HTMLElement>(
+          '[aria-hidden="true"].pointer-events-none.fixed',
+        )].find((element) => element.classList.contains("bottom-6") && element.querySelector("ellipse"));
+        const cube = rail?.querySelector("span.relative.block");
+        if (!rail || !cube) return { progress: 0, markerTravel: 0 };
+
+        const startY = cube.getBoundingClientRect().top;
+        window.scrollTo({ top: document.documentElement.scrollHeight * 0.55, behavior: "instant" });
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        const markerTravel = cube.getBoundingClientRect().top - startY;
+        const progressValue = rail.children[1]?.getAttribute("style")?.match(/scaleY\(([^)]+)\)/)?.[1];
+        window.scrollTo({ top: 0, behavior: "instant" });
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
+        return { progress: Number(progressValue ?? 0), markerTravel };
+      });
+      expect(scrollIndicator.progress).toBeGreaterThan(0.1);
+      expect(scrollIndicator.markerTravel).toBeGreaterThan(100);
+    }
+
     const layout = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
