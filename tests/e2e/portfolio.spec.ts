@@ -71,6 +71,19 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     });
   }
 
+  test("ZeroRisk hero image resolves locally on both published routes", async ({ page }) => {
+    for (const route of ["/proyectos/zerorisk.html", "/proyectos/zerorisk/"]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      const heroImage = page.getByRole("img", { name: "Equipo técnico revisando planos de seguridad industrial" });
+
+      await heroImage.scrollIntoViewIfNeeded();
+      await expect(heroImage).toHaveAttribute("src", "/assets/projects/thumbnails/project-zerorisk.webp");
+      await expect.poll(
+        () => heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+  });
+
   test("compatibility demo assets keep their real MIME types in the root build", async ({ request }) => {
     const assets: Array<[string, string]> = [
       ["/proyectos/jbarranco/fonts/fonts.css", "text/css"],
@@ -352,16 +365,15 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     expect(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }))).toEqual({ local: [], session: [] });
   });
 
-  test("ZeroRisk contact form validates inputs and confirms a local simulation only", async ({ page }) => {
+  test("ZeroRisk remains usable offline from third parties and confirms a local simulation", async ({ page }) => {
     const dataRequests: string[] = [];
+    const externalRequests: string[] = [];
     const pageErrors: string[] = [];
     await page.route("**/proyectos/zerorisk.html", enforceStrictScriptPolicy);
-    await page.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//, (route) => route.abort());
-    await page.route("https://cdn.tailwindcss.com/**", (route) => route.fulfill({
-      status: 200,
-      contentType: "application/javascript",
-      body: "window.tailwind = { config: {} };",
-    }));
+    await page.route(/^https:\/\//, (route) => {
+      externalRequests.push(route.request().url());
+      return route.abort();
+    });
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("request", (request) => {
       if (["fetch", "xhr"].includes(request.resourceType())) dataRequests.push(request.url());
@@ -390,6 +402,7 @@ test.describe("Portfolio — Forensic E2E Suite", () => {
     await expect(feedback).toContainText("No se han enviado ni guardado tus datos");
     await expect(feedback).toContainText("nadie contactará");
     expect(dataRequests).toEqual([]);
+    expect(externalRequests).toEqual([]);
     expect(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }))).toEqual({ local: [], session: [] });
     expect(pageErrors).toEqual([]);
   });
