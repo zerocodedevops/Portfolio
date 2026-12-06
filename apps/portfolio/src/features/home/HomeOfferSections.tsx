@@ -210,7 +210,7 @@ export function HomePricingSection() {
 		>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-contain bg-center bg-no-repeat"
+				className="pointer-events-none absolute inset-0 bg-cover bg-[position:24%_center] bg-no-repeat sm:bg-center"
 				style={{ backgroundImage: "url('/assets/redesign/tarifas-bg.webp')" }}
 			/>
 			<div
