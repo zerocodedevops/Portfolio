@@ -1,11 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { runInNewContext } from 'node:vm';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { parse, serializeOuter } from 'parse5';
 import { JSDOM } from 'jsdom';
 
 const html = readFileSync(resolve(process.cwd(), 'apps/zerorisk/index.html'), 'utf8');
+const contactDemoSource = readFileSync(resolve(process.cwd(), 'apps/zerorisk/contact-demo.js'), 'utf8');
 
 function findNode(node, predicate) {
   if (predicate(node)) return node;
@@ -19,22 +19,40 @@ function findNode(node, predicate) {
 const documentTree = parse(html);
 const form = findNode(documentTree, (node) => node.tagName === 'form'
   && node.attrs?.some(({ name, value }) => name === 'id' && value === 'contact-advisory-form'));
-const submitHandler = form?.attrs?.find(({ name }) => name === 'onsubmit')?.value;
+const heroImage = findNode(documentTree, (node) => node.tagName === 'img'
+  && node.attrs?.some(({ name, value }) => name === 'alt' && value === 'Equipo técnico revisando planos de seguridad industrial'));
+const heroImageSource = heroImage?.attrs?.find(({ name }) => name === 'src')?.value;
 
-describe('ZeroRisk inline contact form handler', () => {
-  it('prevents navigation and reveals the local simulation notice', () => {
-    expect(submitHandler).toBeTruthy();
-    const event = { preventDefault: vi.fn() };
-    const feedback = { hidden: true, classList: { remove: vi.fn() } };
-    const getElementById = vi.fn((id) => id === 'form-feedback' ? feedback : null);
-    const submit = runInNewContext(`(event, document) => { ${submitHandler} }`);
+function createFormComponent() {
+  const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+  component.window.eval(contactDemoSource);
+  component.window.document.dispatchEvent(new component.window.Event('DOMContentLoaded'));
+  return component;
+}
 
-    submit(event, { getElementById });
+function submitLikeBrowser(formElement) {
+  if (!formElement.checkValidity()) return null;
+  const event = new formElement.ownerDocument.defaultView.Event('submit', { bubbles: true, cancelable: true });
+  formElement.dispatchEvent(event);
+  return event;
+}
+describe('ZeroRisk contact form handler', () => {
+  it('loads the external handler, prevents navigation, and reveals the local simulation notice', () => {
+    const component = new JSDOM(html, { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+    const { document, Event } = component.window;
+    component.window.eval(contactDemoSource);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    const formElement = document.querySelector('#contact-advisory-form');
+    const feedback = document.querySelector('#form-feedback');
+    const event = new Event('submit', { bubbles: true, cancelable: true });
 
-    expect(event.preventDefault).toHaveBeenCalledOnce();
-    expect(getElementById).toHaveBeenCalledWith('form-feedback');
+    formElement.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
     expect(feedback.hidden).toBe(false);
-    expect(feedback.classList.remove).toHaveBeenCalledWith('hidden');
+    expect(feedback.classList.contains('hidden')).toBe(false);
+    expect(Object.keys(component.window.localStorage)).toHaveLength(0);
+    component.window.close();
   });
 
   it('keeps the notice copy explicit that the demo sends and stores nothing', () => {
@@ -70,9 +88,16 @@ describe('ZeroRisk inline contact form handler', () => {
   });
 });
 
+describe('ZeroRisk hero image asset', () => {
+  it('uses the existing same-origin ZeroRisk image included in the portfolio build', () => {
+    expect(heroImageSource).toBe('/assets/projects/thumbnails/project-zerorisk.webp');
+    expect(existsSync(resolve(process.cwd(), 'apps/portfolio/public', heroImageSource.slice(1)))).toBe(true);
+  });
+});
+
 describe('ZeroRisk contact form component', () => {
   it('GIVEN a valid advisory request WHEN submitted THEN confirms only the local simulation', () => {
-    const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+    const component = createFormComponent();
     const { document } = component.window;
     const formElement = document.querySelector('#contact-advisory-form');
     const feedback = document.querySelector('#form-feedback');
@@ -82,8 +107,9 @@ describe('ZeroRisk contact form component', () => {
     document.querySelector('#contact-phone').value = '+34 600 000 000';
     document.querySelector('#contact-urgency').value = 'auditoria-inmediata';
     document.querySelector('#contact-consent').checked = true;
-    formElement.requestSubmit();
+    const event = submitLikeBrowser(formElement);
 
+    expect(event.defaultPrevented).toBe(true);
     expect(formElement.checkValidity()).toBe(true);
     expect(feedback.hidden).toBe(false);
     expect(feedback.textContent).toContain('Simulación completada');
@@ -92,12 +118,12 @@ describe('ZeroRisk contact form component', () => {
   });
 
   it('blocks invalid submissions and shows the simulation result after a valid submission', () => {
-    const component = new JSDOM(serializeOuter(form), { runScripts: 'dangerously', url: 'https://zerorisk.test/' });
+    const component = createFormComponent();
     const { document } = component.window;
     const formElement = document.querySelector('#contact-advisory-form');
     const feedback = document.querySelector('#form-feedback');
 
-    formElement.requestSubmit();
+    expect(submitLikeBrowser(formElement)).toBeNull();
     expect(feedback.hidden).toBe(true);
 
     document.querySelector('#contact-name').value = 'Prueba QA';
@@ -105,11 +131,11 @@ describe('ZeroRisk contact form component', () => {
     document.querySelector('#contact-email').value = 'email-invalido';
     document.querySelector('#contact-phone').value = '+34 600 000 000';
     document.querySelector('#contact-consent').checked = true;
-    formElement.requestSubmit();
+    expect(submitLikeBrowser(formElement)).toBeNull();
     expect(feedback.hidden).toBe(true);
 
     document.querySelector('#contact-email').value = 'qa@example.invalid';
-    formElement.requestSubmit();
+    expect(submitLikeBrowser(formElement).defaultPrevented).toBe(true);
     expect(feedback.hidden).toBe(false);
     expect(feedback.classList.contains('hidden')).toBe(false);
     expect(feedback.textContent).toContain('Simulación completada');
