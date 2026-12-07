@@ -51,8 +51,8 @@ const staticPages = [
   },
   {
     path: '/proyectos/zero-breakdown/climatizacion',
-    title: 'Climatización para casa y negocio | Zero Breakdown',
-    description: 'Aire acondicionado, calefacción, bombas de calor, ventilación y mantenimiento de equipos.',
+    title: 'Venta e instalación de aire acondicionado y aerotermia | ZeroHeat | ZeroCode',
+    description: 'Climatización para viviendas, comercios y oficinas. Compara opciones de aire acondicionado y aerotermia y prueba el recorrido de presupuesto.',
   },
 ];
 

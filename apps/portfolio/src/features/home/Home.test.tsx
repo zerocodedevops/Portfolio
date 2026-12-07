@@ -49,20 +49,18 @@ describe("Home", () => {
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-title", "Diseño Web para Autónomos y Pymes en Madrid y Rivas | ZeroCode");
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-business", "ZeroCode DevOps - Diseño Web Autónomos y Pymes");
 		expect(screen.getByTestId("seo")).toHaveAttribute("data-phone", "+34912622712");
-		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+		expect(globalThis.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
 	});
 
-	it("scrolls to a target after a hash navigation delay", () => {
+	it("scrolls to a target on hash navigation", () => {
 		route.hash = "#contacto";
-		vi.useFakeTimers();
 		const target = document.createElement("section");
 		target.id = "contacto";
 		target.scrollIntoView = vi.fn();
-		vi.spyOn(document, "querySelector").mockReturnValue(target);
+		vi.spyOn(document, "getElementById").mockReturnValue(target);
 		render(<Home />);
 		expect(globalThis.scrollTo).not.toHaveBeenCalled();
-		act(() => vi.advanceTimersByTime(150));
-		expect(target.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
+		expect(target.scrollIntoView).toHaveBeenCalledWith({ behavior: "instant" });
 	});
 
 	it("does not fail when a requested hash target is absent", () => {

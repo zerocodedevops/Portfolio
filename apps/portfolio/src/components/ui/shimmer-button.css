@@ -1,0 +1,37 @@
+@keyframes cf-shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+
+@keyframes cf-spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+
+.cf-shimmer-slide {
+  animation: cf-shimmer-slide var(--speed) ease-in-out infinite alternate;
+}
+
+.cf-spin-around {
+  animation: cf-spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-shimmer-slide,
+  .cf-spin-around {
+    animation: none;
+  }
+}

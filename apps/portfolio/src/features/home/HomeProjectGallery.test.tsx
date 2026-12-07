@@ -23,7 +23,7 @@ describe("HomeProjectGallery", () => {
 		expect(screen.queryByText("Neigh Net")).not.toBeInTheDocument();
 	});
 
-	it("opens the public case and every demo in a new tab in the agreed order", () => {
+	it("opens the public site in a new tab and the internal demos in the current tab", () => {
 		render(
 			<MemoryRouter>
 				<HomeProjectGallery />
@@ -37,8 +37,8 @@ describe("HomeProjectGallery", () => {
 
 		const erpDemo = screen.getByRole("link", { name: "Explorar demo" });
 		expect(erpDemo).toHaveAttribute("href", "/proyectos/jbarranco/");
-		expect(erpDemo).toHaveAttribute("target", "_blank");
-		expect(erpDemo).toHaveAttribute("rel", "noopener noreferrer");
+		expect(erpDemo).not.toHaveAttribute("target");
+		expect(erpDemo).toHaveAttribute("data-demo-entry");
 
 		const expectedDemos = [
 			["NeighNet", "/proyectos/neighnet/"],
@@ -60,8 +60,8 @@ describe("HomeProjectGallery", () => {
 			const projectHeading = screen.getByRole("heading", { name, level: 4 });
 			const demoLink = projectHeading.closest("a");
 			expect(demoLink).toHaveAttribute("href", href);
-			expect(demoLink).toHaveAttribute("target", "_blank");
-			expect(demoLink).toHaveAttribute("rel", "noopener noreferrer");
+			expect(demoLink).not.toHaveAttribute("target");
+			expect(demoLink).toHaveAttribute("data-demo-entry");
 		}
 	});
 });

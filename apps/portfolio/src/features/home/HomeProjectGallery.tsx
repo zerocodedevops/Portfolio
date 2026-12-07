@@ -1,5 +1,9 @@
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
+function demoCardId(href: string) {
+	return `demo-${href.split("/")[2].replace(/\.html$/, "")}`;
+}
+
 const productionProjects = [
 	{
 		name: "J.Barranco · Web comercial",
@@ -117,13 +121,15 @@ export function HomeProjectGallery() {
 					{productionProjects.map((project) => (
 						<article
 							key={project.name}
-							className="group overflow-hidden rounded-xl border border-[#07182D]/15 bg-[#07182D] text-white shadow-lg shadow-[#07182D]/10 transition-transform duration-300 hover:-translate-y-1"
+							id={project.external ? undefined : demoCardId(project.href)}
+							className="group scroll-mt-24 overflow-hidden rounded-xl border border-[#07182D]/15 bg-[#07182D] text-white shadow-lg shadow-[#07182D]/10 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
 						>
 							<div className="relative aspect-[16/8.5] overflow-hidden border-b-4 border-[#E50924] bg-[#0B2340] after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-[#FFC629] after:content-['']">
 								<img
 									src={project.image}
 									alt={project.alt}
-									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+									data-demo-art=""
+									className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.055] motion-safe:group-focus-within:scale-[1.055]"
 									loading="lazy"
 									decoding="async"
 								/>
@@ -137,8 +143,10 @@ export function HomeProjectGallery() {
 								<p className="text-sm leading-relaxed text-white/75">{project.description}</p>
 								<a
 									href={project.href}
-									target="_blank"
-									rel="noopener noreferrer"
+									target={project.external ? "_blank" : undefined}
+									rel={project.external ? "noopener noreferrer" : undefined}
+									data-demo-entry={project.external ? undefined : ""}
+									data-demo-external={project.external ? "" : undefined}
 									className="inline-flex min-h-11 w-36 items-center justify-center gap-2 rounded-md bg-[#E50924] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
 									<span>{project.external ? "Visitar web" : "Explorar demo"}</span>
@@ -160,16 +168,17 @@ export function HomeProjectGallery() {
 					{demoProjects.map((project, index) => (
 						<a
 							key={project.name}
+							id={demoCardId(project.href)}
 							href={project.href}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="group overflow-hidden rounded-xl border border-[#07182D]/15 bg-white shadow-md shadow-[#07182D]/8 transition-transform duration-300 hover:-translate-y-1 hover:border-[#E50924]/45 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E50924]"
+							data-demo-entry=""
+							className="group scroll-mt-24 overflow-hidden rounded-xl border border-[#07182D]/15 bg-white shadow-md shadow-[#07182D]/8 hover:border-[#E50924]/45 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E50924] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
 						>
 							<div className="relative aspect-[16/10] overflow-hidden bg-[#07182D]">
 								<img
 									src={project.image}
 									alt={`Vista previa de ${project.name}`}
-									className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+									data-demo-art=""
+									className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
 									loading={index < 3 ? "eager" : "lazy"}
 									decoding="async"
 								/>

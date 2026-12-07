@@ -10,6 +10,7 @@ const MediaApp = lazy(() => import('@zerodelay/App'));
 const ReformsApp = lazy(() => import('@zero-chaos/routes'));
 const ZeroShopApp = lazy(() => import('@zeroshop/App'));
 const ZeroBreakdownDemo = lazy(() => import('@/features/zero-breakdown/ZeroBreakdownDemo'));
+const ZeroHeat = lazy(() => import('@/features/zero-breakdown/ZeroHeat'));
 const LegalNoticePage = lazy(() => import('@/features/legal/LegalPages').then((module) => ({ default: module.LegalNoticePage })));
 const PrivacyPolicyPage = lazy(() => import('@/features/legal/LegalPages').then((module) => ({ default: module.PrivacyPolicyPage })));
 const CookiesPolicyPage = lazy(() => import('@/features/legal/LegalPages').then((module) => ({ default: module.CookiesPolicyPage })));
@@ -78,6 +79,14 @@ const router = createBrowserRouter(
                 url="https://zerocode-devops.com/proyectos/zeroshop"
               />
               <ZeroShopApp />
+            </Suspense>
+          ),
+        },
+        {
+          path: 'proyectos/zero-breakdown/climatizacion/*',
+          element: (
+            <Suspense fallback={<PageLoader text="Abriendo ZeroHeat…" />}>
+              <ZeroHeat />
             </Suspense>
           ),
         },

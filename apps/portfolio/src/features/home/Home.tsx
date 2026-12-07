@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout/Layout";
@@ -27,17 +27,22 @@ const LusionFluidCanvas = lazy(() =>
 export default function Home() {
 	const { hash } = useLocation();
 
-	useEffect(() => {
-		// Scroll to top on root path change, or to section if hash exists
-		if (hash) {
-			globalThis.setTimeout(() => {
-				globalThis.document
-					.querySelector(hash)
-					?.scrollIntoView({ behavior: "smooth" });
-			}, 150);
-		} else {
-			globalThis.scrollTo({ top: 0, behavior: "smooth" });
+	useLayoutEffect(() => {
+		const origin = window.history.state?.zeroCodeDemoOrigin;
+		if (origin) {
+			const card = document.getElementById(`demo-${origin.id}`);
+			if (window.innerWidth === origin.viewportWidth && window.innerHeight === origin.viewportHeight) {
+				window.scrollTo({ top: origin.scrollY, behavior: "instant" });
+			} else {
+				card?.scrollIntoView({ block: "center", behavior: "instant" });
+			}
+			const link = card?.matches("a") ? card : card?.querySelector("[data-demo-entry]");
+			if (link instanceof HTMLElement) link.focus({ preventScroll: true });
+			return;
 		}
+		const target = hash && document.getElementById(hash.slice(1));
+		if (target) target.scrollIntoView({ behavior: "instant" });
+		else window.scrollTo({ top: 0, behavior: "instant" });
 	}, [hash]);
 
 	return (

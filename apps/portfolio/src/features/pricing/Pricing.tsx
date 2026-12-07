@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { Seo } from "@/components/common/SEO";
 import { Layout } from "@/components/layout";
+import { ShimmerButton } from "@/components/ui/ShimmerButton";
 
 const essentialInclusions = [
 	"Web de una página con Inicio y Contacto",
@@ -84,9 +85,13 @@ export default function Pricing() {
 							</div>
 
 							<div className="mt-8 flex flex-wrap gap-3 border-t border-[#E2DFD7] pt-6">
-								<a
+								<ShimmerButton
 									href="/#contacto"
-									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] transition-colors hover:bg-[#0077CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+									shimmerColor="#0077CC"
+									shimmerSize="0.12em"
+									background="#111111"
+									borderRadius="9999px"
+									className="min-h-12 px-6 py-0 text-xs font-medium uppercase tracking-widest text-[#F7F6F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
 								>
 									<span>Consultar presupuesto</span>
 									<ArrowUpRight
@@ -94,7 +99,7 @@ export default function Pricing() {
 										strokeWidth={1.5}
 										aria-hidden="true"
 									/>
-								</a>
+								</ShimmerButton>
 								<a
 									href="https://wa.me/34912622712?text=Hola%2C%20quiero%20consultar%20presupuesto%20para%20el%20Nivel%201%20Lanzamiento%20Esencial."
 									target="_blank"
@@ -150,9 +155,13 @@ export default function Pricing() {
 							</div>
 
 							<div className="mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6">
-								<a
+								<ShimmerButton
 									href="/#contacto"
-									className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0077CC] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
+									shimmerColor="#FFC629"
+									shimmerSize="0.12em"
+									background="#0077CC"
+									borderRadius="9999px"
+									className="min-h-12 px-6 py-0 text-xs font-medium uppercase tracking-widest text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077CC]"
 								>
 									<span>Solicitar diagnóstico</span>
 									<ArrowUpRight
@@ -160,7 +169,7 @@ export default function Pricing() {
 										strokeWidth={1.5}
 										aria-hidden="true"
 									/>
-								</a>
+								</ShimmerButton>
 							</div>
 						</section>
 					</div>

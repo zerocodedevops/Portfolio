@@ -11,6 +11,7 @@ import {
 	Smartphone,
 } from "lucide-react";
 import { useState } from "react";
+import { ShimmerButton } from "@/components/ui/ShimmerButton";
 
 const processSteps = [
 	{
@@ -238,13 +239,17 @@ export function HomePricingSection() {
 					</div>
 
 					<div className="flex justify-center lg:col-span-3 lg:justify-end lg:border-l lg:border-[#FFC629]/70 lg:pl-8">
-						<a
+						<ShimmerButton
 							href="#contacto"
-							className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#E50924] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+							shimmerColor="#FFC629"
+							shimmerSize="0.12em"
+							background="#E50924"
+							borderRadius="0.375rem"
+							className="min-h-11 px-6 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 						>
 							<span>Cuéntame qué necesitas</span>
 							<ArrowRight className="h-4 w-4" aria-hidden="true" />
-						</a>
+						</ShimmerButton>
 					</div>
 				</div>
 			</div>

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { ShimmerButton } from "@/components/ui/ShimmerButton";
 
 export function AboutSection() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
@@ -55,15 +56,23 @@ export function AboutSection() {
 							Colaboración directa, de forma remota y online en toda España.
 						</p>
 						<div className="pt-2">
-							<motion.a
-								href="#contacto"
+							<motion.div
+								className="inline-block"
 								whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
 								whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-								className="inline-flex min-h-14 items-center gap-2 rounded-md bg-[#E50924] px-10 py-3 text-base font-semibold text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 							>
-								<span>Conoce más sobre mí</span>
-								<ArrowRight className="h-4 w-4" aria-hidden="true" />
-							</motion.a>
+								<ShimmerButton
+									href="#contacto"
+									shimmerColor="#FFC629"
+									shimmerSize="0.12em"
+									background="#E50924"
+									borderRadius="0.375rem"
+									className="min-h-14 px-10 py-3 text-base font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+								>
+									<span>Conoce más sobre mí</span>
+									<ArrowRight className="h-4 w-4" aria-hidden="true" />
+								</ShimmerButton>
+							</motion.div>
 						</div>
 					</div>
 				</div>

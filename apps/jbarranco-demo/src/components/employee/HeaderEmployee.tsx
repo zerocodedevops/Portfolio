@@ -18,7 +18,7 @@ function HeaderEmployee() {
   };
 
   return (
-    <header className="bg-brand-blue text-white shadow-md relative z-20">
+    <header className="bg-brand-blue text-white shadow-md sticky top-0 z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center w-1/3">
           <Link to="/employee" className="shrink-0 relative z-50">

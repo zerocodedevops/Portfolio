@@ -53,6 +53,10 @@ function serveStaticAppsPlugin(): Plugin {
       const serveRisk = sirv(path.join(appsDir, 'zerorisk'), { dev: true, single: false });
       const serveNeighnet = sirv(path.join(appsDir, 'NeghNetZ/dist'), { dev: true, single: true });
       const serveJBarrancoDemo = sirv(path.join(appsDir, 'jbarranco-demo/dist'), { dev: true, single: true });
+      const standalonePages = [
+        { prefix: '/proyectos/zeroatelier', serve: serveAtelier },
+        { prefix: '/proyectos/zerorisk', serve: serveRisk },
+      ];
 
       server.middlewares.use((req, res, next) => {
         const url = req.url || '';
@@ -68,13 +72,16 @@ function serveStaticAppsPlugin(): Plugin {
           req.url = url.replace(/^\/proyectos\/zeroplague/, '') || '/';
           return servePlague(req, res, next);
         }
-        if (url.startsWith('/proyectos/zeroatelier.html') || url.startsWith('/proyectos/zeroatelier')) {
-          req.url = '/';
-          return serveAtelier(req, res, next);
-        }
-        if (url.startsWith('/proyectos/zerorisk.html') || url.startsWith('/proyectos/zerorisk')) {
-          req.url = '/';
-          return serveRisk(req, res, next);
+        const { pathname, search } = new URL(url, 'http://localhost');
+        for (const { prefix, serve } of standalonePages) {
+          if (pathname === prefix || pathname === `${prefix}.html` || pathname.startsWith(`${prefix}/`)) {
+            const file = pathname === `${prefix}.html` ? '/index.html' : pathname.slice(prefix.length) || '/';
+            req.url = file + search;
+            return serve(req, res, () => {
+              res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+              res.end('Archivo no encontrado.');
+            });
+          }
         }
         next();
       });

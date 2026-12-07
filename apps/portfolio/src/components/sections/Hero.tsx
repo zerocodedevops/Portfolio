@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { ShimmerButton } from "@/components/ui/ShimmerButton";
 
 export function Hero() {
 	const prefersReducedMotion = useReducedMotion() ?? false;
@@ -50,9 +51,13 @@ export function Hero() {
 
 						<div className="flex flex-wrap items-center gap-3 pt-2">
 							<Magnetic>
-								<a
+								<ShimmerButton
 									href="#contacto"
-									className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#E50924] px-6 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-[#FFC629] hover:text-[#07182D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
+									shimmerColor="#FFC629"
+									shimmerSize="0.12em"
+									background="#E50924"
+									borderRadius="9999px"
+									className="min-h-12 px-6 py-0 text-xs font-medium uppercase tracking-widest text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC629]"
 								>
 									<span>Cuéntame qué necesitas</span>
 									<ArrowUpRight
@@ -60,7 +65,7 @@ export function Hero() {
 										strokeWidth={1.75}
 										aria-hidden="true"
 									/>
-								</a>
+								</ShimmerButton>
 							</Magnetic>
 							<Magnetic>
 								<a

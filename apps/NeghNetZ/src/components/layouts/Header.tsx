@@ -148,7 +148,7 @@ function Header({ datosVecino }: { datosVecino: VecinoData | null }) {
   };
 
   return (
-    <header className="app-header relative z-40 flex min-h-16 items-center justify-between gap-4 border-b border-slate-700 bg-slate-950 px-6 text-white shadow-md transition-colors duration-300">
+    <header className="app-header sticky top-0 z-40 flex min-h-16 items-center justify-between gap-4 border-b border-slate-700 bg-slate-950 px-6 text-white shadow-md transition-colors duration-300">
       <div className="hidden min-w-0 items-center gap-2.5 sm:flex">
         <img src={`${import.meta.env.BASE_URL}neighnetz-app-icon.png`} alt="" className="h-9 w-9 shrink-0 rounded-full object-contain" />
           <span className="flex min-w-0 flex-col">

@@ -1,0 +1,102 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+:root {
+  --zc-demo-duration: 1060ms;
+  --zc-demo-dissolve: cubic-bezier(.4, 0, .35, 1);
+}
+
+.zc-demo-snapshot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  view-transition-name: zc-demo-cover;
+  pointer-events: none;
+  background-color: #07182d;
+  background-size: cover;
+  overflow: hidden;
+}
+
+::view-transition-group(zc-demo-cover) {
+  z-index: 1;
+  animation-duration: var(--zc-demo-duration);
+  animation-timing-function: cubic-bezier(.22, .68, .25, 1);
+}
+
+::view-transition-image-pair(zc-demo-cover) {
+  isolation: auto;
+}
+
+::view-transition-old(zc-demo-cover),
+::view-transition-new(zc-demo-cover) {
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+html:active-view-transition-type(zc-enter)::view-transition-old(zc-demo-cover) {
+  animation: zc-demo-enter var(--zc-demo-duration) var(--zc-demo-dissolve) both;
+}
+
+html:active-view-transition-type(zc-enter)::view-transition-new(zc-demo-cover),
+html:active-view-transition-type(zc-return)::view-transition-old(zc-demo-cover) {
+  animation: none;
+  opacity: 0;
+}
+
+html:active-view-transition-type(zc-return)::view-transition-new(zc-demo-cover) {
+  animation: zc-demo-return-photo var(--zc-demo-duration) var(--zc-demo-dissolve) both;
+}
+
+html:active-view-transition-type(zc-enter, zc-return)::view-transition-old(root),
+html:active-view-transition-type(zc-enter, zc-return)::view-transition-new(root) {
+  animation-duration: var(--zc-demo-duration);
+  animation-timing-function: var(--zc-demo-dissolve);
+}
+
+@keyframes zc-demo-enter {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes zc-demo-return-photo {
+  0% { opacity: 0; }
+  42%, 79% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.zc-demo-return {
+  position: fixed;
+  z-index: 900;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #ffc629;
+  border-radius: .45rem;
+  background: #07182d;
+  color: #fff;
+  box-shadow: 0 3px 16px #07182d40;
+  font: 600 .8rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+body:has(a[href="/#projects"]) .zc-demo-return {
+  display: none;
+}
+
+.zc-demo-return:hover,
+.zc-demo-return:focus-visible {
+  color: #07182d;
+  background: #ffc629;
+}
+
+.zc-demo-return:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}

@@ -7,7 +7,6 @@ import './zero-breakdown-reference.css';
 import principal from './reference-pages/principal.html?raw';
 import fontaneria from './reference-pages/fontaneria.html?raw';
 import electricidad from './reference-pages/electricidad.html?raw';
-import climatizacion from './reference-pages/climatizacion.html?raw';
 
 type ReferencePage = {
   company: string;
@@ -38,13 +37,6 @@ const pages: Record<string, ReferencePage> = {
     description: 'Instalaciones y servicios eléctricos.',
     script: 'electricidad',
     html: electricidad,
-  },
-  climatizacion: {
-    company: 'ZeroHeat',
-    title: 'ZeroHeat | Tu Servicio de Climatización',
-    description: 'Climatización, calefacción y aerotermia.',
-    script: 'climatizacion',
-    html: climatizacion,
   },
 };
 
