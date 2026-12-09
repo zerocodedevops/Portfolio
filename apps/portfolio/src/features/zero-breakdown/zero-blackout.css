@@ -1,10 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'ZeroBlackout DM Sans';
+  src: url('/assets/fonts/dm-sans-latin-variable.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 .zb {
-  --zb-paper: #f8f7f3;
-  --zb-paper-warm: #efece3;
-  --zb-slate: #14212b;
-  --zb-slate-soft: #20313e;
+  --zb-paper: #f8f8fc;
+  --zb-paper-warm: #eff1f8;
+  --zb-slate: #111a31;
+  --zb-slate-soft: #1c294a;
+  --zb-blue: #1e40af;
   --zb-ink: #171c20;
   --zb-body: #465057;
   --zb-amber: #b45309;
@@ -13,7 +19,7 @@
   background: var(--zb-paper);
   color: var(--zb-ink);
   font:
-    1rem/1.65 'DM Sans',
+    1rem/1.65 'ZeroBlackout DM Sans',
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -33,7 +39,7 @@
 .zb :is(h1, h2, h3) {
   margin: 0 0 0.45em;
   color: inherit;
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'ZeroBlackout DM Sans', system-ui, sans-serif;
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -68,6 +74,10 @@
 .zb img {
   display: block;
   max-width: 100%;
+}
+
+.zb :is(#servicios, #contacto, #zb-service) {
+  scroll-margin-top: 6rem;
 }
 
 .zb-wrap {
@@ -144,7 +154,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'ZeroBlackout DM Sans', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.35rem;
   letter-spacing: -0.04em;
@@ -267,25 +277,80 @@
   from {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 
-.zb-hero,
+.zb-hero-content,
 .zb-page-intro {
   animation: zb-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .zb-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  gap: 2rem;
+  align-items: end;
+}
+
+.zb-hero {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: #0c1529;
+  padding-block: clamp(2.5rem, 8vw, 7rem);
+}
+
+.zb-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0c1529 4%, #0c1529db 45%, #0c15294d),
+    linear-gradient(0deg, #0c1529 0%, transparent 92%);
+}
+
+.zb-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 42%;
+}
+
+.zb .zb-hero h1 {
+  margin-bottom: clamp(1.75rem, 5vw, 4rem);
+  font-size: clamp(2rem, 13.55vw, 12.1rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+}
+
+.zb .zb-hero h2 {
+  max-width: 20ch;
+  font-size: clamp(1.45rem, 4vw, 3.25rem);
+}
+
+.zb-hero p,
+.zb-contact-aside p {
+  color: #e2e8fa;
+}
+
+.zb .zb-hero a.zb-button,
+.zb .zb-contact-page .zb-button {
+  background: var(--zb-blue);
+  border-color: var(--zb-blue);
+}
+
+.zb .zb-hero a.zb-button:hover,
+.zb .zb-contact-page .zb-button:hover {
+  background: #183287;
+  border-color: #183287;
 }
 
 .zb-hero-actions {
@@ -296,19 +361,59 @@
   margin-top: 1.75rem;
 }
 
-.zb-hero-media {
+.zb-hero-aside,
+.zb-contact-aside {
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid #5a6787;
+  border-radius: 0.65rem;
+  background: #111b33e8;
+  color: #fff;
+}
+
+.zb-hero-mark,
+.zb-contact-aside > svg,
+.zb-service-icon {
+  margin-bottom: 0.8rem;
+  color: #a7bcff;
+}
+
+.zb-hero-mark {
   position: relative;
-  border-radius: 0.7rem;
-  overflow: hidden;
-  border: 1px solid var(--zb-line);
+  isolation: isolate;
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zb-hero-mark::before {
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    content: '';
+    background: radial-gradient(circle, #a7bcff70, transparent 70%);
+    animation: zb-hero-mark-glow 0.8s ease-out 0.7s both;
+  }
+
+  @keyframes zb-hero-mark-glow {
+    0% { opacity: 0; transform: scale(0.7); }
+    34% { opacity: 0.8; }
+    100% { opacity: 0; transform: scale(1.15); }
+  }
+}
+
+.zb-service-icon {
+  color: var(--zb-blue);
+}
+
+.zb-contact-page {
   background: var(--zb-paper-warm);
 }
 
-.zb-hero-media img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+.zb-contact-aside {
+  margin-top: 1.8rem;
+}
+
+.zb .zb-contact-aside h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
 }
 
 .zb-page-intro {
@@ -601,7 +706,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zb-hero,
+  .zb-hero-content,
   .zb-page-intro {
     animation: none;
   }

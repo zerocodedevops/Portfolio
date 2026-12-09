@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'ZeroHeat DM Sans';
+  src: url('/assets/fonts/dm-sans-latin-variable.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'ZeroHeat Barlow';
@@ -19,7 +24,7 @@
   background: var(--paper);
   color: var(--ink);
   font:
-    1rem/1.65 'DM Sans',
+    1rem/1.65 'ZeroHeat DM Sans',
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +44,7 @@
 .zh :is(h1, h2, h3) {
   margin: 0 0 0.45em;
   color: inherit;
-  font-family: 'Manrope', 'ZeroHeat Barlow', system-ui, sans-serif;
+  font-family: 'ZeroHeat DM Sans', 'ZeroHeat Barlow', system-ui, sans-serif;
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -800,22 +805,18 @@
   from {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 
-.zh-hero,
 .zh-page-intro {
   animation: zh-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zh-hero,
   .zh-page-intro {
     animation: none;
   }

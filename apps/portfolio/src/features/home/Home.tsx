@@ -110,7 +110,7 @@ export default function Home() {
 			<Suspense fallback={null}>
 				<LusionFluidCanvas />
 			</Suspense>
-			<main>
+			<main data-portfolio-home>
 				<Hero />
 				<HomeProcessSections />
 				<HomeOfferSections />

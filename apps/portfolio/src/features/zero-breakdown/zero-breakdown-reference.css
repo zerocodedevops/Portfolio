@@ -129,5 +129,22 @@
 }
 html, body { margin: 0; min-height: 100%; }
 body { overscroll-behavior: none; }
-::-webkit-scrollbar { display: none; }
 .zb-reference-mark { flex: none; font-size: 12px; letter-spacing: -.04em; }
+
+@media (max-width: 639px) {
+  .zb-breakdown-header > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .zb-breakdown-brand,
+  .zb-breakdown-brand > div {
+    min-width: 0;
+  }
+
+  .zb-breakdown-brand > div > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

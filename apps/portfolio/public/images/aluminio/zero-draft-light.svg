@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="112" viewBox="0 0 420 112" fill="none">
+  <rect x="5" y="7" width="94" height="94" rx="4" fill="#303a32"/>
+  <path d="M22 24h59v8L39 77h42v8H22v-8l42-45H22v-8Z" fill="#f7f6ef"/>
+  <path d="M69 63h14v22H69z" fill="#b4a17d"/>
+  <text x="120" y="56" fill="#f7f6ef" font-family="Arial,sans-serif" font-size="38" font-weight="500" letter-spacing="7">ZERO</text>
+  <text x="123" y="84" fill="#d5c19a" font-family="Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="8">DRAFT</text>
+</svg>

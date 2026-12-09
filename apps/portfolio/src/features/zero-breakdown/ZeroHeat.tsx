@@ -3,6 +3,7 @@ import { BorderTrail } from '@/components/ui/BorderTrail';
 import { type FormEvent, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/common/SEO';
+import { DemoHeroMotion } from './DemoHeroMotion';
 import {
   aerothermalEmitters,
   aerothermalQuestions,
@@ -365,6 +366,7 @@ function Home() {
             height="960"
             fetchPriority="high"
           />
+          <DemoHeroMotion />
           <div className="zh-hero-copy">
             <h1>Aire acondicionado y aerotermia en Madrid</h1>
             <p>

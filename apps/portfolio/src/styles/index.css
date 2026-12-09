@@ -305,22 +305,22 @@
     @apply bg-primary-500/30 text-primary-200;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
+  /* The flag belongs to the portfolio viewport. */
+  html:has([data-portfolio-home])::-webkit-scrollbar {
     width: 8px;
   }
 
   @supports not selector(::-webkit-scrollbar) {
-    html {
+    html:has([data-portfolio-home]) {
       scrollbar-color: #E50924 #FFC629;
     }
   }
 
-  ::-webkit-scrollbar-track {
+  html:has([data-portfolio-home])::-webkit-scrollbar-track {
     @apply bg-dark-900;
   }
 
-  ::-webkit-scrollbar-thumb {
+  html:has([data-portfolio-home])::-webkit-scrollbar-thumb {
     @apply rounded-full;
     background-color: #E50924;
     background-image: linear-gradient(
@@ -331,28 +331,8 @@
     );
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background-image: linear-gradient(
-      to bottom,
-      #E50924 0 25%,
-      #FFC629 25% 75%,
-      #E50924 75% 100%
-    );
-  }
-
-  /* Light mode scrollbar */
-  html.light ::-webkit-scrollbar-track {
+  html.light:has([data-portfolio-home])::-webkit-scrollbar-track {
     @apply bg-light-900;
-  }
-
-  html.light ::-webkit-scrollbar-thumb {
-    background-color: #E50924;
-    background-image: linear-gradient(
-      to bottom,
-      #E50924 0 25%,
-      #FFC629 25% 75%,
-      #E50924 75% 100%
-    );
   }
 }
 

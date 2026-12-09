@@ -55,6 +55,15 @@ const demoProjects = [
 		image: "/assets/projects/thumbnails/project-zerochaos-gallery.webp",
 	},
 	{
+		name: "Zero Draft",
+		sector: "Carpintería de aluminio",
+		description: "Demo interactiva de sistemas, productos y proyectos de aluminio a medida.",
+		href: "/proyectos/zero-draft",
+		image: "/images/aluminio/zero-draft-thumbnail.jpg",
+		imageWidth: 1254,
+		imageHeight: 784,
+	},
+	{
 		name: "Zero Delay",
 		sector: "Mudanzas",
 		description: "Demostración web de servicios y solicitud de presupuesto.",

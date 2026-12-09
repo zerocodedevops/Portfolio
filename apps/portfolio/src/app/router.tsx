@@ -9,8 +9,10 @@ const SalonApp = lazy(() => import('@zerovanity/routes'));
 const MediaApp = lazy(() => import('@zerodelay/App'));
 const ReformsApp = lazy(() => import('@zero-chaos/routes'));
 const ZeroShopApp = lazy(() => import('@zeroshop/App'));
+const AluminioDemo = lazy(() => import('@/features/aluminio/AluminioDemo'));
 const ZeroBreakdownDemo = lazy(() => import('@/features/zero-breakdown/ZeroBreakdownDemo'));
 const ZeroHeat = lazy(() => import('@/features/zero-breakdown/ZeroHeat'));
+const ZeroLeaks = lazy(() => import('@/features/zero-breakdown/ZeroLeaks'));
 const ZeroBlackout = lazy(() => import('@/features/zero-breakdown/ZeroBlackout'));
 const LegalNoticePage = lazy(() => import('@/features/legal/LegalPages').then((module) => ({ default: module.LegalNoticePage })));
 const PrivacyPolicyPage = lazy(() => import('@/features/legal/LegalPages').then((module) => ({ default: module.PrivacyPolicyPage })));
@@ -100,10 +102,26 @@ const router = createBrowserRouter(
           ),
         },
         {
+          path: 'proyectos/zero-breakdown/fontaneria',
+          element: (
+            <Suspense fallback={<PageLoader text="Abriendo ZeroLeaks." />}>
+              <ZeroLeaks />
+            </Suspense>
+          ),
+        },
+        {
           path: 'proyectos/zero-breakdown/*',
           element: (
             <Suspense fallback={<PageLoader text="Abriendo demo Zero Breakdown..." />}>
               <ZeroBreakdownDemo />
+            </Suspense>
+          ),
+        },
+        {
+          path: 'proyectos/zero-draft/*',
+          element: (
+            <Suspense fallback={<PageLoader text="Abriendo Zero Draft…" />}>
+              <AluminioDemo />
             </Suspense>
           ),
         },

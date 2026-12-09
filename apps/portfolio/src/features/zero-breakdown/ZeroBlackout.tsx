@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, Menu, Zap } from 'lucide-react';
+import { ArrowRight, Building2, House, Menu, PlugZap, Store, Zap } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Seo } from '@/components/common/SEO';
 import { BorderTrail } from '@/components/ui/BorderTrail';
@@ -30,6 +30,10 @@ const pageTitles: Record<string, [string, string]> = {
     'Electricistas para comunidades de propietarios y cuartos de contadores',
     'Centralización y reforma de cuartos de contadores, iluminación LED con sensores y ahorro energético en fincas.',
   ],
+  'cuarto-de-contadores': [
+    'Renovación de cuarto de contadores y preinstalación de recarga',
+    'Caso de demostración para una comunidad de Madrid: alcance, planificación, cortes y documentación.',
+  ],
   'recarga-ve': [
     'Instalación de puntos de recarga para coche eléctrico',
     'Cargadores wallbox en garajes comunitarios y unifamiliares con balanceo dinámico y legalización ITC-BT-52.',
@@ -48,6 +52,14 @@ const pageTitles: Record<string, [string, string]> = {
   ],
 };
 
+const meterCasePath = `${blackoutPath}/cuarto-de-contadores`;
+const serviceIcons = { viviendas: House, comunidades: Building2, 'recarga-ve': PlugZap, empresas: Store };
+const meterCasePhases = [
+  ['Revisar la instalación', 'Inventario de suministros, estado del cuarto y recorrido disponible para las líneas.'],
+  ['Acordar el calendario', 'El administrador recibe el alcance por partidas y el aviso de los cortes previstos. Se coordina con la distribuidora cuando hace falta.'],
+  ['Entregar la documentación', 'Se actualiza el etiquetado y se entregan el esquema y los certificados que correspondan a la intervención.'],
+];
+
 function QuoteLink({
   service,
   label = 'Pedir presupuesto',
@@ -57,7 +69,7 @@ function QuoteLink({
 }) {
   const hash = service ? `#contacto-${service}` : '#contacto';
   return (
-    <Link className="zb-button" to={`${blackoutPath}${hash}`}>
+    <Link className="zb-button" to={`${blackoutPath}/contacto${hash}`}>
       {label} <ArrowRight size={17} aria-hidden="true" />
     </Link>
   );
@@ -159,8 +171,17 @@ function ContactForm({ initialService }: { initialService: string }) {
       <BorderTrail size={140} duration={5} color="#b45309" tailColor="#f59e0b" />
       <div className="zb-fields">
         <label>
-          Nombre
+          Nombre o comunidad
           <input name="nombre" autoComplete="off" maxLength={100} required />
+        </label>
+        <label>
+          Tipo de cliente
+          <select name="tipoCliente" defaultValue="">
+            <option value="">Selecciona un perfil (opcional)</option>
+            <option value="particular">Particular</option>
+            <option value="comunidad">Comunidad o administración de fincas</option>
+            <option value="empresa">Comercio o empresa</option>
+          </select>
         </label>
         <label>
           Teléfono
@@ -180,6 +201,7 @@ function ContactForm({ initialService }: { initialService: string }) {
         <label>
           ¿Qué necesitas?
           <select
+            id="zb-service"
             name="servicio"
             required
             value={service}
@@ -238,14 +260,14 @@ function Contact({ dedicated = false }: { dedicated?: boolean }) {
 
   return (
     <section
-      className="zb-section zb-slate-band"
+      className={dedicated ? 'zb-section zb-contact-page' : 'zb-section zb-slate-band'}
       id="contacto"
       aria-labelledby="zb-contact-title"
     >
       <div className="zb-wrap zb-contact-grid">
         <div>
           <p className="zb-eyebrow">Presupuesto sin compromiso</p>
-          <Title id="zb-contact-title">Cuéntanos qué necesitas revisar</Title>
+          <Title id="zb-contact-title">{dedicated ? 'Solicita presupuesto o asistencia técnica' : 'Cuéntanos qué necesitas revisar'}</Title>
           <p>
             Te atendemos directamente sin centralitas: revisamos si necesitas
             una reparación puntual, actualizar tu cuadro eléctrico, reformar el
@@ -255,6 +277,20 @@ function Contact({ dedicated = false }: { dedicated?: boolean }) {
             Cobertura en Madrid capital, corredor del Henares, zona norte y
             sur de la Comunidad de Madrid.
           </p>
+          {dedicated && (
+            <aside className="zb-contact-aside" aria-labelledby="zb-contact-aside">
+              <Zap size={24} aria-hidden="true" />
+              <h2 id="zb-contact-aside">¿Sin luz o con cortes frecuentes?</h2>
+              <p>Selecciona «Avería eléctrica» y describe si el problema afecta a toda la vivienda, a una estancia o a zonas comunes.</p>
+              <Link
+                className="zb-text-link"
+                to="#contacto-averia"
+                onClick={() => document.getElementById('zb-service')?.focus()}
+              >
+                Seleccionar avería <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </aside>
+          )}
         </div>
         <ContactForm initialService={initialService} />
       </div>
@@ -266,51 +302,81 @@ function Home() {
   return (
     <>
       <section className="zb-section zb-hero">
-        <div className="zb-wrap zb-hero-grid">
-          <div>
-            <p className="zb-eyebrow">Electricista autorizado REBT · Madrid</p>
-            <h1>Instalaciones eléctricas seguras, claras y sin sorpresas</h1>
-            <p>
-              Electricista de confianza para viviendas, comunidades de
-              propietarios, comercios y puntos de recarga de coche eléctrico.
-              Trato directo, primeras marcas y presupuesto detallado antes de
-              empezar.
-            </p>
-            <div className="zb-hero-actions">
-              <QuoteLink label="Pedir presupuesto" />
-              <Link className="zb-text-link" to={`${blackoutPath}/viviendas`} viewTransition>
-                Ver servicios para viviendas <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+        <img
+          className="zb-hero-image"
+          src="/images/zero-breakdown/zeroblackout-panel.webp"
+          alt=""
+          width="1200"
+          height="800"
+          fetchPriority="high"
+        />
+        <div className="zb-wrap zb-hero-content">
+          <h1>ZeroBlackout</h1>
+          <div className="zb-hero-grid">
+            <div>
+              <h2>Instalaciones eléctricas en Madrid</h2>
+              <p>
+                Averías, reformas y puntos de recarga para viviendas, comunidades
+                y comercios. Presupuesto por partidas y trato directo.
+              </p>
+              <div className="zb-hero-actions">
+                <QuoteLink label="Pedir presupuesto" />
+                <a className="zb-text-link" href="#servicios">
+                  Ver servicios <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="zb-hero-media">
-            <img
-              src="/images/zero-breakdown/zeroblackout-panel.webp"
-              alt="Electricista revisando un cuadro eléctrico doméstico con guantes aislantes y gafas de protección"
-              width="1200"
-              height="800"
-            />
+            <aside className="zb-hero-aside">
+              <span className="zb-hero-mark" aria-hidden="true">
+                <Zap size={23} />
+              </span>
+              <h3>¿Qué puedes pedir?</h3>
+              <p>Desde una revisión del cuadro hasta la renovación del cuarto de contadores o la instalación de un cargador.</p>
+              <Link className="zb-text-link" to={meterCasePath} viewTransition>
+                Ver un caso de comunidad <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </aside>
           </div>
         </div>
       </section>
 
-      <section className="zb-section zb-warm">
+      <section className="zb-section zb-warm" id="servicios">
         <div className="zb-wrap">
           <p className="zb-eyebrow">¿En qué podemos ayudarte?</p>
           <h2>Soluciones reales para cada tipo de instalación</h2>
           <div className="zb-segment-grid">
-            {blackoutSegments.map((item) => (
-              <article className="zb-segment-card" key={item.id}>
-                <div>
-                  <p className="zb-eyebrow">{item.eyebrow}</p>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </div>
-                <Link className="zb-text-link" to={item.to} viewTransition>
-                  {item.cta} <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
+            {blackoutSegments.map((item) => {
+              const Icon = serviceIcons[item.id];
+              return (
+                <article className="zb-segment-card" key={item.id}>
+                  <div>
+                    <Icon className="zb-service-icon" size={27} aria-hidden="true" />
+                    <p className="zb-eyebrow">{item.eyebrow}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </div>
+                  <Link className="zb-text-link" to={item.to} viewTransition>
+                    {item.cta} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="zb-section">
+        <div className="zb-wrap zb-two-col">
+          <div>
+            <p className="zb-eyebrow">Caso de demostración</p>
+            <h2>Renovación de contadores y preparación para recarga eléctrica</h2>
+            <p>Qué se revisa en la visita, cómo se reparten los costes y cómo se programan los cortes con los vecinos.</p>
+            <Link className="zb-button" to={meterCasePath} viewTransition>
+              Ver alcance y fases <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="zb-media-frame">
+            <img src="/images/zero-breakdown/zeroblackout-ev.webp" alt="Punto de recarga en una plaza de garaje" width="1200" height="800" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -392,6 +458,49 @@ function Home() {
         </div>
       </section>
 
+      <Contact />
+    </>
+  );
+}
+
+function MeterCasePage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Caso de demostración · Comunidad de propietarios"
+        title="Renovación de cuarto de contadores y preinstalación de recarga"
+        text="El supuesto parte de una centralización antigua y un garaje donde varios vecinos quieren instalar cargadores. La comunidad puede organizar ambas necesidades por fases."
+        service="comunidad"
+      />
+      <section className="zb-section">
+        <div className="zb-wrap zb-two-col">
+          <div>
+            <h2>Alcance de la intervención</h2>
+            <p>La visita técnica define qué elementos de la centralización se sustituyen y cuáles se pueden conservar. En paralelo, se estudia el recorrido común hacia las plazas y el espacio disponible para futuras ampliaciones.</p>
+            <p>El presupuesto distingue la obra común de los cargadores individuales. Así la comunidad puede aprobar la infraestructura y cada vecino decidir cuándo instala su punto.</p>
+          </div>
+          <div className="zb-media-frame">
+            <img src="/images/zero-breakdown/zeroblackout-ev.webp" alt="Instalación de un punto de recarga en un garaje" width="1200" height="800" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </section>
+      <section className="zb-section zb-slate-band">
+        <div className="zb-wrap">
+          <h2>Cómo se organiza la obra con los vecinos</h2>
+          <div className="zb-three-col">
+            {meterCasePhases.map(([title, detail], index) => (
+              <article key={title}>
+                <span className="zb-step-num" aria-hidden="true">0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
+          <Link className="zb-text-link" to={`${blackoutPath}/recarga-ve`} viewTransition>
+            Ver opciones de recarga <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
       <Contact />
     </>
   );
@@ -640,6 +749,9 @@ export default function ZeroBlackout() {
       break;
     case 'comunidades':
       page = <ComunidadesPage />;
+      break;
+    case 'cuarto-de-contadores':
+      page = <MeterCasePage />;
       break;
     case 'recarga-ve':
       page = <RecargaVePage />;

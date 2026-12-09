@@ -47,7 +47,7 @@ export const blackoutSegments = [
     to: `${blackoutPath}/empresas`,
     cta: 'Ver soluciones para negocios',
   },
-];
+] as const;
 
 export const blackoutProcess = [
   [
@@ -129,7 +129,8 @@ export const blackoutFaqs = [
 ];
 
 export const blackoutContactOptions: Array<[string, string]> = [
-  ['vivienda', 'Instalación o avería en vivienda'],
+  ['vivienda', 'Instalación o reforma en vivienda'],
+  ['averia', 'Avería eléctrica'],
   ['boletin', 'Boletín eléctrico (CIE)'],
   ['comunidad', 'Comunidad o cuarto de contadores'],
   ['recarga', 'Punto de recarga coche eléctrico'],
@@ -138,6 +139,7 @@ export const blackoutContactOptions: Array<[string, string]> = [
 
 export const blackoutContactHints: Record<string, string> = {
   default: 'Cuéntanos qué necesitas y en qué zona de Madrid está la instalación.',
+  averia: 'Indica qué zonas se han quedado sin luz, cuándo empezó el problema y si el corte se repite.',
   vivienda:
     'Indica si se trata de una avería, un cambio de cuadro eléctrico o una reforma.',
   boletin:
